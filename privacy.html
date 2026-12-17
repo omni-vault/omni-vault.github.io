@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniVault Privacy Policy</title>
+<meta name="description" content="What data the OmniVault browser extension handles, where it is kept and where it is sent.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>
+.policy { padding: 64px 0 88px; }
+.policy .wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; align-items: start; }
+.policy h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; margin: 0 0 12px; text-wrap: balance; }
+.policy .meta { color: var(--muted); margin: 0 0 40px; font-size: 15px; }
+.policy article { max-width: 46em; min-width: 0; }
+.policy h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.015em; margin: 56px 0 14px; padding-top: 14px; border-top: 2px solid var(--accent); scroll-margin-top: 80px; }
+.policy h3 { font-size: 19px; margin: 32px 0 10px; scroll-margin-top: 80px; }
+.policy p, .policy ul { margin: 0 0 16px; }
+.policy ul { padding-left: 1.2em; }
+.policy li { margin-bottom: 8px; }
+.policy li::marker { color: var(--accent); }
+.policy .table { overflow-x: auto; margin: 8px 0 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
+.policy table { border-collapse: collapse; font-size: 15px; line-height: 1.5; min-width: 720px; }
+.policy th, .policy td { text-align: left; vertical-align: top; padding: 14px 16px; }
+.policy thead th { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-bottom: 1px solid var(--border); }
+.policy tbody tr + tr > * { border-top: 1px solid var(--border); }
+.policy tbody th { font-weight: 400; width: 26%; }
+.policy th code, .policy a code { font-size: .86em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+.policy tbody td:nth-child(2) { width: 22%; color: var(--muted); }
+.toc { position: sticky; top: 92px; font-size: 14px; }
+.toc p { margin: 0 0 10px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--text); }
+@media (max-width: 900px) {
+  .policy { padding: 40px 0 64px; }
+  .policy .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { display: none; }
+}
+@media print {
+  .top, .toc, footer { display: none; }
+  .policy .wrap { display: block; }
+  .policy table { min-width: 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Sections">
+      <a href="./#managers">Managers</a>
+      <a href="./#features">Features</a>
+      <a href="./#security">Security</a>
+      <a href="./#install">Install</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="policy">
+  <div class="wrap">
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#in-short">In short</a></li>
+        <li><a href="#where-your-data-goes">Where your data goes</a></li>
+        <li><a href="#what-is-stored-in-your-browser">What is stored in your browser</a></li>
+        <li><a href="#websites">Websites</a></li>
+        <li><a href="#clipboard">Clipboard</a></li>
+        <li><a href="#screenshots-of-the-current-page">Screenshots of the current page</a></li>
+        <li><a href="#files">Files</a></li>
+        <li><a href="#permissions">Permissions</a></li>
+        <li><a href="#your-choices">Your choices</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#changes">Changes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+    <article>
+      <h1>OmniVault Privacy Policy</h1>
+      <p class="meta">Last updated: October 28, 2026. This page shows <a href="https://github.com/omni-vault/OmniVault/blob/main/PRIVACY.md">PRIVACY.md</a> from the OmniVault repository, where its <a href="https://github.com/omni-vault/OmniVault/commits/main/PRIVACY.md">history</a> is kept.</p>
+      <p>OmniVault is a browser extension that shows the entries of the password managers you connect in one interface. This policy explains what data OmniVault handles, where it is kept and where it is sent. It applies to the OmniVault extension for Chrome, Firefox and other Chromium-based browsers, and to the optional local helper in the <a href="https://github.com/omni-vault/OmniVault/tree/main/native/"><code>native/</code></a> folder of this repository.</p>
+      <h2 id="in-short">In short</h2>
+      <ul>
+      <li><strong>There are no OmniVault servers.</strong> The OmniVault project does not receive, collect or store any of your data.</li>
+      <li><strong>No telemetry, no analytics, no advertising, no tracking,</strong> no crash reports and no remote configuration.</li>
+      <li>OmniVault sends your data <strong>only to the password manager servers you add yourself</strong> and to <strong>programs on your own computer</strong> that you install and register yourself.</li>
+      <li>Nothing is sold or shared with third parties.</li>
+      <li>Master passwords are never stored. Decrypted keys and sign-in tokens are kept only in the browser's session memory.</li>
+      <li>Firefox asks you at installation to agree to the transfer of <strong>authentication information, personal information (identities) and payment information (cards)</strong>. These are the categories OmniVault sends – encrypted where the password manager encrypts them – to the servers you add; nothing goes to the OmniVault project.</li>
+      </ul>
+      <h2 id="where-your-data-goes">Where your data goes</h2>
+      <p>OmniVault only talks to the following destinations. All of them are chosen by you.</p>
+      <div class="table"><table>
+      <thead><tr><th scope="col">Destination</th><th scope="col">When</th><th scope="col">What is sent</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">The <strong>Bitwarden-compatible server</strong> of an account you add: <code>bitwarden.com</code> or <code>bitwarden.eu</code> (<code>api.</code> and <code>identity.</code> subdomains) or the address of your self-hosted server (e.g. Vaultwarden)</th><td>When you sign in, unlock, sync, edit, share or delete entries and attachments</td><td>Your e-mail address, a hash derived from your master password (never the password itself), two-factor codes you enter (or your security key's signed answer), a random device identifier created by OmniVault, the browser type (<code>chrome</code> or <code>firefox</code>), sign-in tokens, and your vault data in the end-to-end encrypted form the server stores</td></tr>
+      <tr><th scope="row"><strong>Duo</strong> and your <strong>organization's sign-in page</strong> (SSO identity provider), in a browser tab</th><td>Only if your Bitwarden-compatible account uses Duo as its second factor, or you chose &quot;Sign in with SSO&quot;</td><td>OmniVault opens the address your Bitwarden server names (Duo, or the server's SSO page for the organization identifier you entered) in an ordinary tab. You sign in there as on any website; OmniVault sends nothing to these pages itself. When the tab comes back to your server's web vault page, OmniVault reads the one-time code from that address and closes the tab</td></tr>
+      <tr><th scope="row"><strong>Azure Blob Storage</strong> (<code>*.blob.core.windows.net</code>)</th><td>Only when you download or add an attachment, or create a file Send, in a <code>bitwarden.com</code> or <code>bitwarden.eu</code> account</td><td>The attachment or Send file, encrypted in the browser before upload, sent to the signed address your Bitwarden server hands out. This is where Bitwarden's cloud keeps attachments</td></tr>
+      <tr><th scope="row">The <strong>Passbolt server</strong> of an account you add</th><td>When you sign in, sync, edit, share or delete entries</td><td>Your user ID, the answers to the server's sign-in challenge, two-factor codes you enter, sign-in tokens and cookies set by your Passbolt server, and your entries encrypted with OpenPGP. Your private key and its passphrase never leave the browser</td></tr>
+      <tr><th scope="row">The <strong>HashiCorp Vault or OpenBao server</strong> of an account you add (only the address you enter)</th><td>When you sign in, sync, open, edit, delete or restore entries</td><td>Your token, or your username and password for the <code>userpass</code> sign-in (which returns a token); the namespace you entered; requests to list, read, write, delete and restore secrets below the mount and path you configured (when you open an entry's version history, also its version list and older versions, which are shown only in that view and not kept), and the secret values you save. The token is renewed with the server while you use the account</td></tr>
+      <tr><th scope="row">The <strong>Psono server</strong> of an account you add (only the address you enter)</th><td>When you sign in, sync, open, edit, delete or restore entries, and when you lock the account (to end the session)</td><td>Your username, a login key derived from your password with scrypt (never the password itself), two-factor codes you enter, a random device identifier created by OmniVault and the device name &quot;OmniVault&quot;, the time of each request (Psono's protection against replayed requests), a session public key and sign-in token, and your entries and folders in the end-to-end encrypted form the server stores. Requests and answers are additionally encrypted with the session key</td></tr>
+      <tr><th scope="row">The <strong>OmniVault local helper</strong> on your computer (Native Messaging host <code>org.omnivault.host</code>)</th><td>Only if you install it and add a pass, gopass, 1Password, LastPass, Dashlane or Proton Pass account</td><td>Requests to list, read, create, change or delete entries. The helper passes them to the official command-line tool of that password manager (<code>pass</code>, <code>gopass</code>, <code>op</code>, <code>lpass</code>, <code>dcli</code>, <code>pass-cli</code>), which you installed and signed in to yourself. Those tools talk to their own services under their own privacy policies. The helper itself makes no network connections and writes no logs</td></tr>
+      <tr><th scope="row"><strong>Have I Been Pwned</strong> (<code>api.pwnedpasswords.com</code>)</th><td>Only when you check passwords against data breaches (Tools → Check) and have allowed access to this address</td><td>For each password, the first 5 characters of its SHA-1 hash (k-anonymity); the answer, padded with fake entries, is compared in your browser. No passwords, usernames or websites</td></tr>
+      <tr><th scope="row"><strong>KeePassXC</strong> on your computer (through <code>keepassxc-proxy</code>, registered as <code>org.omnivault.keepassxc</code>)</th><td>Only if you add a KeePassXC account</td><td>Requests in KeePassXC's browser-integration protocol, end-to-end encrypted between OmniVault and KeePassXC. KeePassXC asks you to approve the connection</td></tr>
+      </tbody></table></div>
+      <p><strong>Bitwarden Send.</strong> When you create or edit a Send (Tools → Send), OmniVault encrypts its name, text, notes, file name and file in the browser with a new key of its own and sends only the encrypted form to your Bitwarden-compatible server, together with the options you chose (dates, access limit, disabled, hide e-mail) and, if you set a password, a hash of it. That key is part of the Send link, so <strong>anyone who has the link can read the Send</strong> (with the password, if one is set); the server cannot. OmniVault puts the link on the clipboard only when you copy it and does not send it anywhere else.</p>
+      <p><strong>Bitwarden emergency access.</strong> If someone made you their emergency contact in Bitwarden, <em>Tools → Emergency access</em> asks your Bitwarden-compatible server for that list and, when you request access, tells the server so (the server then informs that person). After approval OmniVault fetches their items from the same server and decrypts them in the browser. They are kept only in the memory of OmniVault's background page – not in any browser storage – for at most ten minutes and are deleted when you lock the account; they are never filled into websites or exported.</p>
+      <p>Bitwarden, Passbolt and the other services process the data they receive according to their own privacy policies. OmniVault does not change what those services store; it acts like their own clients.</p>
+      <p>OmniVault does not contact any other server. In particular it does not load icons or favicons from the internet, does not check for updates itself (your browser updates extensions) and does not send any data when it is installed or removed.</p>
+      <h2 id="what-is-stored-in-your-browser">What is stored in your browser</h2>
+      <p>OmniVault uses the extension storage of your browser. Nothing is stored anywhere else.</p>
+      <h3 id="local-storage-kept-until-you-remove-it-or-uninstall-omnivault">Local storage (kept until you remove it or uninstall OmniVault)</h3>
+      <ul>
+      <li><strong>Account settings:</strong> the name, color and short code you give each account, the server address, your e-mail address or user ID, the random device identifier for Bitwarden-compatible and Psono servers, the fingerprint of your Passbolt server's key and the signing key of your Psono server (to detect if they change), and the connection ID and public identification key that KeePassXC assigns to OmniVault.</li>
+      <li><strong>Passbolt private key:</strong> the private key you load from your Passbolt recovery kit, in the passphrase-protected form it comes in. The passphrase is never stored.</li>
+      <li><strong>Your settings,</strong> such as the auto-lock time, clipboard clearing time, language, generator options (including the email address or domain you enter for generated usernames) and which website features you turned on.</li>
+      <li><strong>PIN unlock (if you turn it on):</strong> a key pair whose private part is encrypted with a key derived from your PIN (Argon2id). The PIN itself is not stored.</li>
+      <li><strong>Device unlock (if you turn it on, Chromium browsers):</strong> the ID of the passkey OmniVault created for itself on your device, the transports your device reported (such as &quot;internal&quot; or &quot;usb&quot;), a random salt, and a key pair whose private part is encrypted with a key derived from your device's answer for that salt. Your device's answer, your fingerprint or face and the passkey's private key never reach OmniVault; the passkey stays on your device (or in the password manager of your operating system, which may sync it). Removing device unlock deletes these values and asks the browser to tell your device's password manager that the passkey is no longer used.</li>
+      <li><strong>Passkey site index:</strong> salted SHA-256 hashes of the websites for which your accounts hold passkeys, so OmniVault can tell that a locked account may have a passkey for the current site. The website addresses themselves are not stored.</li>
+      <li><strong>Favorites</strong> for accounts whose password manager has no favorites of its own (entry IDs only).</li>
+      <li><strong>Mirror rules</strong> you create between accounts, the IDs of the entries they copied, a revision date or a hash of each copied entry, and the result of the last run (counts and error messages, which can include entry names).</li>
+      <li><strong>Websites where you chose &quot;never save&quot;</strong> for the &quot;Save login?&quot; prompt (host names).</li>
+      <li><strong>Passbolt token renewal:</strong> while a renewal is under way, the address of that Passbolt server (no token), so that a renewal cut off by a crash can be cleaned up at the next browser start (see &quot;Permissions&quot;).</li>
+      <li><strong>Embedded forms you allowed:</strong> pairs of website addresses (the page and a login or payment form of another site embedded in it) for which you confirmed filling. Settings → On websites → &quot;Forget&quot; deletes them.</li>
+      </ul>
+      <h3 id="session-storage-in-memory-only-cleared-when-the-browser-closes">Session storage (in memory only, cleared when the browser closes)</h3>
+      <ul>
+      <li>Decrypted vault keys and sign-in tokens of unlocked accounts (for HashiCorp Vault / OpenBao: the token; for Psono: the session token and key, and the account's decrypted private and secret keys) (and, if you sign in to a Bitwarden-compatible server with a personal API key, that key). They are deleted when you lock an account, when OmniVault locks itself after the inactivity time you set, when your computer's screen locks (if enabled) and when the browser closes.</li>
+      <li>For Passbolt accounts with a second factor: the refresh token Passbolt issued for the session (see &quot;Permissions&quot; below). It goes when the account locks.</li>
+      <li>If PIN unlock is on: the locked sessions, sealed with the PIN key pair, and the count of wrong PIN attempts. Five wrong attempts delete them.</li>
+      <li>If device unlock is on: the locked sessions, sealed with the device key pair; and, while the device window is open, its window number and where to continue afterwards.</li>
+      <li>The last ten passwords, passphrases or PINs created with the generator, so you can look them up again (generated usernames are not kept).</li>
+      <li>A login you just submitted on a website, for up to three minutes, while the &quot;Save login?&quot; prompt is offered.</li>
+      <li>For each tab, the frame in which you last opened the list of the OmniVault button (frame number and the address of its website), so that filling goes into that frame.</li>
+      <li>While a Bitwarden-compatible sign-in waits in a tab (Duo, security key or SSO), for up to ten minutes: the step reached, the tab's number and the address it should return to (for a security key: the web vault's address, the server's challenge and a random one-time value that ties the answer to this sign-in), and what the next step needs – after Duo or the security key the key derived from your master password, after SSO the sign-in tokens. Locking the account or finishing the sign-in deletes it.</li>
+      <li>While a Psono sign-in waits for the second factor, for up to ten minutes: the half-open session (token, session key, device identifier) and the account's keys decrypted with your password, so that the code completes the sign-in. Locking the account or finishing the sign-in deletes it.</li>
+      <li>Short-lived technical state, such as open passkey requests and when the clipboard is due to be cleared.</li>
+      </ul>
+      <p>Your decrypted entries are kept only in the memory of the extension's background process while an account is unlocked. They are not written to disk by OmniVault. For pass and gopass accounts set to decrypt items only when needed, the helper lists only the file names, and an entry's content is decrypted (and then kept in that memory until the next sync or lock) only when you open, copy or fill it, or a tool you start needs it.</p>
+      <h2 id="websites">Websites</h2>
+      <ul>
+      <li>OmniVault does not read the websites you visit unless you allow it. Filling from the popup, the keyboard shortcut or the context menu only works on the page you are on, and only after you act. To find the form, OmniVault looks at the page and the frames embedded in it that it may access (forms, the address of each frame, and whether a frame is visible); this stays in the browser. Without access to websites it only reaches the page's own address, not forms embedded from other sites.</li>
+      <li>If you turn on the OmniVault button in login fields, the &quot;Save login?&quot; prompt or passkeys, OmniVault asks for access to websites. With that access it adds a small script to pages and the frames embedded in them that looks for login forms, shows the OmniVault button, offers to save a login you submit (the user name and password stay in the browser and are only saved to the account you pick), and answers passkey requests of the page (and, in Chromium-based browsers, of frames embedded in it that the page allows to use passkeys; to check that permission, OmniVault looks at the frame's permissions policy and the addresses of the pages around it). The address of the page is used to find matching entries. Nothing from the page is sent anywhere unless you save it to one of your accounts.</li>
+      <li>OmniVault fills a login only into the website it belongs to and asks first if the address does not match. A login form embedded in a page counts as part of its own website, not of the page around it.</li>
+      </ul>
+      <h2 id="clipboard">Clipboard</h2>
+      <p>When you copy a user name, password or code, OmniVault puts it on your system clipboard and clears the clipboard again after the time you set (30 seconds by default; you can turn this off). If you turn on &quot;Copy the verification code (TOTP) after filling in a login&quot;, OmniVault also puts the current one-time code of a login on the clipboard right after filling it in, and clears it in the same way. OmniVault never reads your clipboard.</p>
+      <h2 id="screenshots-of-the-current-page">Screenshots of the current page</h2>
+      <p>When you click &quot;Scan QR code on the page&quot; in the editor, OmniVault takes one screenshot of the visible part of the current tab to find a QR code for one-time codes. This happens only on that click. The screenshot is analyzed inside OmniVault's window, in memory, and discarded right away; it is never stored, never sent anywhere, and nothing but the <code>otpauth://</code> code it contains is used. The browser allows this only for the tab you opened OmniVault on (or, if you granted it, with access to all websites).</p>
+      <h2 id="files">Files</h2>
+      <p>Exports, downloaded attachments and imported files are handled entirely in your browser. An export or attachment is saved only where you choose; an import file is read only when you select it. An import file – including ZIP archives, PGP-encrypted and password-protected exports – is unpacked and decrypted in the browser's memory only and never written anywhere else; its password is used once and not stored. The export password of a password-protected export is not stored either. An account-restricted Bitwarden export is decrypted with the key of the Bitwarden account you choose as the target; for an organization's export OmniVault asks your Bitwarden server for your organization keys, as it does when syncing. Attachments from a 1Password export are uploaded, encrypted like any other attachment, only to the account you import into.</p>
+      <h2 id="permissions">Permissions</h2>
+      <p>OmniVault asks for the browser permissions it needs to work. Access to websites, to self-hosted servers, to Bitwarden's cloud file storage, to programs on your computer (Native Messaging) and to cookies (Passbolt) is optional and requested only when you use a feature that needs it. You can withdraw these permissions at any time in your browser's extension settings.</p>
+      <p><strong>Cookies (optional, Passbolt with a second factor).</strong> When you enter the code of a Passbolt account on a server with https, OmniVault asks for the &quot;cookies&quot; permission. Passbolt hands out the token for renewing the session only as a cookie (<code>refresh_token</code>) of your Passbolt server. Right after each renewal OmniVault reads exactly this cookie of that server, keeps its value in memory with the session (cleared when the account locks or the browser closes) and deletes the cookie from the browser. If a renewal was cut off, OmniVault takes the token from that cookie the next time, or deletes it at the next browser start. If Passbolt's own web app or extension had a <code>refresh_token</code> cookie in your browser, OmniVault puts it back unchanged after the renewal. OmniVault reads, changes and sends no other cookies, and the value never leaves your browser except to your Passbolt server. Note that browsers grant this permission for every site OmniVault may access (your servers, and websites if you allowed access to them); OmniVault uses it only for the Passbolt cookie described here. Without the permission, OmniVault asks for the code again when the session expires. You can withdraw it at any time in the browser's extension settings.</p>
+      <p><strong>Passbolt's &quot;remember for 30 days&quot;.</strong> If you tick it when entering the code, Passbolt stores its confirmation cookie for 30 days in your browser; Passbolt's web app in the same browser uses it too.</p>
+      <p>For Duo and SSO sign-ins OmniVault watches only the tab it opened itself, and only to see when it arrives back at your server's address – which it may access anyway for that account. No further permission is needed or requested.</p>
+      <p>For a security key as second factor (experimental), OmniVault opens your server's web vault (for bitwarden.com and bitwarden.eu: <code>vault.bitwarden.com</code> / <code>vault.bitwarden.eu</code>) in a tab and shows a small box of its own on that page (only on your server's address, only in that tab). After you click it, your browser asks your security key or passkey to sign the server's challenge; the signed answer (which contains no secret and only works for this one sign-in) goes to OmniVault's background and from there to your server, nowhere else. It uses the access to your server that the account already has; no further permission is needed or requested.</p>
+      <h2 id="your-choices">Your choices</h2>
+      <ul>
+      <li>Lock all accounts at any time with the lock button; remove an account to delete its stored settings and keys.</li>
+      <li>Removing OmniVault from your browser deletes everything it stored.</li>
+      <li>The local helper is removed with <code>python3 install.py --uninstall</code> (see <a href="https://github.com/omni-vault/OmniVault/blob/main/native/README.md">native/README.md</a>).</li>
+      <li>Your data in Bitwarden, Passbolt and the other password managers is managed through those services.</li>
+      </ul>
+      <h2 id="children">Children</h2>
+      <p>OmniVault is a general-purpose tool and is not directed at children.</p>
+      <h2 id="changes">Changes</h2>
+      <p>If this policy changes, the new version is published in this file in OmniVault's public repository, together with the date of the change. Its history shows every earlier version.</p>
+      <h2 id="contact">Contact</h2>
+      <p>OmniVault is an open-source project. Questions about this policy are welcome in the <a href="https://github.com/omni-vault/OmniVault/issues">issue tracker</a>. Please report security issues privately through <a href="https://github.com/omni-vault/OmniVault/security/advisories/new">GitHub's security advisories</a>.</p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>Bitwarden, Passbolt, 1Password, LastPass, Proton Pass and KeePassXC are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
