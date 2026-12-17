@@ -7,85 +7,9 @@
 <meta name="description" content="One browser extension for all your password managers. Open source, no telemetry, no OmniVault servers.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <style>
-/* Color tokens taken from the extension (src/popup/popup.css): primary oklch(0.6903 0.2218 358.3255) = #ff4d9a,
-   used for filled surfaces with dark text; --accent-ink for text and links on light backgrounds. */
-:root {
-  --h: 358.3255;
-  --primary: oklch(0.6903 0.2218 358.3255);
-  --bg: oklch(0.975 0.006 var(--h));
-  --panel: #fff;
-  --text: oklch(0.22 0.012 var(--h));
-  --muted: oklch(0.5 0.012 var(--h));
-  --border: oklch(0.9 0.01 var(--h));
-  --accent: var(--primary);
-  --accent-hover: oklch(0.64 0.2218 var(--h));
-  --accent-soft: oklch(0.95 0.035 var(--h));
-  --accent-text: oklch(0.2 0.06 var(--h));
-  --accent-ink: oklch(0.55 0.2218 var(--h));
-  --ok: oklch(0.52 0.13 150);
-  --shadow: 0 24px 60px oklch(0.25 0.03 var(--h) / .16), 0 2px 6px oklch(0.25 0.03 var(--h) / .08);
-  --badge-l: 42%;
-  --code-bg: oklch(0.22 0.012 var(--h));
-  --code-text: oklch(0.93 0.008 var(--h));
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: oklch(0.18 0.008 var(--h));
-    --panel: oklch(0.22 0.009 var(--h));
-    --text: oklch(0.93 0.008 var(--h));
-    --muted: oklch(0.72 0.01 var(--h));
-    --border: oklch(0.33 0.01 var(--h));
-    --accent-hover: oklch(0.74 0.2 var(--h));
-    --accent-soft: oklch(0.3 0.06 var(--h));
-    --accent-text: oklch(0.18 0.05 var(--h));
-    --accent-ink: var(--primary);
-    --ok: oklch(0.75 0.14 150);
-    --shadow: 0 24px 60px #0009;
-    --badge-l: 38%;
-    --code-bg: oklch(0.14 0.008 var(--h));
-  }
-}
-:root[data-theme="dark"] {
-  --bg: oklch(0.18 0.008 var(--h)); --panel: oklch(0.22 0.009 var(--h)); --text: oklch(0.93 0.008 var(--h));
-  --muted: oklch(0.72 0.01 var(--h)); --border: oklch(0.33 0.01 var(--h)); --accent-hover: oklch(0.74 0.2 var(--h));
-  --accent-soft: oklch(0.3 0.06 var(--h)); --accent-text: oklch(0.18 0.05 var(--h)); --accent-ink: var(--primary);
-  --ok: oklch(0.75 0.14 150); --shadow: 0 24px 60px #0009; --badge-l: 38%; --code-bg: oklch(0.14 0.008 var(--h));
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font: 400 17px/1.6 "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: var(--accent-ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 4px; }
-code, pre { font-family: "JetBrains Mono", ui-monospace, monospace; }
-p code, li code, td code { font-size: .86em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
-
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-/* top bar: same device as the popup header, a 2px primary line under the panel */
-.top { background: var(--panel); border-bottom: 2px solid var(--accent); position: sticky; top: 0; z-index: 5; }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); text-decoration: none; letter-spacing: -.01em; }
-.logo { width: 26px; height: 26px; flex: none; }
-.logo rect { fill: #2b0a17; }
-.logo path, .logo circle { fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-linecap: round; }
-.logo circle.hub { fill: var(--primary); stroke: none; }
-.top nav { display: flex; gap: 22px; font-size: 15px; }
-.top nav a { color: var(--muted); text-decoration: none; }
-.top nav a:hover { color: var(--text); }
-@media (max-width: 720px) { .top nav a:not(.gh) { display: none; } }
-
 .btn {
   display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; font-size: 16px;
   padding: 11px 20px; border-radius: 8px; text-decoration: none; border: 1px solid transparent;
@@ -163,18 +87,12 @@ pre code { background: none; padding: 0; font-size: inherit; border-radius: 0; c
 pre .c { color: oklch(0.68 0.02 var(--h)); }
 .status { margin: 0 0 40px; padding: 14px 18px; background: var(--accent-soft); border-radius: 10px; max-width: 760px; font-size: 16px; }
 
-footer { border-top: 1px solid var(--border); padding: 48px 0 64px; color: var(--muted); font-size: 14px; }
-footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; }
-footer p { margin: 0 0 8px; max-width: 60em; }
-footer nav { display: flex; flex-direction: column; gap: 6px; }
-@media (max-width: 720px) { footer .wrap { grid-template-columns: 1fr; } }
-
 @media (max-width: 900px) {
   .hero { padding: 48px 0 64px; }
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   section.block { padding: 64px 0; }
 }
-@media (max-width: 480px) { .wrap { padding: 0 16px; } body { font-size: 16px; } .hero .lede { font-size: 18px; } }
+@media (max-width: 480px) { .hero .lede { font-size: 18px; } }
 </style>
 </head>
 <body>
@@ -275,7 +193,7 @@ footer nav { display: flex; flex-direction: column; gap: 6px; }
   <section class="block" id="security">
     <div class="wrap">
       <h2>Your passwords stay between you and your manager</h2>
-      <p class="intro">OmniVault has no servers of its own and sends no telemetry. It talks only to your password manager’s server or to its official tool on your computer.</p>
+      <p class="intro">OmniVault has no servers of its own and sends no telemetry. It talks only to your password manager’s server or to its official tool on your computer. The <a href="privacy.html">privacy policy</a> lists every destination and everything it stores.</p>
       <dl class="sec">
         <div><dt>No master passwords stored</dt><dd>Decrypted keys live only in the browser’s session memory and are discarded when you lock, after your chosen timeout, when your computer locks and when the browser closes.</dd></div>
         <div><dt>Optional PIN unlock</dt><dd>A 4–12 digit PIN opens a sealed in-memory copy of your session. Five wrong attempts discard it; after a restart your master password is required again.</dd></div>
@@ -336,6 +254,7 @@ python3 install.py --chrome-id &lt;EXTENSION-ID&gt; --keepassxc   <span class="c
     <nav aria-label="Project links">
       <a href="https://github.com/omni-vault/OmniVault">Source code</a>
       <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="privacy.html">Privacy policy</a>
       <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
     </nav>
   </div>
