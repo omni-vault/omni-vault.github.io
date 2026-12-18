@@ -3,8 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OmniVault</title>
-<meta name="description" content="One browser extension for all your password managers. Open source, no telemetry, no OmniVault servers.">
+<title>OmniVault: one browser extension for all your password managers</title>
+<meta name="description" content="Free, open-source browser extension for Chrome and Firefox that searches and fills logins from Bitwarden, Passbolt, 1Password, KeePassXC and more at once.">
+<link rel="canonical" href="https://omnivau.lt/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omnivau.lt/">
+<meta property="og:title" content="OmniVault: one browser extension for all your password managers">
+<meta property="og:description" content="Search, fill and move logins across Bitwarden, Passbolt, 1Password, KeePassXC and more. Open source, no telemetry, no OmniVault servers.">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="The OmniVault popup listing logins from several password managers">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://omnivau.lt/#website",
+      "url": "https://omnivau.lt/",
+      "name": "OmniVault",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://omnivau.lt/#app",
+      "name": "OmniVault",
+      "description": "Browser extension that shows the entries of Bitwarden, Vaultwarden, Passbolt, 1Password, LastPass, pass, Proton Pass, KeePassXC and other password managers in one list, fills logins and passkeys and moves entries between managers.",
+      "url": "https://omnivau.lt/",
+      "image": "https://omnivau.lt/og-image.png",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Password manager browser extension",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "browserRequirements": "Chrome, Edge, Brave or another Chromium-based browser, or Firefox",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "license": "https://www.mozilla.org/en-US/MPL/2.0/",
+      "sameAs": ["https://github.com/omni-vault/OmniVault"],
+      "isPartOf": { "@id": "https://omnivau.lt/#website" }
+    }
+  ]
+}
+</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -99,7 +143,7 @@ pre .c { color: oklch(0.68 0.02 var(--h)); }
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <a class="brand" href="./" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
     <nav aria-label="Sections">
       <a href="#managers">Managers</a>
       <a href="#features">Features</a>
