@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OmniVault</title>
 <meta name="description" content="One browser extension for all your password managers. Open source, no telemetry, no OmniVault servers.">
+<link rel="canonical" href="https://omnivau.lt/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omnivau.lt/">
+<meta property="og:title" content="OmniVault: one browser extension for all your password managers">
+<meta property="og:description" content="Search, fill and move logins across Bitwarden, Passbolt, 1Password, KeePassXC and more. Open source, no telemetry, no OmniVault servers.">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -85,7 +94,12 @@ section.block .intro { color: var(--muted); font-size: 19px; max-width: 38em; ma
 pre { margin: 0 0 12px; background: var(--code-bg); color: var(--code-text); border-radius: 10px; padding: 16px 18px; font-size: 14px; line-height: 1.7; overflow-x: auto; }
 pre code { background: none; padding: 0; font-size: inherit; border-radius: 0; color: inherit; }
 pre .c { color: oklch(0.68 0.02 var(--h)); }
-.status { margin: 0 0 40px; padding: 14px 18px; background: var(--accent-soft); border-radius: 10px; max-width: 760px; font-size: 16px; }
+.steps .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 12px; }
+.steps .small { font-size: 15px; }
+h3.sub { margin: 64px 0 8px; font-size: 21px; letter-spacing: -.01em; }
+.subintro { margin: 0 0 12px; color: var(--muted); max-width: 760px; }
+pre.narrow { max-width: 760px; }
+code, pre { font-variant-ligatures: none; }
 
 @media (max-width: 900px) {
   .hero { padding: 48px 0 64px; }
@@ -117,13 +131,14 @@ pre .c { color: oklch(0.68 0.02 var(--h)); }
         <h1>One browser extension for all your password managers.</h1>
         <p class="lede">Search Bitwarden, Passbolt, 1Password, KeePassXC and more at once. Copy and fill logins, sign in with passkeys and move entries between managers, without giving up the one you already use.</p>
         <div class="cta">
-          <a class="btn" href="#install">Install from source</a>
+          <a class="btn" href="https://chromewebstore.google.com/detail/CHROME_ITEM_ID">Add to Chrome</a>
+          <a class="btn" href="https://addons.mozilla.org/firefox/addon/omnivault@royaltysoft.works/">Add to Firefox</a>
           <a class="btn secondary" href="https://github.com/omni-vault/OmniVault">
             <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
             View on GitHub
           </a>
         </div>
-        <p class="note">Free and open source under MPL 2.0. For Chrome, Edge, Brave and Firefox 128+.</p>
+        <p class="note">Free and open source under MPL 2.0. For Chrome, Edge, Brave and other Chromium browsers, and Firefox 140+ on the desktop.</p>
       </div>
       <div class="demo">
         <iframe id="demo" src="demo/index.html" title="Live demo of the OmniVault popup in a browser toolbar"></iframe>
@@ -140,14 +155,18 @@ pre .c { color: oklch(0.68 0.02 var(--h)); }
         <li class="bw"><span class="pn">Bitwarden</span><span class="how">Directly. bitwarden.com and bitwarden.eu; your vault is decrypted in the browser.</span><span class="rw full">Read and write</span></li>
         <li class="bw"><span class="pn">Vaultwarden</span><span class="how">Directly. Also self-hosted Bitwarden servers.</span><span class="rw full">Read and write</span></li>
         <li class="pb"><span class="pn">Passbolt</span><span class="how">Directly. Versions 4 and 5 with sharing; OpenPGP runs in the browser.</span><span class="rw full">Read and write</span></li>
+        <li style="--acc-h:48"><span class="pn">HashiCorp Vault / OpenBao</span><span class="how">Directly. KV secrets engine v2, with token or userpass sign-in and version history.</span><span class="rw full">Read and write</span></li>
+        <li class="ps"><span class="pn">Psono</span><span class="how">Directly. Self-hosted or psono.pw; end-to-end encryption in the browser.</span><span class="rw full">Read and write</span></li>
         <li class="op"><span class="pn">1Password</span><span class="how">Local helper and the official <code>op</code> CLI.</span><span class="rw full">Read and write</span></li>
         <li style="--acc-h:0"><span class="pn">LastPass</span><span class="how">Local helper and the official <code>lpass</code> CLI.</span><span class="rw full">Read and write</span></li>
         <li style="--acc-h:120"><span class="pn">pass</span><span class="how">Local helper with <code>pass</code> and GnuPG.</span><span class="rw full">Read and write</span></li>
-        <li class="ps"><span class="pn">Proton Pass</span><span class="how">Local helper and the official <code>pass-cli</code>, which Proton offers on paid plans only.</span><span class="rw full">Read and write</span></li>
+        <li style="--acc-h:150"><span class="pn">gopass</span><span class="how">Local helper with <code>gopass</code> and GnuPG.</span><span class="rw full">Read and write</span></li>
+        <li style="--acc-h:200"><span class="pn">Dashlane</span><span class="how">Local helper and the official <code>dcli</code>, which can only read.</span><span class="rw">Read only</span></li>
+        <li style="--acc-h:330"><span class="pn">Proton Pass</span><span class="how">Local helper and the official <code>pass-cli</code>, which Proton offers on paid plans only.</span><span class="rw full">Read and write</span></li>
         <li class="kx"><span class="pn">KeePassXC</span><span class="how">KeePassXC’s own browser integration via <code>keepassxc-proxy</code>, end-to-end encrypted.</span><span class="rw">Read, write logins</span></li>
-        <li class="imp"><span class="pn">Everything else</span><span class="how">Import CSV, JSON or KeePass XML exports from other managers and browsers into any account above.</span><span class="rw">Import</span></li>
+        <li class="imp"><span class="pn">Everything else</span><span class="how">Import CSV, JSON, KeePass (.kdbx) and 1Password or Proton Pass exports from other managers and browsers into any account above.</span><span class="rw">Import</span></li>
       </ul>
-      <p class="aside">OmniVault is an independent project and is not affiliated with, endorsed by or sponsored by Bitwarden Inc., Passbolt S.A., Proton AG, AgileBits Inc. or LastPass US LP. All trademarks belong to their owners.</p>
+      <p class="aside">OmniVault is an independent project and is not affiliated with, endorsed by or sponsored by Bitwarden Inc., Passbolt S.A., Proton AG, AgileBits Inc. (1Password), LastPass US LP, Dashlane SAS, HashiCorp, the Linux Foundation (OpenBao) or esaqa GmbH (Psono). All trademarks belong to their owners.</p>
     </div>
   </section>
 
@@ -196,11 +215,11 @@ pre .c { color: oklch(0.68 0.02 var(--h)); }
       <p class="intro">OmniVault has no servers of its own and sends no telemetry. It talks only to your password manager’s server or to its official tool on your computer. The <a href="privacy.html">privacy policy</a> lists every destination and everything it stores.</p>
       <dl class="sec">
         <div><dt>No master passwords stored</dt><dd>Decrypted keys live only in the browser’s session memory and are discarded when you lock, after your chosen timeout, when your computer locks and when the browser closes.</dd></div>
-        <div><dt>Optional PIN unlock</dt><dd>A 4–12 digit PIN opens a sealed in-memory copy of your session. Five wrong attempts discard it; after a restart your master password is required again.</dd></div>
+        <div><dt>Optional PIN or device unlock</dt><dd>A 4–12 digit PIN, or in Chromium browsers Windows Hello, Touch ID, your phone or a security key, opens a sealed in-memory copy of your session. Five wrong PIN attempts discard it; after a restart your master password is required again.</dd></div>
         <div><dt>Filling only when you ask</dt><dd>Websites never receive entries on their own. OmniVault fills on a click and asks first if the address doesn’t match.</dd></div>
         <div><dt>Site-bound passkeys</dt><dd>A website only gets its own passkey back. Private keys never reach the popup and leave the background only encrypted.</dd></div>
         <div><dt>Established cryptography</dt><dd>WebCrypto, OpenPGP.js, argon2id and @noble/ciphers instead of home-grown crypto. No code from the official clients.</dd></div>
-        <div><dt>Minimal permissions</dt><dd>Access to self-hosted servers and native apps is requested only when you add such an account. Passbolt server keys are pinned on first sign-in.</dd></div>
+        <div><dt>Minimal permissions</dt><dd>Access to self-hosted servers and native apps is requested only when you add such an account. Passbolt and Psono server keys are pinned on first sign-in.</dd></div>
       </dl>
       <p class="aside">Found a security issue? Please report it privately through <a href="https://github.com/omni-vault/OmniVault/security/advisories/new">GitHub security advisories</a>.</p>
     </div>
@@ -209,38 +228,42 @@ pre .c { color: oklch(0.68 0.02 var(--h)); }
   <section class="block" id="install">
     <div class="wrap">
       <h2>Install</h2>
-      <p class="status">OmniVault isn’t in the Chrome Web Store or on addons.mozilla.org yet. Until then, build it from source and load it into your browser.</p>
       <ol class="steps">
         <li>
           <div>
-            <h3>Build</h3>
-            <p>You need <a href="https://nodejs.org/">Node.js</a> and git.</p>
-<pre><code>git clone https://github.com/omni-vault/OmniVault.git
-cd OmniVault
-npm install
-npm run build   <span class="c"># creates dist/chrome and dist/firefox</span></code></pre>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Load into your browser</h3>
-            <ul>
-              <li><b>Chrome, Edge, Brave:</b> open <code>chrome://extensions</code>, turn on Developer mode, click Load unpacked and select <code>dist/chrome</code>.</li>
-              <li><b>Firefox 128 or later:</b> open <code>about:debugging#/runtime/this-firefox</code>, click Load Temporary Add-on and select <code>dist/firefox/manifest.json</code>.</li>
-            </ul>
+            <h3>Add OmniVault to your browser</h3>
+            <p>Your browser keeps it up to date.</p>
+            <div class="cta">
+              <a class="btn" href="https://chromewebstore.google.com/detail/CHROME_ITEM_ID">Chrome Web Store</a>
+              <a class="btn" href="https://addons.mozilla.org/firefox/addon/omnivault@royaltysoft.works/">Firefox Add-ons</a>
+            </div>
+            <p class="small">Edge, Brave, Vivaldi and other Chromium browsers install from the Chrome Web Store too. Firefox 140 or later, desktop only.</p>
           </div>
         </li>
         <li>
           <div>
             <h3>Add your accounts</h3>
-            <p>Click the OmniVault icon, then the plus sign and Add account. Bitwarden, Vaultwarden and Passbolt sign in directly. For 1Password, LastPass, pass, Proton Pass and KeePassXC, register the local helper once:</p>
-<pre><code>cd native
-python3 install.py --chrome-id &lt;EXTENSION-ID&gt;
-python3 install.py --chrome-id &lt;EXTENSION-ID&gt; --keepassxc   <span class="c"># with KeePassXC</span></code></pre>
-            <p>The helper needs Python 3.8 or later and nothing else. Details are in the <a href="https://github.com/omni-vault/OmniVault#readme">README</a>.</p>
+            <p>Click the OmniVault icon, then the plus sign and Add account. Bitwarden, Vaultwarden, Passbolt, HashiCorp Vault / OpenBao and Psono sign in directly; for a self-hosted server your browser asks once for access to its address.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Optional: the local helper</h3>
+            <p>For pass, gopass, 1Password, LastPass, Dashlane, Proton Pass and KeePassXC, download <code>omnivault-helper-&lt;version&gt;.zip</code> from the <a href="https://github.com/omni-vault/OmniVault/releases/latest">latest release</a>, unpack it and register it once:</p>
+<pre><code>cd omnivault-helper-&lt;version&gt;
+python3 install.py
+python3 install.py --keepassxc   <span class="c"># with KeePassXC</span></code></pre>
+            <p>The helper needs Python 3.8 or later and nothing else. Details are in the <a href="https://github.com/omni-vault/OmniVault#local-helper-for-pass-gopass-1password-lastpass-dashlane-and-proton-pass">README</a>.</p>
           </div>
         </li>
       </ol>
+      <h3 class="sub">Build from source</h3>
+      <p class="subintro">To try the newest code or to check the store packages yourself (they are built reproducibly from the same sources):</p>
+<pre class="narrow"><code>git clone https://github.com/omni-vault/OmniVault.git
+cd OmniVault
+npm install
+npm run build   <span class="c"># creates dist/chrome and dist/firefox</span></code></pre>
+      <p class="subintro">Then load <code>dist/chrome</code> on <code>chrome://extensions</code> (Developer mode, Load unpacked) or <code>dist/firefox/manifest.json</code> on <code>about:debugging#/runtime/this-firefox</code>. For the helper, add <code>--chrome-id &lt;EXTENSION-ID&gt;</code> with the ID that <code>chrome://extensions</code> shows for your build.</p>
     </div>
   </section>
 </main>
@@ -249,7 +272,7 @@ python3 install.py --chrome-id &lt;EXTENSION-ID&gt; --keepassxc   <span class="c
   <div class="wrap">
     <div>
       <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
-      <p>Bitwarden, Passbolt, 1Password, LastPass, Proton Pass and KeePassXC are trademarks of their respective owners and are named only to describe compatibility.</p>
+      <p>Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
     </div>
     <nav aria-label="Project links">
       <a href="https://github.com/omni-vault/OmniVault">Source code</a>
