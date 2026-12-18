@@ -112,6 +112,7 @@ const page = `<!doctype html>
 <meta property="og:image:width" content="1400">
 <meta property="og:image:height" content="560">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
