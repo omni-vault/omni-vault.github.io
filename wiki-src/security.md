@@ -44,4 +44,4 @@ OmniVault is a young open-source project and has not had an independent security
 
 ## Report a vulnerability
 
-Please report security problems privately through [GitHub's security advisories](https://github.com/omni-vault/OmniVault/security/advisories/new), not in a public issue. For the desktop app, use the [advisories of its repository](https://github.com/omni-vault/OmniVault-Desktop/security/advisories/new).
+Please report security problems privately through [GitHub's security advisories](https://github.com/omni-vault/OmniVault/security/advisories/new), not in a public issue. This is also the right place for problems in the desktop app.
