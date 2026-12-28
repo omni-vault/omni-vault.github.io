@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send and emergency access – OmniVault Wiki</title>
+<meta name="description" content="Share text and files with Bitwarden Send, and view a vault as someone's Bitwarden emergency contact.">
+<link rel="canonical" href="https://omnivau.lt/wiki/send-emergency.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/send-emergency.html">
+<meta property="og:title" content="Send and emergency access – OmniVault Wiki">
+<meta property="og:description" content="Share text and files with Bitwarden Send, and view a vault as someone's Bitwarden emergency contact.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html" aria-current="page">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Send and emergency access</h1>
+<p>Both features belong to Bitwarden and Vaultwarden accounts. You find them under <strong>Tools</strong> when such an account is unlocked.</p>
+<h2 id="share-something-with-send">Share something with Send<a class="anchor" href="#share-something-with-send" aria-label="Link to this section">#</a></h2>
+<p>A Send is an encrypted link to a text or a file of up to 30 MB. The recipient needs only a browser.</p>
+<ol>
+<li>Open <strong>Tools → Send</strong> and choose <strong>New text Send</strong> or <strong>New file Send</strong>.</li>
+<li>Set the deletion date, at most 31 days away. If you like, add an expiration date, a maximum number of accesses and a password.</li>
+<li>Create the Send and copy the link.</li>
+</ol>
+<p>The key is part of the link, so the server cannot read the content, but <em>anyone who has the link can</em>. For anything sensitive, set a password and give it to the recipient another way.</p>
+<p>You can edit, disable or delete a Send at any time. File Sends on bitwarden.com need a paid plan.</p>
+<h2 id="use-emergency-access">Use emergency access<a class="anchor" href="#use-emergency-access" aria-label="Link to this section">#</a></h2>
+<p>If someone has made you their emergency contact in Bitwarden, they appear under <strong>Tools → Emergency access</strong>.</p>
+<ol>
+<li>Choose <strong>Request access</strong>. The person is notified and can approve or reject it.</li>
+<li>Without an answer, the server grants access after the waiting period they set.</li>
+<li>Choose <strong>View items</strong> to see and copy their entries.</li>
+</ol>
+<p>You can only look. The entries are never filled into websites, searched or exported, and OmniVault forgets them after ten minutes at most or when you lock the account.</p>
+<p>Inviting a contact, accepting or confirming an invitation, approving a request and taking over an account are done in the Bitwarden apps.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="import-export.html"><span>Previous</span>Import and export</a><a rel="next" href="settings.html"><span>Next</span>Settings and shortcuts</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/send-emergency.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#share-something-with-send">Share something with Send</a></li>
+<li><a href="#use-emergency-access">Use emergency access</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

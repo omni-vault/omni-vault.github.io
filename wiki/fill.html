@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find and fill logins – OmniVault Wiki</title>
+<meta name="description" content="Search all accounts, fill logins from the popup, a keyboard shortcut or a button in the login field, and save new logins.">
+<link rel="canonical" href="https://omnivau.lt/wiki/fill.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/fill.html">
+<meta property="og:title" content="Find and fill logins – OmniVault Wiki">
+<meta property="og:description" content="Search all accounts, fill logins from the popup, a keyboard shortcut or a button in the login field, and save new logins.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html" aria-current="page">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Find and fill logins</h1>
+<h2 id="find-an-entry">Find an entry<a class="anchor" href="#find-an-entry" aria-label="Link to this section">#</a></h2>
+<p>Click the OmniVault icon or press <code>Alt+Shift+O</code>. Logins for the website you are on come first. Type to search by name, username, website, folder or account across all unlocked accounts.</p>
+<p>From the list you can copy the username, the password and the current one-time code with one click. OmniVault clears copied values from the clipboard after 30 seconds.</p>
+<p>If you want OmniVault to stay open next to the page, use the sidebar button at the top. You can also open it in its own window.</p>
+<h2 id="fill-a-login">Fill a login<a class="anchor" href="#fill-a-login" aria-label="Link to this section">#</a></h2>
+<p>There are four ways:</p>
+<ul>
+<li><strong>Popup:</strong> click <strong>Fill</strong> next to the entry.</li>
+<li><strong>Keyboard:</strong> press <code>Ctrl+Shift+L</code>, or <code>⌘+Shift+L</code> on a Mac.</li>
+<li><strong>Right-click:</strong> choose <strong>Fill with OmniVault</strong> on the page or in a field.</li>
+<li><strong>In the login field:</strong> turn on <strong>Show an OmniVault button in login fields</strong> in the settings, then pick a login from the button.</li>
+</ul>
+<p>OmniVault never fills anything until you ask it to. An entry matches a website if it has the same main domain: a login for <code>example.com</code> also matches <code>login.example.com</code>, but not <code>example.org</code>. If you choose an entry that does not match the page, OmniVault asks first.</p>
+<p>You can <a href="settings.html#keyboard-shortcuts">change the keyboard shortcuts</a>.</p>
+<h2 id="turn-on-the-website-features">Turn on the website features<a class="anchor" href="#turn-on-the-website-features" aria-label="Link to this section">#</a></h2>
+<p>Three features need access to the websites you visit and are off until you turn them on under <strong>Settings → On websites</strong>:</p>
+<ul>
+<li>the OmniVault button in login fields</li>
+<li>the offer to save new logins and updated passwords</li>
+<li><a href="passkeys.html">passkeys</a></li>
+</ul>
+<p>Your browser asks for the permission when you turn on the first one. Reload pages that were already open.</p>
+<p>When you sign in somewhere with a new login or a changed password, OmniVault then asks <strong>Save login?</strong> or <strong>Update password?</strong>. You choose the account. <strong>Never for this site</strong> stops the question for that website.</p>
+<h2 id="login-forms-inside-other-pages">Login forms inside other pages<a class="anchor" href="#login-forms-inside-other-pages" aria-label="Link to this section">#</a></h2>
+<p>Some sites embed the login or payment form of another site. OmniVault treats such a form as part of <em>its own</em> site, not of the page around it. If the two belong to different sites, OmniVault shows both and asks once whether to fill. Hidden or covered forms are never filled.</p>
+<p>If OmniVault does not find an embedded form, it probably has no access to websites. Turning on one of the website features fixes that.</p>
+<h2 id="one-time-codes">One-time codes<a class="anchor" href="#one-time-codes" aria-label="Link to this section">#</a></h2>
+<p>If an entry holds a one-time code (TOTP), OmniVault shows the current code with its remaining time. With <strong>Copy the verification code (TOTP) after filling in a login</strong> in the settings, the code is on your clipboard as soon as the login is filled.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="keepassxc.html"><span>Previous</span>KeePassXC and KeePass</a><a rel="next" href="items.html"><span>Next</span>Create and edit entries</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/fill.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#find-an-entry">Find an entry</a></li>
+<li><a href="#fill-a-login">Fill a login</a></li>
+<li><a href="#turn-on-the-website-features">Turn on the website features</a></li>
+<li><a href="#login-forms-inside-other-pages">Login forms inside other pages</a></li>
+<li><a href="#one-time-codes">One-time codes</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

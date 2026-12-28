@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passkeys – OmniVault Wiki</title>
+<meta name="description" content="Create passkeys with OmniVault, sign in to websites with them, and understand when your browser takes over.">
+<link rel="canonical" href="https://omnivau.lt/wiki/passkeys.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/passkeys.html">
+<meta property="og:title" content="Passkeys – OmniVault Wiki">
+<meta property="og:description" content="Create passkeys with OmniVault, sign in to websites with them, and understand when your browser takes over.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html" aria-current="page">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Passkeys</h1>
+<p>OmniVault can create passkeys and sign you in with them. It stores them in a Bitwarden or Vaultwarden account, in the same format the Bitwarden apps use, so they work there as well. The other password managers do not offer a way to store passkeys that OmniVault could use.</p>
+<h2 id="turn-passkeys-on">Turn passkeys on<a class="anchor" href="#turn-passkeys-on" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Add and unlock a <a href="bitwarden.html">Bitwarden or Vaultwarden account</a>.</li>
+<li>Under <strong>Settings → On websites</strong>, turn on <strong>Create passkeys with OmniVault and sign in with them</strong>.</li>
+<li>Allow access to websites when your browser asks, and reload pages that are already open.</li>
+</ol>
+<h2 id="create-a-passkey">Create a passkey<a class="anchor" href="#create-a-passkey" aria-label="Link to this section">#</a></h2>
+<p>Start on the website, usually in its security settings. When the site asks for a passkey, OmniVault opens a <strong>Save passkey?</strong> dialog. Choose an existing login or a new one and confirm.</p>
+<p>To save the passkey somewhere else, such as on your phone or a security key, choose <strong>Use another device or the browser</strong>.</p>
+<h2 id="sign-in">Sign in<a class="anchor" href="#sign-in" aria-label="Link to this section">#</a></h2>
+<p>When a website asks for a passkey, OmniVault lists the ones that fit. If the account is locked, you can unlock it right there. If OmniVault has no matching passkey, your browser's own dialog appears as usual.</p>
+<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Embedded pages:</strong> in Chromium browsers, passkeys also work inside a page embedded from another site if the outer page allows it. In Firefox, the browser handles those requests.</li>
+<li><strong>PRF and large blob:</strong> Bitwarden's format has no place for these passkey extensions, so OmniVault does not offer them. Websites that need them should use a different authenticator.</li>
+<li><strong>1Password logins:</strong> saving a login through OmniVault removes a passkey stored in it. See <a href="helper.html#1password">1Password</a>.</li>
+<li><strong>Bitwarden's new encryption format:</strong> accounts that use it are <a href="bitwarden.html#bitwardens-new-encryption-format">read-only</a>, so no new passkeys can be saved there.</li>
+</ul>
+<p>If the dialog does not appear, see <a href="troubleshooting.html#websites-filling-and-passkeys">Troubleshooting</a>.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="items.html"><span>Previous</span>Create and edit entries</a><a rel="next" href="tools.html"><span>Next</span>Copy, move, mirror and check</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/passkeys.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#turn-passkeys-on">Turn passkeys on</a></li>
+<li><a href="#create-a-passkey">Create a passkey</a></li>
+<li><a href="#sign-in">Sign in</a></li>
+<li><a href="#limits">Limits</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

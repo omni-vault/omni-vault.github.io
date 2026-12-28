@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create and edit entries – OmniVault Wiki</title>
+<meta name="description" content="Create logins, notes, cards and identities in OmniVault, generate passwords and usernames, and add one-time codes.">
+<link rel="canonical" href="https://omnivau.lt/wiki/items.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/items.html">
+<meta property="og:title" content="Create and edit entries – OmniVault Wiki">
+<meta property="og:description" content="Create logins, notes, cards and identities in OmniVault, generate passwords and usernames, and add one-time codes.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html" aria-current="page">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Create and edit entries</h1>
+<h2 id="create-an-entry">Create an entry<a class="anchor" href="#create-an-entry" aria-label="Link to this section">#</a></h2>
+<p>Click the plus sign (<strong>New</strong>) and choose <strong>New login</strong>, <strong>New note</strong>, <strong>New card</strong> or <strong>New identity</strong>. Choose the account it belongs to. OmniVault offers only what that account can store, so the choices differ between <a href="managers.html#what-works-with-each-manager">password managers</a>.</p>
+<p><strong>New sample identity</strong> fills in made-up details with an <code>example.com</code> address, for forms that do not need your real ones.</p>
+<h2 id="edit-an-entry">Edit an entry<a class="anchor" href="#edit-an-entry" aria-label="Link to this section">#</a></h2>
+<p>Open the entry and choose <strong>Edit</strong>. If you change the account while editing, OmniVault offers <strong>Save and move</strong> or <strong>Save and copy</strong> and tells you what the other account cannot store.</p>
+<p>If the entry was changed elsewhere in the meantime, most managers let OmniVault notice this, and it asks you to sync first. With pass, gopass and KeePassXC, the last change wins.</p>
+<h2 id="generate-passwords-and-usernames">Generate passwords and usernames<a class="anchor" href="#generate-passwords-and-usernames" aria-label="Link to this section">#</a></h2>
+<p>The dice at the top opens the <strong>Password generator</strong>. It creates:</p>
+<ul>
+<li><strong>Passwords</strong> with the length and characters you choose, optionally without look-alikes such as I, l, 1, O and 0</li>
+<li><strong>Passphrases</strong> of 3 to 20 random words</li>
+<li><strong>PINs</strong></li>
+<li><strong>Usernames:</strong> a random word, a plus address (<code>name+random@example.org</code>) or an address at your own catch-all domain</li>
+</ul>
+<p>Everything is generated on your computer. The last ten passwords, passphrases and PINs stay available until the browser closes, in case a website did not accept one.</p>
+<p>In the editor, the dice next to the username and password use the same settings. To insert a new password straight into a web page, right-click the field and choose <strong>Insert strong password (OmniVault)</strong>.</p>
+<h2 id="add-a-one-time-code">Add a one-time code<a class="anchor" href="#add-a-one-time-code" aria-label="Link to this section">#</a></h2>
+<p>You can store the secret of an authenticator app in a login and let OmniVault show the codes:</p>
+<ol>
+<li>Open the page with the QR code, then open OmniVault from the toolbar.</li>
+<li>Edit the login and click <strong>Scan QR code on the page</strong>.</li>
+<li>Save.</li>
+</ol>
+<p>OmniVault takes one screenshot of the visible part of the tab, reads the code and discards the picture. If the website shows a text key instead, paste it into the field.</p>
+<div class="note"><p>Keeping the password and the one-time code in the same place is convenient, but anyone who gets into that vault has both. For your most important accounts, consider keeping the code in a separate app.</p></div>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="fill.html"><span>Previous</span>Find and fill logins</a><a rel="next" href="passkeys.html"><span>Next</span>Passkeys</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/items.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#create-an-entry">Create an entry</a></li>
+<li><a href="#edit-an-entry">Edit an entry</a></li>
+<li><a href="#generate-passwords-and-usernames">Generate passwords and usernames</a></li>
+<li><a href="#add-a-one-time-code">Add a one-time code</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

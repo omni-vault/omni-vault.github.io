@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting – OmniVault Wiki</title>
+<meta name="description" content="Fixes for common OmniVault problems with signing in, filling, passkeys, the local helper and KeePassXC.">
+<link rel="canonical" href="https://omnivau.lt/wiki/troubleshooting.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/troubleshooting.html">
+<meta property="og:title" content="Troubleshooting – OmniVault Wiki">
+<meta property="og:description" content="Fixes for common OmniVault problems with signing in, filling, passkeys, the local helper and KeePassXC.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Troubleshooting</h1>
+<h2 id="signing-in">Signing in<a class="anchor" href="#signing-in" aria-label="Link to this section">#</a></h2>
+<h3 id="too-many-requests">&quot;Too many requests&quot;<a class="anchor" href="#too-many-requests" aria-label="Link to this section">#</a></h3>
+<p>Your server limits sign-in attempts for a while. Wait about a minute and try again.</p>
+<h3 id="the-server-asks-for-a-captcha">&quot;The server asks for a captcha&quot;<a class="anchor" href="#the-server-asks-for-a-captcha" aria-label="Link to this section">#</a></h3>
+<p>Sign in once in the web vault in the same browser, then try again in OmniVault.</p>
+<h3 id="your-account-only-uses-two-step-methods-omnivault-doesnt-support">&quot;Your account only uses two-step methods OmniVault doesn't support&quot;<a class="anchor" href="#your-account-only-uses-two-step-methods-omnivault-doesnt-support" aria-label="Link to this section">#</a></h3>
+<p>Sign in with your <a href="bitwarden.html#two-step-login">API key</a> instead.</p>
+<h3 id="cant-reach-the-server">&quot;Can't reach the server&quot;<a class="anchor" href="#cant-reach-the-server" aria-label="Link to this section">#</a></h3>
+<p>Check the address in the account settings and open it in a tab. If your browser warns about the certificate there, OmniVault cannot connect either. Also check that OmniVault still has permission to access that address.</p>
+<h3 id="passbolt-keeps-asking-for-the-code">Passbolt keeps asking for the code<a class="anchor" href="#passbolt-keeps-asking-for-the-code" aria-label="Link to this section">#</a></h3>
+<p>See <a href="passbolt.html#second-factor">Second factor</a>.</p>
+<h3 id="the-pin-is-not-offered">The PIN is not offered<a class="anchor" href="#the-pin-is-not-offered" aria-label="Link to this section">#</a></h3>
+<p>The PIN and device unlock reopen accounts only after OmniVault has locked all of them together. After a browser restart, or if you locked a single account, you need your master password.</p>
+<h2 id="websites-filling-and-passkeys">Websites, filling and passkeys<a class="anchor" href="#websites-filling-and-passkeys" aria-label="Link to this section">#</a></h2>
+<h3 id="no-login-form-found-on-this-page">&quot;No login form found on this page&quot;<a class="anchor" href="#no-login-form-found-on-this-page" aria-label="Link to this section">#</a></h3>
+<p>The form may be embedded from another site, which OmniVault can reach only with <a href="fill.html#login-forms-inside-other-pages">access to websites</a>. Some sites also show the password field only after the username. Fill again when it appears.</p>
+<h3 id="the-shortcut-does-nothing">The shortcut does nothing<a class="anchor" href="#the-shortcut-does-nothing" aria-label="Link to this section">#</a></h3>
+<p>Another program or extension may use the same keys. Look under <strong>Settings → Keyboard shortcuts</strong> to see what is active.</p>
+<h3 id="the-button-the-save-prompt-or-passkeys-do-not-appear">The button, the save prompt or passkeys do not appear<a class="anchor" href="#the-button-the-save-prompt-or-passkeys-do-not-appear" aria-label="Link to this section">#</a></h3>
+<p>Reload the page. Pages that were open when you turned the feature on do not have it yet. OmniVault cannot work on browser pages, such as settings, or on the extension stores.</p>
+<h3 id="the-form-is-covered-or-invisible">&quot;The form is covered or invisible&quot;<a class="anchor" href="#the-form-is-covered-or-invisible" aria-label="Link to this section">#</a></h3>
+<p>OmniVault does not fill forms you cannot see. Close cookie banners or other overlays and try again.</p>
+<h3 id="the-browsers-passkey-dialog-appears-instead-of-omnivault">The browser's passkey dialog appears instead of OmniVault<a class="anchor" href="#the-browsers-passkey-dialog-appears-instead-of-omnivault" aria-label="Link to this section">#</a></h3>
+<p>Either no unlocked or known account has a passkey for this site, or the website feature is off. Passkeys need a Bitwarden or Vaultwarden account.</p>
+<h2 id="the-local-helper">The local helper<a class="anchor" href="#the-local-helper" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Message</th><th scope="col">What to do</th></tr></thead><tbody>
+<tr><th scope="row">&quot;The OmniVault helper app isn't installed&quot;</th><td>Run <code>python3 install.py</code>. For your own build, add <code>--chrome-id</code> with the correct ID</td></tr>
+<tr><th scope="row">&quot;The OmniVault helper app is out of date&quot;</th><td>Download the <a href="helper.html#update-or-remove-the-helper">latest helper</a> and run <code>python3 install.py</code> again</td></tr>
+<tr><th scope="row">&quot;… isn't installed&quot; or &quot;… wasn't found&quot;</th><td>Install the manager's program, or <a href="helper.html#if-the-program-is-not-found">tell the helper where it is</a></td></tr>
+<tr><th scope="row">The account stays locked</th><td>Sign in in a terminal, such as with <code>op signin</code> or <code>lpass login</code>, or unlock your GnuPG key</td></tr>
+<tr><th scope="row">&quot;Dashlane: the vault is locked&quot;</th><td>See <a href="helper.html#dashlane">Dashlane</a></td></tr>
+<tr><th scope="row">&quot;The pass-cli session is locked with a PIN&quot;</th><td>Run <code>pass-cli session unlock</code> in a terminal</td></tr>
+<tr><th scope="row">&quot;Your account is not yet allowed to use our CLI&quot;</th><td>Proton has not enabled the program for your plan</td></tr>
+</tbody></table></div>
+<p>If your browser was installed as a Snap or Flatpak package, its sandbox may stop it from starting programs on your computer. Try a browser from your distribution's regular packages or from its vendor.</p>
+<h2 id="keepassxc">KeePassXC<a class="anchor" href="#keepassxc" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Message</th><th scope="col">What to do</th></tr></thead><tbody>
+<tr><th scope="row">&quot;KeePassXC doesn't allow listing the items&quot;</th><td>Turn on <em>Allow keepassxc-proxy to list all entries</em> under <em>Settings → Browser Integration → Advanced</em> in KeePassXC</td></tr>
+<tr><th scope="row">&quot;KeePassXC: The database is locked&quot;</th><td>Unlock the database in KeePassXC</td></tr>
+<tr><th scope="row">&quot;KeePassXC doesn't recognize this connection (anymore)&quot;</th><td>Edit the account in OmniVault and connect again</td></tr>
+<tr><th scope="row">&quot;KeePassXC isn't responding&quot;</th><td>Look for a question waiting in the KeePassXC window</td></tr>
+</tbody></table></div>
+<h2 id="still-stuck">Still stuck<a class="anchor" href="#still-stuck" aria-label="Link to this section">#</a></h2>
+<p><a href="contribute.html#report-a-problem">Report the problem</a> with your browser, the OmniVault version from <strong>Settings → About</strong> and the exact message. Leave out passwords, codes and entry names.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="desktop.html"><span>Previous</span>OmniVault Desktop</a><a rel="next" href="faq.html"><span>Next</span>Questions and answers</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/troubleshooting.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#signing-in">Signing in</a></li>
+<li><a href="#websites-filling-and-passkeys">Websites, filling and passkeys</a></li>
+<li><a href="#the-local-helper">The local helper</a></li>
+<li><a href="#keepassxc">KeePassXC</a></li>
+<li><a href="#still-stuck">Still stuck</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

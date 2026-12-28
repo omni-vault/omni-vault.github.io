@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser permissions – OmniVault Wiki</title>
+<meta name="description" content="Why OmniVault asks for each browser permission, when it asks, and what still works without it.">
+<link rel="canonical" href="https://omnivau.lt/wiki/permissions.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/permissions.html">
+<meta property="og:title" content="Browser permissions – OmniVault Wiki">
+<meta property="og:description" content="Why OmniVault asks for each browser permission, when it asks, and what still works without it.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html" aria-current="page">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Browser permissions</h1>
+<p>OmniVault starts with few permissions and asks for more only when a feature needs them.</p>
+<h2 id="from-the-start">From the start<a class="anchor" href="#from-the-start" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Permission</th><th scope="col">Used for</th></tr></thead><tbody>
+<tr><th scope="row">Access to bitwarden.com and bitwarden.eu</th><td>Signing in to Bitwarden's cloud</td></tr>
+<tr><th scope="row">The current tab, when you use OmniVault on it</th><td>Finding matching logins, filling them and scanning a QR code</td></tr>
+<tr><th scope="row">Storage</th><td>Settings, and the unlocked session in memory</td></tr>
+<tr><th scope="row">Clipboard (write only)</th><td>Copying and clearing values; OmniVault never reads your clipboard</td></tr>
+<tr><th scope="row">Idle state and alarms</th><td>Locking, clearing the clipboard and automatic sync</td></tr>
+<tr><th scope="row">Context menu</th><td>The two right-click entries</td></tr>
+</tbody></table></div>
+<h2 id="only-when-you-need-them">Only when you need them<a class="anchor" href="#only-when-you-need-them" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Permission</th><th scope="col">Asked when</th><th scope="col">Without it</th></tr></thead><tbody>
+<tr><th scope="row">Your own server's address</th><td>You add a self-hosted account</td><td>That account cannot connect</td></tr>
+<tr><th scope="row">All websites</th><td>You turn on a <a href="fill.html#turn-on-the-website-features">website feature</a></td><td>You can still fill from the popup, by shortcut and by right-click</td></tr>
+<tr><th scope="row">Native applications</th><td>You connect an account that uses the <a href="helper.html">helper</a> or KeePassXC</td><td>Those accounts cannot connect</td></tr>
+<tr><th scope="row">Cookies</th><td>You enter a second factor for <a href="passbolt.html#second-factor">Passbolt</a></td><td>Passbolt asks for the code more often</td></tr>
+<tr><th scope="row"><code>*.blob.core.windows.net</code></th><td>You upload a file to Bitwarden's cloud</td><td>No uploads there</td></tr>
+<tr><th scope="row"><code>api.pwnedpasswords.com</code></th><td>You start the <a href="tools.html#find-duplicates-and-weak-passwords">breach check</a></td><td>The other password checks still work</td></tr>
+</tbody></table></div>
+<p>You can withdraw these at any time in your browser's settings for the extension.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="security.html"><span>Previous</span>Security model</a><a rel="next" href="desktop.html"><span>Next</span>OmniVault Desktop</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/permissions.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#from-the-start">From the start</a></li>
+<li><a href="#only-when-you-need-them">Only when you need them</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

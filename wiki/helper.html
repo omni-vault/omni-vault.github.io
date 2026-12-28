@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The local helper – OmniVault Wiki</title>
+<meta name="description" content="Set up the OmniVault helper for pass, gopass, 1Password, LastPass, Dashlane and Proton Pass.">
+<link rel="canonical" href="https://omnivau.lt/wiki/helper.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/helper.html">
+<meta property="og:title" content="The local helper – OmniVault Wiki">
+<meta property="og:description" content="Set up the OmniVault helper for pass, gopass, 1Password, LastPass, Dashlane and Proton Pass.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html" aria-current="page">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>The local helper</h1>
+<p>pass, gopass, 1Password, LastPass, Dashlane and Proton Pass have no server interface that OmniVault could use, but each has a command-line program. A small helper on your computer connects OmniVault to that program.</p>
+<p>The helper needs Python 3.8 or later and nothing else. It does not include any of the programs: you install them and sign in to them yourself, so OmniVault never sees your master password for these managers.</p>
+<h2 id="set-up-the-program">Set up the program<a class="anchor" href="#set-up-the-program" aria-label="Link to this section">#</a></h2>
+<p>Install the program from its provider and sign in once in a terminal. Then check that it works:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Password manager</th><th scope="col">Program</th><th scope="col">Sign in</th><th scope="col">Check</th></tr></thead><tbody>
+<tr><th scope="row">pass</th><td><code>pass</code> and GnuPG</td><td><code>pass init &lt;gpg-id&gt;</code></td><td><code>pass ls</code></td></tr>
+<tr><th scope="row">gopass</th><td><code>gopass</code> 1.15 or later and GnuPG</td><td><code>gopass setup</code></td><td><code>gopass ls</code></td></tr>
+<tr><th scope="row">1Password</th><td><code>op</code> 2.x</td><td><code>op signin</code></td><td><code>op whoami</code></td></tr>
+<tr><th scope="row">LastPass</th><td><code>lpass</code></td><td><code>lpass login &lt;email&gt;</code></td><td><code>lpass status</code></td></tr>
+<tr><th scope="row">Dashlane</th><td><code>dcli</code> 6 or later</td><td><code>dcli sync</code></td><td><code>dcli status</code></td></tr>
+<tr><th scope="row">Proton Pass</th><td><code>pass-cli</code> 2.3 or later</td><td><code>pass-cli login</code></td><td><code>pass-cli info</code></td></tr>
+</tbody></table></div>
+<h2 id="register-the-helper">Register the helper<a class="anchor" href="#register-the-helper" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Download <code>omnivault-helper-&lt;version&gt;.zip</code> from the <a href="https://github.com/omni-vault/OmniVault/releases/latest">latest release</a> and unpack it.</li>
+<li>Open a terminal in the unpacked folder and run:
+<pre tabindex="0"><code>python3 install.py</code></pre>
+<p>This registers the helper for the version from the Chrome Web Store and for Firefox. If you loaded a build of your own into a Chromium browser, add its ID from <code>chrome://extensions</code>:</p>
+<pre tabindex="0"><code>python3 install.py --chrome-id &lt;EXTENSION-ID&gt;</code></pre></li>
+</ol>
+<ol>
+<li>In OmniVault, choose <strong>Add account</strong>, pick the manager and click <strong>Connect</strong>. Your browser asks once whether OmniVault may communicate with native applications.</li>
+</ol>
+<h2 id="update-or-remove-the-helper">Update or remove the helper<a class="anchor" href="#update-or-remove-the-helper" aria-label="Link to this section">#</a></h2>
+<p>Your browser updates the extension but not the helper. If OmniVault says that the helper is out of date, download the new one and run <code>python3 install.py</code> again.</p>
+<p>To remove it, run <code>python3 install.py --uninstall</code>.</p>
+<h2 id="pass-and-gopass">pass and gopass<a class="anchor" href="#pass-and-gopass" aria-label="Link to this section">#</a></h2>
+<p>By default OmniVault decrypts every entry when it syncs, so that search knows usernames and websites. If your key is on a smartcard or needs a touch for each use, set <strong>Decrypt items</strong> in the account to <strong>Only when opening, copying or filling</strong>. The list then comes from the file names alone.</p>
+<p>In that mode OmniVault takes the website from the path, as in <code>web/github.com</code> or <code>websites/github.com/ada</code>. An entry whose website is only written inside the file does not match a page until you have opened it once.</p>
+<p>Entries follow the usual layout: the password in the first line, then lines such as <code>login: ada</code> and <code>url: https://example.org</code>. One-time codes are read from an <code>otpauth://</code> line. Deleting is permanent, because there is no trash.</p>
+<h2 id="1password">1Password<a class="anchor" href="#1password" aria-label="Link to this section">#</a></h2>
+<p>Logins, notes, cards and identities can be created and edited. Deleted items go to 1Password's <em>Recently Deleted</em>.</p>
+<div class="note"><p><strong>Logins with a passkey:</strong> edit them in the 1Password app, not in OmniVault. The <code>op</code> program does not show passkeys, and saving a login through it removes the passkey.</p></div>
+<p>The address of an identity cannot be changed through <code>op</code>. A new address goes into the notes.</p>
+<h2 id="lastpass">LastPass<a class="anchor" href="#lastpass" aria-label="Link to this section">#</a></h2>
+<p>Logins and notes can be created, edited and deleted, and attachments downloaded. The <code>lpass</code> program does not hand out one-time codes, custom fields or the password history. Deleting is permanent from OmniVault's point of view.</p>
+<h2 id="dashlane">Dashlane<a class="anchor" href="#dashlane" aria-label="Link to this section">#</a></h2>
+<p>Dashlane is read-only, because <code>dcli</code> can only read. You see logins with their one-time codes, secure notes, secrets, identities and IDs, but no cards.</p>
+<p><code>dcli</code> must keep your master password saved, which is its default. If OmniVault reports the vault as locked, run:</p>
+<pre tabindex="0"><code>dcli configure save-master-password true
+dcli sync</code></pre>
+<h2 id="proton-pass">Proton Pass<a class="anchor" href="#proton-pass" aria-label="Link to this section">#</a></h2>
+<p>Proton offers <code>pass-cli</code> only on paid plans. On other accounts it answers &quot;Your account is not yet allowed to use our CLI&quot;, and OmniVault cannot connect. One-time codes and custom fields can be read but not changed.</p>
+<div class="note"><p><strong>When you edit an entry,</strong> <code>pass-cli</code> accepts new values only on its command line. For that short moment, other programs running under your own user account could see them.</p></div>
+<h2 id="if-the-program-is-not-found">If the program is not found<a class="anchor" href="#if-the-program-is-not-found" aria-label="Link to this section">#</a></h2>
+<p>The helper looks in your <code>PATH</code>, <code>/opt/homebrew/bin</code>, <code>/usr/local/bin</code>, <code>~/.local/bin</code> and <code>~/bin</code>. For other locations and a self-test you can run yourself, see the <a href="https://github.com/omni-vault/OmniVault/blob/main/native/README.md">helper's documentation</a>. Common messages are explained in <a href="troubleshooting.html#the-local-helper">Troubleshooting</a>.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="psono.html"><span>Previous</span>Psono</a><a rel="next" href="keepassxc.html"><span>Next</span>KeePassXC and KeePass</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/helper.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#set-up-the-program">Set up the program</a></li>
+<li><a href="#register-the-helper">Register the helper</a></li>
+<li><a href="#update-or-remove-the-helper">Update or remove the helper</a></li>
+<li><a href="#pass-and-gopass">pass and gopass</a></li>
+<li><a href="#1password">1Password</a></li>
+<li><a href="#lastpass">LastPass</a></li>
+<li><a href="#dashlane">Dashlane</a></li>
+<li><a href="#proton-pass">Proton Pass</a></li>
+<li><a href="#if-the-program-is-not-found">If the program is not found</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

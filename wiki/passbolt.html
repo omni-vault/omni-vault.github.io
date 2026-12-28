@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passbolt – OmniVault Wiki</title>
+<meta name="description" content="Connect a Passbolt v4 or v5 server to OmniVault, stay signed in with a second factor, and share entries.">
+<link rel="canonical" href="https://omnivau.lt/wiki/passbolt.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/passbolt.html">
+<meta property="og:title" content="Passbolt – OmniVault Wiki">
+<meta property="og:description" content="Connect a Passbolt v4 or v5 server to OmniVault, stay signed in with a second factor, and share entries.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html" aria-current="page">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Passbolt</h1>
+<p>OmniVault talks to your Passbolt server directly and does the OpenPGP encryption in your browser. It supports Passbolt v4 and v5, including encrypted metadata.</p>
+<h2 id="connect">Connect<a class="anchor" href="#connect" aria-label="Link to this section">#</a></h2>
+<p>You need three things:</p>
+<ul>
+<li>the full address of your server, starting with <code>https://</code></li>
+<li>your user ID</li>
+<li>your private key, which you saved as the <em>recovery kit</em> when you set up Passbolt</li>
+</ul>
+<p>Choose <strong>Add account → Passbolt</strong>, enter the address and the user ID, and load the key file with <strong>Load recovery kit …</strong>. Unlock with your passphrase. OmniVault keeps the private key in the passphrase-protected form it came in and never stores the passphrase.</p>
+<p>On the first sign-in OmniVault remembers your server's key. If that key ever changes, OmniVault refuses to sign in. If you did not expect a change, ask your administrator before you do anything else.</p>
+<h2 id="second-factor">Second factor<a class="anchor" href="#second-factor" aria-label="Link to this section">#</a></h2>
+<p>An authenticator app and YubiKey OTP work. Duo does not work with Passbolt yet.</p>
+<p>Passbolt sessions are short, usually five minutes. To stay signed in, use one of these:</p>
+<ul>
+<li><strong>Allow the cookies permission</strong> when OmniVault asks for it. OmniVault then renews the session by itself. It reads and deletes only Passbolt's own session cookie. This needs <code>https</code>.</li>
+<li><strong>Tick &quot;Remember the second factor for 30 days&quot;.</strong> This also applies to the Passbolt web app in the same browser.</li>
+</ul>
+<p>Without either, OmniVault asks for the code again when the session ends.</p>
+<h2 id="share">Share<a class="anchor" href="#share" aria-label="Link to this section">#</a></h2>
+<p>Open an entry and choose <strong>Share …</strong> to give people or groups access or to change it. Folders can be shared too. The change is passed on to the entries you own inside the folder.</p>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Notes without a password and custom fields need Passbolt v5 with encrypted metadata, which an administrator turns on.</li>
+<li>Passbolt has no trash. Deleting an entry is permanent.</li>
+<li>Passbolt cannot store passkeys.</li>
+</ul>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="bitwarden.html"><span>Previous</span>Bitwarden and Vaultwarden</a><a rel="next" href="vault.html"><span>Next</span>HashiCorp Vault and OpenBao</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/passbolt.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#connect">Connect</a></li>
+<li><a href="#second-factor">Second factor</a></li>
+<li><a href="#share">Share</a></li>
+<li><a href="#good-to-know">Good to know</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

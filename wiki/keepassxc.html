@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeePassXC and KeePass – OmniVault Wiki</title>
+<meta name="description" content="Connect a running KeePassXC to OmniVault, or import a KeePass database file.">
+<link rel="canonical" href="https://omnivau.lt/wiki/keepassxc.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/keepassxc.html">
+<meta property="og:title" content="KeePassXC and KeePass – OmniVault Wiki">
+<meta property="og:description" content="Connect a running KeePassXC to OmniVault, or import a KeePass database file.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html" aria-current="page">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>KeePassXC and KeePass</h1>
+<p>There are two ways to use KeePass entries in OmniVault: connect to a running KeePassXC, or <a href="#import-a-database-file">import the database file</a> into another account.</p>
+<h2 id="connect-keepassxc">Connect KeePassXC<a class="anchor" href="#connect-keepassxc" aria-label="Link to this section">#</a></h2>
+<p>OmniVault uses KeePassXC's own browser integration. The helper itself is not involved, but its installer sets up the connection.</p>
+<ol>
+<li>In KeePassXC, open <em>Settings → Browser Integration</em> and turn it on. Under <em>Advanced</em>, also turn on <em>Allow keepassxc-proxy to list all entries</em>. Without it, OmniVault cannot show your entries.</li>
+<li>Download and unpack the <a href="helper.html#register-the-helper">helper</a>, open a terminal in its folder and run:
+<pre tabindex="0"><code>python3 install.py --keepassxc</code></pre>
+<p>If it does not find KeePassXC's proxy program, add <code>--keepassxc-proxy &lt;PATH&gt;</code>. For an extension you built yourself, add <code>--chrome-id &lt;EXTENSION-ID&gt;</code>.</p></li>
+<li>Open your database in KeePassXC. In OmniVault, choose <strong>Add account → KeePassXC → Connect</strong>. KeePassXC asks you to accept the connection and give it a name.</li>
+</ol>
+<p>To remove the connection, open <em>Database → Database Settings → Browser Integration</em> in KeePassXC.</p>
+<h2 id="what-works">What works<a class="anchor" href="#what-works" aria-label="Link to this section">#</a></h2>
+<p>You can list, fill, create, edit and delete logins, see the current one-time code and create groups. KeePassXC may ask you to confirm when OmniVault reads or deletes an entry.</p>
+<p>KeePassXC's interface does not offer notes, custom fields, one-time code secrets, title changes or moving entries. Entries without a website address cannot be opened.</p>
+<p>This connection has been tested against a simulated KeePassXC only.</p>
+<h2 id="import-a-database-file">Import a database file<a class="anchor" href="#import-a-database-file" aria-label="Link to this section">#</a></h2>
+<p>You can import a <code>.kdbx</code> file (KDBX 3.1 or 4) into any account OmniVault can write to. Open <strong>Tools → Import &amp; export</strong>, choose the file, and enter the master password and the key file if you use one. The file is decrypted in your browser and not changed.</p>
+<p>This is a one-time copy. Later changes in the file do not appear in OmniVault.</p>
+<p>Not supported are KeePass 1 files (<code>.kdb</code>) and databases encrypted with Twofish. Save them as <code>.kdbx</code> with AES-256 or ChaCha20 first.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="helper.html"><span>Previous</span>The local helper</a><a rel="next" href="fill.html"><span>Next</span>Find and fill logins</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/keepassxc.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#connect-keepassxc">Connect KeePassXC</a></li>
+<li><a href="#what-works">What works</a></li>
+<li><a href="#import-a-database-file">Import a database file</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
