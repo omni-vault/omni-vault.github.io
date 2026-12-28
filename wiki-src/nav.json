@@ -1,0 +1,8 @@
+[
+  { "title": "Start here", "pages": ["index", "install", "accounts"] },
+  { "title": "Password managers", "pages": ["managers", "bitwarden", "passbolt", "vault", "psono", "helper", "keepassxc"] },
+  { "title": "Using OmniVault", "pages": ["fill", "items", "passkeys", "tools", "import-export", "send-emergency", "settings"] },
+  { "title": "Security", "pages": ["security", "permissions"] },
+  { "title": "Desktop app", "pages": ["desktop"] },
+  { "title": "Help", "pages": ["troubleshooting", "faq", "contribute"] }
+]

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings and shortcuts – OmniVault Wiki</title>
+<meta name="description" content="All settings of the OmniVault extension with their defaults, and the keyboard shortcuts.">
+<link rel="canonical" href="https://omnivau.lt/wiki/settings.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/settings.html">
+<meta property="og:title" content="Settings and shortcuts – OmniVault Wiki">
+<meta property="og:description" content="All settings of the OmniVault extension with their defaults, and the keyboard shortcuts.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html" aria-current="page">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Settings and shortcuts</h1>
+<p>Open the settings with the gear at the top of OmniVault. Changes are saved immediately.</p>
+<h2 id="settings-and-their-defaults">Settings and their defaults<a class="anchor" href="#settings-and-their-defaults" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Setting</th><th scope="col">Default</th></tr></thead><tbody>
+<tr><th scope="row">Language</th><td>Your browser's language</td></tr>
+<tr><th scope="row">Clicking the OmniVault icon opens</th><td>Popup</td></tr>
+<tr><th scope="row">Lock after inactivity</th><td>15 minutes</td></tr>
+<tr><th scope="row">Lock when the computer locks</th><td>On</td></tr>
+<tr><th scope="row">Clear copied passwords from the clipboard after</th><td>30 seconds</td></tr>
+<tr><th scope="row">Copy the verification code (TOTP) after filling in a login</th><td>Off</td></tr>
+<tr><th scope="row">PIN and device unlock</th><td>Not set up</td></tr>
+<tr><th scope="row">Show an OmniVault button in login fields</th><td>Off</td></tr>
+<tr><th scope="row">Offer to save new logins and updated passwords</th><td>Off</td></tr>
+<tr><th scope="row">Create passkeys with OmniVault and sign in with them</th><td>Off</td></tr>
+<tr><th scope="row">Sync unlocked accounts</th><td>Off</td></tr>
+</tbody></table></div>
+<p>The interface is available in English, German, Spanish, French, Italian, Portuguese (Brazil), Simplified Chinese and Japanese.</p>
+<p>Settings belong to this browser profile. OmniVault does not sync them.</p>
+<h2 id="what-the-settings-mean-for-your-security">What the settings mean for your security<a class="anchor" href="#what-the-settings-mean-for-your-security" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Setting</th><th scope="col">If you change it</th></tr></thead><tbody>
+<tr><th scope="row">Lock after inactivity</th><td>A longer time leaves your vaults open longer when you walk away. <a href="accounts.html#lock-and-unlock">More</a></td></tr>
+<tr><th scope="row">Lock when the computer locks</th><td>When off, OmniVault stays unlocked behind the lock screen until its own time runs out</td></tr>
+<tr><th scope="row">Clear copied passwords from the clipboard after</th><td>A longer time gives other programs more time to read them. <a href="fill.html#find-an-entry">More</a></td></tr>
+<tr><th scope="row">Copy the verification code (TOTP) after filling in a login</th><td>Puts a code on the clipboard each time you fill such a login</td></tr>
+<tr><th scope="row">PIN and device unlock</th><td>Keeps a sealed copy of the session in memory while locked. <a href="security.html#pin-and-device-unlock">More</a></td></tr>
+<tr><th scope="row">The three options under <strong>On websites</strong></th><td>OmniVault gets access to all websites. <a href="fill.html#turn-on-the-website-features">More</a></td></tr>
+<tr><th scope="row">Clicking the OmniVault icon opens</th><td>An open sidebar can be read by people looking at your screen</td></tr>
+<tr><th scope="row">Sync unlocked accounts</th><td><a href="tools.html#mirror-one-account-to-another">Mirror rules</a> then run without a click</td></tr>
+</tbody></table></div>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts<a class="anchor" href="#keyboard-shortcuts" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Action</th><th scope="col">Windows, Linux</th><th scope="col">macOS</th></tr></thead><tbody>
+<tr><th scope="row">Open OmniVault</th><td><code>Alt+Shift+O</code></td><td><code>Alt+Shift+O</code></td></tr>
+<tr><th scope="row">Fill the login for this site</th><td><code>Ctrl+Shift+L</code></td><td><code>⌘+Shift+L</code></td></tr>
+</tbody></table></div>
+<p>To change them, open <code>chrome://extensions/shortcuts</code> in a Chromium browser. In Firefox, open the add-ons page and choose <em>Manage Extension Shortcuts</em> from the gear menu. The settings show the shortcuts that are active now. If one says <strong>Not set</strong>, another extension or your browser probably uses the same keys.</p>
+<p>In OmniVault itself, <code>Esc</code> goes back one view.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="send-emergency.html"><span>Previous</span>Send and emergency access</a><a rel="next" href="security.html"><span>Next</span>Security model</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/settings.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#settings-and-their-defaults">Settings and their defaults</a></li>
+<li><a href="#what-the-settings-mean-for-your-security">What the settings mean for your security</a></li>
+<li><a href="#keyboard-shortcuts">Keyboard shortcuts</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

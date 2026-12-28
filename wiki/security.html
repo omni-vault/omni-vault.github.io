@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security model – OmniVault Wiki</title>
+<meta name="description" content="What OmniVault protects, what it stores, how PIN and device unlock work, and what it cannot protect you from.">
+<link rel="canonical" href="https://omnivau.lt/wiki/security.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/security.html">
+<meta property="og:title" content="Security model – OmniVault Wiki">
+<meta property="og:description" content="What OmniVault protects, what it stores, how PIN and device unlock work, and what it cannot protect you from.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html" aria-current="page">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Security model</h1>
+<p>This page explains the design in plain terms. The complete list of what is stored and sent is in the <a href="../privacy.html">privacy policy</a>.</p>
+<h2 id="the-basics">The basics<a class="anchor" href="#the-basics" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>No servers of our own.</strong> OmniVault talks to your password manager and to nothing else, apart from the breach check if you allow it. There is no telemetry.</li>
+<li><strong>Decryption on your computer.</strong> Vaults are decrypted in the browser or by the manager's own program.</li>
+<li><strong>Master passwords are never stored.</strong> Decrypted keys are kept in the browser's session memory. They are gone when you lock OmniVault or close the browser.</li>
+<li><strong>Nothing is filled without you.</strong> Websites do not learn which entries you have, and get a login only after you ask for it.</li>
+<li><strong>Established cryptography.</strong> OmniVault uses the browser's own functions and well-known open-source libraries, listed in the <a href="https://github.com/omni-vault/OmniVault/blob/main/THIRD_PARTY_NOTICES.md">third-party notices</a>. It contains no code from the official password manager apps.</li>
+</ul>
+<h2 id="what-stays-in-your-browser">What stays in your browser<a class="anchor" href="#what-stays-in-your-browser" aria-label="Link to this section">#</a></h2>
+<p>After a restart, OmniVault still has your account settings (such as server address and email address), your preferences, mirror rules, and for Passbolt your private key in its passphrase-protected form. It has no vault contents, no master passwords and no sign-in tokens.</p>
+<p>To recognize a site with a passkey while an account is locked, OmniVault stores salted hashes of those websites, not the addresses.</p>
+<h2 id="pin-and-device-unlock">PIN and device unlock<a class="anchor" href="#pin-and-device-unlock" aria-label="Link to this section">#</a></h2>
+<p>When OmniVault locks all accounts, automatically or with the lock button, it can keep your session as a sealed copy in memory. The seal opens with your PIN or with your device.</p>
+<ul>
+<li>The PIN itself is not stored. Five wrong attempts discard the sealed copy, which is why a short PIN is enough.</li>
+<li>With device unlock, Windows Hello, Touch ID, your phone or a security key releases the secret only after verifying you.</li>
+<li>The sealed copy is never written to disk. After a browser restart, only your master password opens the account.</li>
+</ul>
+<h2 id="what-your-choices-change">What your choices change<a class="anchor" href="#what-your-choices-change" aria-label="Link to this section">#</a></h2>
+<p>Most risks depend on how you use OmniVault. Each guide has a note marked <strong>Security</strong> next to the feature it is about. These matter most:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Choice</th><th scope="col">What to consider</th></tr></thead><tbody>
+<tr><th scope="row">Time until OmniVault locks, PIN, device unlock</th><td><a href="accounts.html#lock-and-unlock">Add and unlock accounts</a></td></tr>
+<tr><th scope="row">Copying instead of filling</th><td><a href="fill.html#find-an-entry">Clipboard</a></td></tr>
+<tr><th scope="row">Access to all websites</th><td><a href="fill.html#turn-on-the-website-features">Website features</a></td></tr>
+<tr><th scope="row">One-time codes next to passwords</th><td><a href="items.html#add-a-one-time-code">Add a one-time code</a></td></tr>
+<tr><th scope="row">Passkeys in a vault</th><td><a href="passkeys.html#create-a-passkey">Create a passkey</a></td></tr>
+<tr><th scope="row">Unencrypted export files</th><td><a href="import-export.html#export-your-entries">Export your entries</a></td></tr>
+<tr><th scope="row">Mirroring between accounts</th><td><a href="tools.html#mirror-one-account-to-another">Mirror one account to another</a></td></tr>
+<tr><th scope="row">Programs that stay signed in</th><td><a href="helper.html">The local helper</a></td></tr>
+<tr><th scope="row">All settings at a glance</th><td><a href="settings.html#what-the-settings-mean-for-your-security">Settings</a></td></tr>
+</tbody></table></div>
+<h2 id="changed-servers">Changed servers<a class="anchor" href="#changed-servers" aria-label="Link to this section">#</a></h2>
+<p>For Passbolt and Psono, OmniVault remembers the server's key from the first sign-in and refuses to continue if it changes. For the other managers it relies on the <code>https</code> connection.</p>
+<h2 id="what-omnivault-cannot-protect-you-from">What OmniVault cannot protect you from<a class="anchor" href="#what-omnivault-cannot-protect-you-from" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Malicious software on your computer.</strong> A program running under your user account can read what your browser holds while OmniVault is unlocked.</li>
+<li><strong>A changed web page.</strong> Once a login is filled in, the website has it.</li>
+<li><strong>Someone at your unlocked computer.</strong> Keep the automatic lock on.</li>
+<li><strong>Losing your master password.</strong> OmniVault cannot recover it. Only your password manager may be able to help.</li>
+</ul>
+<p>One more thing is worth weighing: while several accounts are unlocked, one place gives access to all of them. If an account needs to be kept apart, leave it locked or do not add it.</p>
+<h2 id="review-it-yourself">Review it yourself<a class="anchor" href="#review-it-yourself" aria-label="Link to this section">#</a></h2>
+<p>OmniVault is a young open-source project and has not had an independent security audit. The <a href="https://github.com/omni-vault/OmniVault">source code</a> is public, and <a href="install.html#check-a-release">release packages can be reproduced</a>.</p>
+<h2 id="report-a-vulnerability">Report a vulnerability<a class="anchor" href="#report-a-vulnerability" aria-label="Link to this section">#</a></h2>
+<p>Please report security problems privately through <a href="https://github.com/omni-vault/OmniVault/security/advisories/new">GitHub's security advisories</a>, not in a public issue. This is also the right place for problems in the desktop app.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="settings.html"><span>Previous</span>Settings and shortcuts</a><a rel="next" href="permissions.html"><span>Next</span>Browser permissions</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/security.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#the-basics">The basics</a></li>
+<li><a href="#what-stays-in-your-browser">What stays in your browser</a></li>
+<li><a href="#pin-and-device-unlock">PIN and device unlock</a></li>
+<li><a href="#what-your-choices-change">What your choices change</a></li>
+<li><a href="#changed-servers">Changed servers</a></li>
+<li><a href="#what-omnivault-cannot-protect-you-from">What OmniVault cannot protect you from</a></li>
+<li><a href="#review-it-yourself">Review it yourself</a></li>
+<li><a href="#report-a-vulnerability">Report a vulnerability</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

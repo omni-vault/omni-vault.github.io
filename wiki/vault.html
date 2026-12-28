@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashiCorp Vault and OpenBao – OmniVault Wiki</title>
+<meta name="description" content="Use the KV secrets engine of HashiCorp Vault or OpenBao as an account in OmniVault, and see how secrets map to logins.">
+<link rel="canonical" href="https://omnivau.lt/wiki/vault.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/vault.html">
+<meta property="og:title" content="HashiCorp Vault and OpenBao – OmniVault Wiki">
+<meta property="og:description" content="Use the KV secrets engine of HashiCorp Vault or OpenBao as an account in OmniVault, and see how secrets map to logins.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html" aria-current="page">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>HashiCorp Vault and OpenBao</h1>
+<p>OmniVault reads and writes the KV secrets engine, version 2. Other secrets engines and KV version 1 are not supported.</p>
+<h2 id="connect">Connect<a class="anchor" href="#connect" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>Add account</strong> and pick <strong>HashiCorp Vault / OpenBao</strong>. The form asks for:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><th scope="row">Server address</th><td>Address of your server</td></tr>
+<tr><th scope="row">KV mount</th><td>Where the engine is mounted; <code>secret</code> by default</td></tr>
+<tr><th scope="row">Path prefix (optional)</th><td>Shows only the secrets below this path</td></tr>
+<tr><th scope="row">Namespace (optional)</th><td>Sent as <code>X-Vault-Namespace</code></td></tr>
+<tr><th scope="row">Sign-in method</th><td>A token, or username and password (<code>userpass</code>)</td></tr>
+</tbody></table></div>
+<p>The token is kept in memory only and renewed while you use it. OIDC and server-side MFA are not supported.</p>
+<div class="note"><p><strong>Security:</strong> OmniVault can do whatever your token can. Use a token or user whose policy covers only the paths you need, never a root token. Everyone with read access to a path sees what you save there.</p></div>
+<h2 id="how-secrets-become-entries">How secrets become entries<a class="anchor" href="#how-secrets-become-entries" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">In Vault or OpenBao</th><th scope="col">In OmniVault</th></tr></thead><tbody>
+<tr><th scope="row">Path <code>web/github</code></th><td>Folder <code>web</code>, title <code>github</code></td></tr>
+<tr><th scope="row"><code>username</code>, <code>login</code> or <code>user</code></th><td>Username</td></tr>
+<tr><th scope="row"><code>password</code></th><td>Password</td></tr>
+<tr><th scope="row"><code>url</code>, <code>uri</code> or <code>website</code></th><td>Website; separate several with spaces or line breaks</td></tr>
+<tr><th scope="row"><code>notes</code></th><td>Notes</td></tr>
+<tr><th scope="row"><code>totp</code> or <code>otp</code></th><td>One-time code, as a secret or an <code>otpauth://</code> address</td></tr>
+<tr><th scope="row">Any other key</th><td>Hidden custom field</td></tr>
+<tr><th scope="row">A secret without <code>password</code></th><td>Note</td></tr>
+</tbody></table></div>
+<p>Upper and lower case do not matter, and OmniVault writes keys back under the name they had.</p>
+<h2 id="change-and-delete">Change and delete<a class="anchor" href="#change-and-delete" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>If someone changed a secret in the meantime, OmniVault reports a conflict and does not overwrite it.</li>
+<li>Deleting is a soft delete of the current version. You find it under <strong>Tools → Trash</strong>, where you can restore it or delete all versions for good.</li>
+<li>Renaming or moving writes the secret to the new path and soft-deletes the old one.</li>
+<li><strong>Version history</strong> in an entry shows older versions. Your token needs <code>read</code> on the entry's <code>metadata</code> path for it.</li>
+</ul>
+<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
+<p>An account shows at most 2,000 entries and 12 folder levels. Use the path prefix to narrow it down. Paths your token may not list or read are skipped, and OmniVault says so.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="passbolt.html"><span>Previous</span>Passbolt</a><a rel="next" href="psono.html"><span>Next</span>Psono</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/vault.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#connect">Connect</a></li>
+<li><a href="#how-secrets-become-entries">How secrets become entries</a></li>
+<li><a href="#change-and-delete">Change and delete</a></li>
+<li><a href="#limits">Limits</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

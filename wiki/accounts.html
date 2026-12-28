@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add and unlock accounts – OmniVault Wiki</title>
+<meta name="description" content="Connect your password managers to OmniVault, keep several accounts apart, and lock and unlock them.">
+<link rel="canonical" href="https://omnivau.lt/wiki/accounts.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/accounts.html">
+<meta property="og:title" content="Add and unlock accounts – OmniVault Wiki">
+<meta property="og:description" content="Connect your password managers to OmniVault, keep several accounts apart, and lock and unlock them.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html" aria-current="page">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Add and unlock accounts</h1>
+<h2 id="add-an-account">Add an account<a class="anchor" href="#add-an-account" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Click the OmniVault icon in your toolbar.</li>
+<li>Click the plus sign (<strong>New</strong>) at the top right and choose <strong>Add account</strong>.</li>
+<li>Pick your password manager and fill in the form.</li>
+</ol>
+<p>What the form asks for depends on the manager:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Password manager</th><th scope="col">What you need</th></tr></thead><tbody>
+<tr><th scope="row"><a href="bitwarden.html">Bitwarden, Vaultwarden</a></th><td>Email address, server and master password</td></tr>
+<tr><th scope="row"><a href="passbolt.html">Passbolt</a></th><td>Server address, user ID, private key and its passphrase</td></tr>
+<tr><th scope="row"><a href="vault.html">HashiCorp Vault, OpenBao</a></th><td>Server address, and a token or a username and password</td></tr>
+<tr><th scope="row"><a href="psono.html">Psono</a></th><td>Server address, username and password</td></tr>
+<tr><th scope="row"><a href="helper.html">pass, gopass, 1Password, LastPass, Dashlane, Proton Pass</a></th><td>The manager's own command-line tool and the OmniVault helper</td></tr>
+<tr><th scope="row"><a href="keepassxc.html">KeePassXC</a></th><td>KeePassXC with browser integration turned on</td></tr>
+</tbody></table></div>
+<p>For a self-hosted server, your browser asks once whether OmniVault may access that address. For the managers that run through a program on your computer, it asks for permission to communicate with native applications.</p>
+<div class="note"><p><strong>Security:</strong> enter server addresses with <code>https://</code>. OmniVault also accepts <code>http://</code> for test servers, but then others on the network can read or change what is sent.</p></div>
+<h2 id="use-several-accounts">Use several accounts<a class="anchor" href="#use-several-accounts" aria-label="Link to this section">#</a></h2>
+<p>You can add as many accounts as you like, including several of the same manager. Give each one a name, a short badge and a color, so that you can tell its entries apart in the list.</p>
+<p>To change or remove an account later, open <strong>Settings</strong> and scroll to <strong>Accounts</strong>. Removing an account deletes only what OmniVault stored about it. The data in your password manager stays.</p>
+<h2 id="lock-and-unlock">Lock and unlock<a class="anchor" href="#lock-and-unlock" aria-label="Link to this section">#</a></h2>
+<p>OmniVault locks itself after 15 minutes without activity and when your computer locks. The lock button at the top locks all accounts immediately. When the browser closes, everything is locked as well.</p>
+<p>You can change both rules under <strong>Settings → Security</strong>.</p>
+<div class="note"><p><strong>Security:</strong> while an account is unlocked, anyone at your computer can use it. A longer time or <strong>Never</strong> makes that window larger. With <strong>Never</strong>, OmniVault stays open until you lock it or close the browser, unless it also locks with the computer.</p></div>
+<p>After an automatic lock, or when you lock everything with the lock button, there are two faster ways to get back in. Both are optional and set up under <strong>Settings → Security</strong>:</p>
+<ul>
+<li><strong>PIN:</strong> 4 to 12 digits. After five wrong attempts the PIN no longer works and you need your master password.</li>
+<li><strong>Your device:</strong> Windows Hello, Touch ID, your phone or a security key. This is available in Chrome and other Chromium browsers. Firefox does not let extensions create the passkey that is needed for it.</li>
+</ul>
+<p>Neither survives a browser restart, and neither opens an account that you locked on its own from its menu. In both cases you sign in with your master password.</p>
+<div class="note"><p><strong>Security:</strong> with a PIN or device unlock, a sealed copy of your session stays in memory while OmniVault is locked. Without them, locking discards the session. Choose a PIN that people around you cannot guess, and not the one of your phone or bank card. Anyone who can pass your device's own check, such as a second fingerprint stored there, can also use device unlock. <a href="security.html#pin-and-device-unlock">Security model</a> explains why.</p></div>
+<h2 id="sync">Sync<a class="anchor" href="#sync" aria-label="Link to this section">#</a></h2>
+<p>OmniVault loads an account when you unlock it. To pick up changes made elsewhere, open the account's menu and choose <strong>Sync now</strong>, or let OmniVault do it regularly with <strong>Settings → Sync unlocked accounts</strong>. Automatic sync is off by default.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="install.html"><span>Previous</span>Install OmniVault</a><a rel="next" href="managers.html"><span>Next</span>Supported password managers</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/accounts.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#add-an-account">Add an account</a></li>
+<li><a href="#use-several-accounts">Use several accounts</a></li>
+<li><a href="#lock-and-unlock">Lock and unlock</a></li>
+<li><a href="#sync">Sync</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

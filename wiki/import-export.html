@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import and export – OmniVault Wiki</title>
+<meta name="description" content="Import files from other password managers and browsers into OmniVault, and export your entries, encrypted or not.">
+<link rel="canonical" href="https://omnivau.lt/wiki/import-export.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/import-export.html">
+<meta property="og:title" content="Import and export – OmniVault Wiki">
+<meta property="og:description" content="Import files from other password managers and browsers into OmniVault, and export your entries, encrypted or not.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html" aria-current="page">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Import and export</h1>
+<p>Both are under <strong>Tools → Import &amp; export</strong>. Files are read and written in your browser and are not uploaded anywhere. Only the imported entries go to the account you choose.</p>
+<h2 id="import-a-file">Import a file<a class="anchor" href="#import-a-file" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Unlock the account that should receive the entries.</li>
+<li>Choose the file. OmniVault recognizes the format by itself.</li>
+<li>Enter the password if the file has one, check the summary and click <strong>Import</strong>.</li>
+</ol>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Source</th><th scope="col">File</th></tr></thead><tbody>
+<tr><th scope="row">Bitwarden, Vaultwarden</th><td><code>.json</code>, also encrypted</td></tr>
+<tr><th scope="row">1Password</th><td><code>.1pux</code></td></tr>
+<tr><th scope="row">Proton Pass</th><td><code>.zip</code>, <code>.pgp</code> or <code>data.json</code></td></tr>
+<tr><th scope="row">KeePass, KeePassXC</th><td><code>.kdbx</code> or KeePass 2 <code>.xml</code></td></tr>
+<tr><th scope="row">Chrome, Safari, LastPass, NordPass, Dashlane and others</th><td><code>.csv</code></td></tr>
+</tbody></table></div>
+<p>Two things to know about encrypted Bitwarden exports: a <em>password-protected</em> export can be imported into any account, while an <em>account-restricted</em> one can be opened only with the unlocked Bitwarden account it came from.</p>
+<p>What the target cannot store, including unknown CSV columns, goes into the notes.</p>
+<div class="note"><p><strong>Security:</strong> export files from browsers and many managers contain all your passwords as plain text. Delete them after the import, also from the trash and any synced folder.</p></div>
+<h2 id="export-your-entries">Export your entries<a class="anchor" href="#export-your-entries" aria-label="Link to this section">#</a></h2>
+<p>You can export one account or all unlocked accounts.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Format</th><th scope="col">Protection</th><th scope="col">Use it for</th></tr></thead><tbody>
+<tr><th scope="row">Bitwarden JSON, password-protected</th><td>Encrypted with a password you choose</td><td>Backups, and moving to Bitwarden or Vaultwarden</td></tr>
+<tr><th scope="row">Bitwarden JSON</th><td>None</td><td>Managers that cannot read the encrypted file</td></tr>
+<tr><th scope="row">CSV</th><td>None</td><td>Anything else; contains logins and notes only</td></tr>
+</tbody></table></div>
+<p>The password of an encrypted export is not stored anywhere. If you lose it, the file cannot be opened.</p>
+<div class="note"><p><strong>Security:</strong> whoever has an unencrypted export has all your passwords. Save it only on an encrypted drive, never in a synced folder, and delete it right after use. An encrypted export can be attacked with unlimited guesses once someone has the file, so choose a long passphrase.</p></div>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="tools.html"><span>Previous</span>Copy, move, mirror and check</a><a rel="next" href="send-emergency.html"><span>Next</span>Send and emergency access</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/import-export.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#import-a-file">Import a file</a></li>
+<li><a href="#export-your-entries">Export your entries</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

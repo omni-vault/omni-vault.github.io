@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy, move, mirror and check – OmniVault Wiki</title>
+<meta name="description" content="Move entries between password managers, keep accounts in step with mirror rules, and find duplicates and weak passwords.">
+<link rel="canonical" href="https://omnivau.lt/wiki/tools.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/tools.html">
+<meta property="og:title" content="Copy, move, mirror and check – OmniVault Wiki">
+<meta property="og:description" content="Move entries between password managers, keep accounts in step with mirror rules, and find duplicates and weak passwords.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html" aria-current="page">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Copy, move, mirror and check</h1>
+<p>Open <strong>Tools</strong> with the tool button at the top. Unlock every account you want to work with first.</p>
+<h2 id="move-to-another-password-manager">Move to another password manager<a class="anchor" href="#move-to-another-password-manager" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Add both accounts to OmniVault and unlock them.</li>
+<li>Open <strong>Tools → Select</strong> and filter by the account you are leaving.</li>
+<li>Tick the entries, or use <strong>Select all shown</strong>.</li>
+<li>Choose <strong>Copy</strong> or <strong>Move</strong>, then the target account and folder.</li>
+</ol>
+<div class="note"><p><strong>Security:</strong> copy first, check the result in the new manager, and delete the originals afterwards. When you move, each original is deleted only after its copy was created.</p></div>
+<p>OmniVault tells you beforehand what the target cannot store. Custom fields that have no place there are written into the notes. A card or identity becomes a note if the target has no such type.</p>
+<p>Entries that OmniVault cannot reach, such as LastPass one-time codes, have to come from an export file. See <a href="import-export.html">Import and export</a>.</p>
+<h2 id="mirror-one-account-to-another">Mirror one account to another<a class="anchor" href="#mirror-one-account-to-another" aria-label="Link to this section">#</a></h2>
+<p>A rule under <strong>Tools → Mirror</strong> copies logins and notes in one direction, from a source account or folder to a target, and keeps the copies up to date.</p>
+<ul>
+<li>Changes in the source overwrite the copy. Changes you make to the copy are lost the next time the source changes, so edit the source.</li>
+<li>You decide for each rule whether entries removed from the source are deleted in the target too.</li>
+<li>Rules run with every automatic sync and when you click <strong>Run now</strong>, as long as both accounts are unlocked. <a href="accounts.html#sync">Automatic sync</a> is off by default.</li>
+</ul>
+<div class="note"><p><strong>Security:</strong> a mirror is not a backup, because mistakes in the source reach the target as well. It also puts the same passwords into two places, and the weaker of the two accounts decides how safe they are. If the target is shared, its members see the copies.</p></div>
+<h2 id="find-duplicates-and-weak-passwords">Find duplicates and weak passwords<a class="anchor" href="#find-duplicates-and-weak-passwords" aria-label="Link to this section">#</a></h2>
+<p><strong>Tools → Review</strong> has two groups:</p>
+<ul>
+<li><strong>Duplicates:</strong> entries with the same website and username, within one account or across accounts</li>
+<li><strong>Passwords:</strong> reused passwords, weak passwords and passwords found in data breaches</li>
+</ul>
+<p>Duplicates, reuse and weakness are checked in your browser. For data breaches, OmniVault asks <em>Have I Been Pwned</em> and needs your permission first. It sends the first five characters of a hash of each password, never the password, username or website. The service can see your IP address and that you made the check.</p>
+<h2 id="restore-deleted-entries">Restore deleted entries<a class="anchor" href="#restore-deleted-entries" aria-label="Link to this section">#</a></h2>
+<p><strong>Tools → Trash</strong> shows deleted entries of Bitwarden, Vaultwarden, Vault, OpenBao and Psono accounts. You can restore them or delete them forever.</p>
+<p>Entries deleted from 1Password and Proton Pass are in the trash of their own apps. With Passbolt, pass, gopass and LastPass, deleting in OmniVault is permanent.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="passkeys.html"><span>Previous</span>Passkeys</a><a rel="next" href="import-export.html"><span>Next</span>Import and export</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/tools.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#move-to-another-password-manager">Move to another password manager</a></li>
+<li><a href="#mirror-one-account-to-another">Mirror one account to another</a></li>
+<li><a href="#find-duplicates-and-weak-passwords">Find duplicates and weak passwords</a></li>
+<li><a href="#restore-deleted-entries">Restore deleted entries</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

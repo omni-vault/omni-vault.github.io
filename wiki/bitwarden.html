@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitwarden and Vaultwarden – OmniVault Wiki</title>
+<meta name="description" content="Connect Bitwarden, Vaultwarden or a self-hosted Bitwarden server to OmniVault, with two-step login, SSO or an API key.">
+<link rel="canonical" href="https://omnivau.lt/wiki/bitwarden.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/bitwarden.html">
+<meta property="og:title" content="Bitwarden and Vaultwarden – OmniVault Wiki">
+<meta property="og:description" content="Connect Bitwarden, Vaultwarden or a self-hosted Bitwarden server to OmniVault, with two-step login, SSO or an API key.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html" aria-current="page">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Bitwarden and Vaultwarden</h1>
+<p>OmniVault signs in to your server directly and decrypts the vault in your browser. It works with bitwarden.com, bitwarden.eu, Vaultwarden and self-hosted Bitwarden.</p>
+<h2 id="connect">Connect<a class="anchor" href="#connect" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>Add account → Bitwarden / Vaultwarden</strong>, enter your email address and pick the server. For your own server, choose <strong>Self-hosted / Vaultwarden …</strong> and enter its address. Then unlock with your master password.</p>
+<p>If Bitwarden does not know the device yet, it sends a code to your email address. Enter it in OmniVault.</p>
+<h2 id="two-step-login">Two-step login<a class="anchor" href="#two-step-login" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Method</th><th scope="col">Works</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">Authenticator app (TOTP)</th><td>Yes</td><td></td></tr>
+<tr><th scope="row">Email code</th><td>Yes</td><td></td></tr>
+<tr><th scope="row">YubiKey OTP</th><td>Yes</td><td></td></tr>
+<tr><th scope="row">Duo</th><td>Yes</td><td>Opens in a new tab; OmniVault continues when you are done</td></tr>
+<tr><th scope="row">Security key or passkey (FIDO2)</th><td>Experimental</td><td>Opens your web vault in a tab, where you confirm</td></tr>
+</tbody></table></div>
+<p>If your method does not work, sign in with your personal API key instead. In the Bitwarden web vault you find it under <em>Account settings → Security → Keys → API key</em>. In OmniVault, open <strong>Sign in with API key …</strong> in the unlock form.</p>
+<div class="note"><p><strong>Security:</strong> the API key signs in without your second factor, so guard it like a password. Your master password is still needed to decrypt the vault. OmniVault keeps the key in memory only. If it may have leaked, replace it in the web vault.</p></div>
+<h2 id="single-sign-on">Single sign-on<a class="anchor" href="#single-sign-on" aria-label="Link to this section">#</a></h2>
+<p>If your organization uses SSO, choose <strong>Sign in with SSO</strong> and enter the organization identifier. After you sign in there, OmniVault asks for your master password to decrypt the vault.</p>
+<p>Accounts without a master password (trusted devices or Key Connector) are not supported.</p>
+<h2 id="organizations">Organizations<a class="anchor" href="#organizations" aria-label="Link to this section">#</a></h2>
+<p>Items of your organizations appear with your own. You can move an item into an organization, choose its collections and change them later. Permissions, members and policies are managed in the Bitwarden apps.</p>
+<div class="note"><p><strong>Security:</strong> everyone with access to one of the chosen collections can see the item, and OmniVault cannot undo the move. If you take access away later, change the password as well, because people may have kept it.</p></div>
+<h2 id="attachments">Attachments<a class="anchor" href="#attachments" aria-label="Link to this section">#</a></h2>
+<p>You can download, add and delete attachments of up to 30 MB. In the Bitwarden cloud, attachments need a paid plan, and OmniVault asks for access to Bitwarden's file storage (<code>*.blob.core.windows.net</code>) when you first upload one.</p>
+<h2 id="bitwardens-new-encryption-format">Bitwarden's new encryption format<a class="anchor" href="#bitwardens-new-encryption-format" aria-label="Link to this section">#</a></h2>
+<p>Bitwarden has prepared a new encryption format (&quot;encryption v2&quot;). OmniVault can read accounts that use it but not change them yet.</p>
+<h2 id="more-for-bitwarden-accounts">More for Bitwarden accounts<a class="anchor" href="#more-for-bitwarden-accounts" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="passkeys.html">Passkeys</a> on websites</li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+</ul>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="managers.html"><span>Previous</span>Supported password managers</a><a rel="next" href="passbolt.html"><span>Next</span>Passbolt</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/bitwarden.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#connect">Connect</a></li>
+<li><a href="#two-step-login">Two-step login</a></li>
+<li><a href="#single-sign-on">Single sign-on</a></li>
+<li><a href="#organizations">Organizations</a></li>
+<li><a href="#attachments">Attachments</a></li>
+<li><a href="#bitwardens-new-encryption-format">Bitwarden's new encryption format</a></li>
+<li><a href="#more-for-bitwarden-accounts">More for Bitwarden accounts</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
