@@ -31,6 +31,7 @@ The [development guide](https://github.com/omni-vault/OmniVault/blob/main/DEVELO
 - Cryptography comes from the browser or from established libraries.
 - No code is taken from the official password manager apps.
 - Interfaces and web pages have no third-party dependencies.
+- Security implications are explained in the interface next to the setting or action, and in this wiki.
 - A change to a password manager also updates its row in the [feature list](https://github.com/omni-vault/OmniVault/blob/main/FEATURES.md).
 
 For the desktop app, start with its [README](https://github.com/omni-vault/OmniVault-Desktop#readme).
@@ -47,4 +48,4 @@ node tools/wiki.mjs
 
 The script needs only Node.js. It stops if a link points to a page or heading that does not exist. To add a page, create the file and list it in `wiki-src/nav.json`.
 
-Write in English, use the names from the English interface, and describe only what is in a released version.
+Write in English, use the names from the English interface, and describe only what is in a released version. If a feature affects security, say so right next to it in a note that starts with **Security:**.

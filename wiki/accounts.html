@@ -111,18 +111,21 @@
 <tr><th scope="row"><a href="keepassxc.html">KeePassXC</a></th><td>KeePassXC with browser integration turned on</td></tr>
 </tbody></table></div>
 <p>For a self-hosted server, your browser asks once whether OmniVault may access that address. For the managers that run through a program on your computer, it asks for permission to communicate with native applications.</p>
+<div class="note"><p><strong>Security:</strong> enter server addresses with <code>https://</code>. OmniVault also accepts <code>http://</code> for test servers, but then others on the network can read or change what is sent.</p></div>
 <h2 id="use-several-accounts">Use several accounts<a class="anchor" href="#use-several-accounts" aria-label="Link to this section">#</a></h2>
 <p>You can add as many accounts as you like, including several of the same manager. Give each one a name, a short badge and a color, so that you can tell its entries apart in the list.</p>
 <p>To change or remove an account later, open <strong>Settings</strong> and scroll to <strong>Accounts</strong>. Removing an account deletes only what OmniVault stored about it. The data in your password manager stays.</p>
 <h2 id="lock-and-unlock">Lock and unlock<a class="anchor" href="#lock-and-unlock" aria-label="Link to this section">#</a></h2>
 <p>OmniVault locks itself after 15 minutes without activity and when your computer locks. The lock button at the top locks all accounts immediately. When the browser closes, everything is locked as well.</p>
 <p>You can change both rules under <strong>Settings → Security</strong>.</p>
+<div class="note"><p><strong>Security:</strong> while an account is unlocked, anyone at your computer can use it. A longer time or <strong>Never</strong> makes that window larger. With <strong>Never</strong>, OmniVault stays open until you lock it or close the browser, unless it also locks with the computer.</p></div>
 <p>After an automatic lock, or when you lock everything with the lock button, there are two faster ways to get back in. Both are optional and set up under <strong>Settings → Security</strong>:</p>
 <ul>
 <li><strong>PIN:</strong> 4 to 12 digits. After five wrong attempts the PIN no longer works and you need your master password.</li>
 <li><strong>Your device:</strong> Windows Hello, Touch ID, your phone or a security key. This is available in Chrome and other Chromium browsers. Firefox does not let extensions create the passkey that is needed for it.</li>
 </ul>
-<p>Neither survives a browser restart, and neither opens an account that you locked on its own from its menu. In both cases you sign in with your master password. <a href="security.html#pin-and-device-unlock">Security model</a> explains why.</p>
+<p>Neither survives a browser restart, and neither opens an account that you locked on its own from its menu. In both cases you sign in with your master password.</p>
+<div class="note"><p><strong>Security:</strong> with a PIN or device unlock, a sealed copy of your session stays in memory while OmniVault is locked. Without them, locking discards the session. Choose a PIN that people around you cannot guess, and not the one of your phone or bank card. Anyone who can pass your device's own check, such as a second fingerprint stored there, can also use device unlock. <a href="security.html#pin-and-device-unlock">Security model</a> explains why.</p></div>
 <h2 id="sync">Sync<a class="anchor" href="#sync" aria-label="Link to this section">#</a></h2>
 <p>OmniVault loads an account when you unlock it. To pick up changes made elsewhere, open the account's menu and choose <strong>Sync now</strong>, or let OmniVault do it regularly with <strong>Settings → Sync unlocked accounts</strong>. Automatic sync is off by default.</p>
 </article>

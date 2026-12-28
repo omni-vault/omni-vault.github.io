@@ -98,6 +98,14 @@
 <p>OmniVault Desktop puts the same idea into a window of its own: several password managers in one app, outside the browser.</p>
 <div class="note"><p><strong>The desktop app is a preview.</strong> It has not been reviewed by others, and work on its security is still going on. Try it with a test vault, and do not make it your only way into an important one.</p></div>
 <p>The app and the browser extension are separate programs. They do not exchange accounts, settings or entries.</p>
+<h2 id="security-notes">Security notes<a class="anchor" href="#security-notes" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Exports, mirrors, sharing and one-time codes</strong> have the same consequences as in the extension. See <a href="import-export.html#export-your-entries">Import and export</a> and <a href="tools.html#mirror-one-account-to-another">Copy, move, mirror and check</a>.</li>
+<li><strong>Copied values</strong> can be read by other programs, and clipboard histories may keep them.</li>
+<li><strong>Auto-type</strong> sends the username and password as keystrokes to the window that was active before. Make sure that this is the right window. Unlike the extension, the app cannot check the address of a website.</li>
+<li><strong>Bitwarden offline copies</strong> are stored on your disk with their contents encrypted. How well they are protected depends on your master password and your key derivation settings in Bitwarden.</li>
+<li><strong>Your own build</strong> does not update itself. Pull and build again regularly to get fixes.</li>
+</ul>
 <h2 id="supported-accounts">Supported accounts<a class="anchor" href="#supported-accounts" aria-label="Link to this section">#</a></h2>
 <div class="table" tabindex="0"><table><thead><tr><th scope="col">Kind</th><th scope="col">Notes</th></tr></thead><tbody>
 <tr><th scope="row">Bitwarden, Vaultwarden</th><td>No Duo, SSO, security keys as second factor or encryption v2 yet</td></tr>
@@ -133,6 +141,7 @@ cargo build --release -p omnivault-app --features omnivault-app/custom-protocol<
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
 <ol>
+<li><a href="#security-notes">Security notes</a></li>
 <li><a href="#supported-accounts">Supported accounts</a></li>
 <li><a href="#what-it-can-do">What it can do</a></li>
 <li><a href="#platforms">Platforms</a></li>

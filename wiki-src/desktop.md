@@ -8,6 +8,14 @@ OmniVault Desktop puts the same idea into a window of its own: several password 
 
 The app and the browser extension are separate programs. They do not exchange accounts, settings or entries.
 
+## Security notes
+
+- **Exports, mirrors, sharing and one-time codes** have the same consequences as in the extension. See [Import and export](import-export.md#export-your-entries) and [Copy, move, mirror and check](tools.md#mirror-one-account-to-another).
+- **Copied values** can be read by other programs, and clipboard histories may keep them.
+- **Auto-type** sends the username and password as keystrokes to the window that was active before. Make sure that this is the right window. Unlike the extension, the app cannot check the address of a website.
+- **Bitwarden offline copies** are stored on your disk with their contents encrypted. How well they are protected depends on your master password and your key derivation settings in Bitwarden.
+- **Your own build** does not update itself. Pull and build again regularly to get fixes.
+
 ## Supported accounts
 
 | Kind | Notes |

@@ -103,24 +103,24 @@
 <li>Tick the entries, or use <strong>Select all shown</strong>.</li>
 <li>Choose <strong>Copy</strong> or <strong>Move</strong>, then the target account and folder.</li>
 </ol>
-<div class="note"><p>Copy first, check the result in the new manager, and delete the originals afterwards. When you move, each original is deleted only after its copy was created.</p></div>
+<div class="note"><p><strong>Security:</strong> copy first, check the result in the new manager, and delete the originals afterwards. When you move, each original is deleted only after its copy was created.</p></div>
 <p>OmniVault tells you beforehand what the target cannot store. Custom fields that have no place there are written into the notes. A card or identity becomes a note if the target has no such type.</p>
 <p>Entries that OmniVault cannot reach, such as LastPass one-time codes, have to come from an export file. See <a href="import-export.html">Import and export</a>.</p>
 <h2 id="mirror-one-account-to-another">Mirror one account to another<a class="anchor" href="#mirror-one-account-to-another" aria-label="Link to this section">#</a></h2>
 <p>A rule under <strong>Tools → Mirror</strong> copies logins and notes in one direction, from a source account or folder to a target, and keeps the copies up to date.</p>
 <ul>
-<li>Changes in the source overwrite the copy. Changes you make to the copy are lost, so edit the source.</li>
+<li>Changes in the source overwrite the copy. Changes you make to the copy are lost the next time the source changes, so edit the source.</li>
 <li>You decide for each rule whether entries removed from the source are deleted in the target too.</li>
 <li>Rules run with every automatic sync and when you click <strong>Run now</strong>, as long as both accounts are unlocked. <a href="accounts.html#sync">Automatic sync</a> is off by default.</li>
 </ul>
-<p>A mirror is not a backup: mistakes in the source reach the target as well.</p>
+<div class="note"><p><strong>Security:</strong> a mirror is not a backup, because mistakes in the source reach the target as well. It also puts the same passwords into two places, and the weaker of the two accounts decides how safe they are. If the target is shared, its members see the copies.</p></div>
 <h2 id="find-duplicates-and-weak-passwords">Find duplicates and weak passwords<a class="anchor" href="#find-duplicates-and-weak-passwords" aria-label="Link to this section">#</a></h2>
 <p><strong>Tools → Review</strong> has two groups:</p>
 <ul>
 <li><strong>Duplicates:</strong> entries with the same website and username, within one account or across accounts</li>
 <li><strong>Passwords:</strong> reused passwords, weak passwords and passwords found in data breaches</li>
 </ul>
-<p>Duplicates, reuse and weakness are checked in your browser. For data breaches, OmniVault asks <em>Have I Been Pwned</em> and needs your permission first. It sends the first five characters of a hash of each password, never the password, username or website.</p>
+<p>Duplicates, reuse and weakness are checked in your browser. For data breaches, OmniVault asks <em>Have I Been Pwned</em> and needs your permission first. It sends the first five characters of a hash of each password, never the password, username or website. The service can see your IP address and that you made the check.</p>
 <h2 id="restore-deleted-entries">Restore deleted entries<a class="anchor" href="#restore-deleted-entries" aria-label="Link to this section">#</a></h2>
 <p><strong>Tools → Trash</strong> shows deleted entries of Bitwarden, Vaultwarden, Vault, OpenBao and Psono accounts. You can restore them or delete them forever.</p>
 <p>Entries deleted from 1Password and Proton Pass are in the trash of their own apps. With Passbolt, pass, gopass and LastPass, deleting in OmniVault is permanent.</p>

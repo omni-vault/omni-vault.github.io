@@ -14,6 +14,8 @@ As a second factor you can use an authenticator app, a YubiKey OTP or a Duo pass
 
 On the first sign-in OmniVault remembers the server's signing key and refuses to sign in if it changes.
 
+> **Security:** the first sign-in decides which key is trusted, so make it on a network you trust. Entries you create in a shared folder are visible to everyone the folder is shared with.
+
 ## What you can do
 
 - See your password datastore with its folders and the folders shared with you

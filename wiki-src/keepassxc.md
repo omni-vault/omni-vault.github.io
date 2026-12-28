@@ -19,6 +19,8 @@ OmniVault uses KeePassXC's own browser integration. The helper itself is not inv
 
 To remove the connection, open *Database → Database Settings → Browser Integration* in KeePassXC.
 
+> **Security:** listing all entries is a setting of KeePassXC itself. It lets every connected browser extension see the names and addresses of all your entries, not only those of the current website. The connection stays approved for this browser profile until you remove it in KeePassXC. Remove it when you stop using OmniVault or give the computer away.
+
 ## What works
 
 You can list, fill, create, edit and delete logins, see the current one-time code and create groups. KeePassXC may ask you to confirm when OmniVault reads or deletes an entry.

@@ -26,9 +26,13 @@ Passbolt sessions are short, usually five minutes. To stay signed in, use one of
 
 Without either, OmniVault asks for the code again when the session ends.
 
+> **Security:** both options trade some protection for comfort. The cookies permission covers all sites OmniVault may access, although OmniVault uses it only for the Passbolt cookie. Remembering the second factor means that for 30 days your key and passphrase are enough in this browser. Do not use it on a shared computer.
+
 ## Share
 
 Open an entry and choose **Share …** to give people or groups access or to change it. Folders can be shared too. The change is passed on to the entries you own inside the folder.
+
+> **Security:** new members of a group you share with get access too. Removing someone's access does not take back a password they have already seen, so change it.
 
 ## Good to know
 

@@ -11,7 +11,7 @@ A Send is an encrypted link to a text or a file of up to 30 MB. The recipient ne
 2. Set the deletion date, at most 31 days away. If you like, add an expiration date, a maximum number of accesses and a password.
 3. Create the Send and copy the link.
 
-The key is part of the link, so the server cannot read the content, but *anyone who has the link can*. For anything sensitive, set a password and give it to the recipient another way.
+> **Security:** the key is part of the link, so the server cannot read the content, but anyone who has the link can. For anything sensitive, set a password and give it to the recipient another way, limit the number of accesses and choose an early deletion date. Deleting a Send does not take back what someone has already opened.
 
 You can edit, disable or delete a Send at any time. File Sends on bitwarden.com need a paid plan.
 

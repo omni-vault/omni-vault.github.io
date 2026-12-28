@@ -111,7 +111,7 @@
 </tbody></table></div>
 <p>Two things to know about encrypted Bitwarden exports: a <em>password-protected</em> export can be imported into any account, while an <em>account-restricted</em> one can be opened only with the unlocked Bitwarden account it came from.</p>
 <p>What the target cannot store, including unknown CSV columns, goes into the notes.</p>
-<div class="note"><p>Export files from browsers and many managers contain all your passwords as plain text. Delete them after the import, also from the trash and any synced folder.</p></div>
+<div class="note"><p><strong>Security:</strong> export files from browsers and many managers contain all your passwords as plain text. Delete them after the import, also from the trash and any synced folder.</p></div>
 <h2 id="export-your-entries">Export your entries<a class="anchor" href="#export-your-entries" aria-label="Link to this section">#</a></h2>
 <p>You can export one account or all unlocked accounts.</p>
 <div class="table" tabindex="0"><table><thead><tr><th scope="col">Format</th><th scope="col">Protection</th><th scope="col">Use it for</th></tr></thead><tbody>
@@ -120,6 +120,7 @@
 <tr><th scope="row">CSV</th><td>None</td><td>Anything else; contains logins and notes only</td></tr>
 </tbody></table></div>
 <p>The password of an encrypted export is not stored anywhere. If you lose it, the file cannot be opened.</p>
+<div class="note"><p><strong>Security:</strong> whoever has an unencrypted export has all your passwords. Save it only on an encrypted drive, never in a synced folder, and delete it right after use. An encrypted export can be attacked with unlimited guesses once someone has the file, so choose a long passphrase.</p></div>
 </article>
 <nav class="steps" aria-label="Previous and next page"><a rel="prev" href="tools.html"><span>Previous</span>Copy, move, mirror and check</a><a rel="next" href="send-emergency.html"><span>Next</span>Send and emergency access</a></nav>
 <p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/import-export.md">Edit this page on GitHub</a></p>

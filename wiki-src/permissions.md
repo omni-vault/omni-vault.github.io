@@ -26,3 +26,5 @@ OmniVault starts with few permissions and asks for more only when a feature need
 | `api.pwnedpasswords.com` | You start the [breach check](tools.md#find-duplicates-and-weak-passwords) | The other password checks still work |
 
 You can withdraw these at any time in your browser's settings for the extension.
+
+> **Security:** if you no longer use a feature, withdraw its permission. Turning the feature off in OmniVault does not take the permission back.

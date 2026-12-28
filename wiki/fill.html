@@ -98,6 +98,7 @@
 <h2 id="find-an-entry">Find an entry<a class="anchor" href="#find-an-entry" aria-label="Link to this section">#</a></h2>
 <p>Click the OmniVault icon or press <code>Alt+Shift+O</code>. Logins for the website you are on come first. Type to search by name, username, website, folder or account across all unlocked accounts.</p>
 <p>From the list you can copy the username, the password and the current one-time code with one click. OmniVault clears copied values from the clipboard after 30 seconds.</p>
+<div class="note"><p><strong>Security:</strong> other programs can read the clipboard while a password is on it. Clipboard histories and clipboards synced between devices may keep it after OmniVault has cleared it. Fill logins where you can, and turn those features off or exclude your browser from them.</p></div>
 <p>If you want OmniVault to stay open next to the page, use the sidebar button at the top. You can also open it in its own window.</p>
 <h2 id="fill-a-login">Fill a login<a class="anchor" href="#fill-a-login" aria-label="Link to this section">#</a></h2>
 <p>There are four ways:</p>
@@ -109,6 +110,7 @@
 </ul>
 <p>OmniVault never fills anything until you ask it to. An entry matches a website if it has the same main domain: a login for <code>example.com</code> also matches <code>login.example.com</code>, but not <code>example.org</code>. If you choose an entry that does not match the page, OmniVault asks first.</p>
 <p>You can <a href="settings.html#keyboard-shortcuts">change the keyboard shortcuts</a>.</p>
+<div class="note"><p><strong>Security:</strong> all addresses under one main domain count as the same site. If strangers can run pages under a domain you use, check the address before you fill. When OmniVault asks because the address does not match, treat it as a possible phishing page unless you know why.</p></div>
 <h2 id="turn-on-the-website-features">Turn on the website features<a class="anchor" href="#turn-on-the-website-features" aria-label="Link to this section">#</a></h2>
 <p>Three features need access to the websites you visit and are off until you turn them on under <strong>Settings → On websites</strong>:</p>
 <ul>
@@ -117,12 +119,14 @@
 <li><a href="passkeys.html">passkeys</a></li>
 </ul>
 <p>Your browser asks for the permission when you turn on the first one. Reload pages that were already open.</p>
+<div class="note"><p><strong>Security:</strong> this permission lets OmniVault run a small script on every page you visit. The script looks for login forms and gets a login only after you pick one. If you prefer to avoid that, leave the three features off and fill from the popup, by shortcut or by right-click.</p></div>
 <p>When you sign in somewhere with a new login or a changed password, OmniVault then asks <strong>Save login?</strong> or <strong>Update password?</strong>. You choose the account. <strong>Never for this site</strong> stops the question for that website.</p>
 <h2 id="login-forms-inside-other-pages">Login forms inside other pages<a class="anchor" href="#login-forms-inside-other-pages" aria-label="Link to this section">#</a></h2>
 <p>Some sites embed the login or payment form of another site. OmniVault treats such a form as part of <em>its own</em> site, not of the page around it. If the two belong to different sites, OmniVault shows both and asks once whether to fill. Hidden or covered forms are never filled.</p>
 <p>If OmniVault does not find an embedded form, it probably has no access to websites. Turning on one of the website features fixes that.</p>
+<div class="note"><p><strong>Security:</strong> confirm only if you expect to sign in to the embedded site on this page. OmniVault remembers your answer for that pair of sites. <strong>Forget</strong> in the settings makes it ask again.</p></div>
 <h2 id="one-time-codes">One-time codes<a class="anchor" href="#one-time-codes" aria-label="Link to this section">#</a></h2>
-<p>If an entry holds a one-time code (TOTP), OmniVault shows the current code with its remaining time. With <strong>Copy the verification code (TOTP) after filling in a login</strong> in the settings, the code is on your clipboard as soon as the login is filled.</p>
+<p>If an entry holds a one-time code (TOTP), OmniVault shows the current code with its remaining time. With <strong>Copy the verification code (TOTP) after filling in a login</strong> in the settings, the code is on your clipboard as soon as the login is filled. The same <a href="#find-an-entry">clipboard risks</a> apply to it.</p>
 </article>
 <nav class="steps" aria-label="Previous and next page"><a rel="prev" href="keepassxc.html"><span>Previous</span>KeePassXC and KeePass</a><a rel="next" href="items.html"><span>Next</span>Create and edit entries</a></nav>
 <p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/fill.md">Edit this page on GitHub</a></p>

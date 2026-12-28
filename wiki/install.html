@@ -116,6 +116,7 @@ npm run build</code></pre>
 <li><strong>Firefox:</strong> open <code>about:debugging#/runtime/this-firefox</code>, click <em>Load Temporary Add-on…</em> and select <code>dist/firefox/manifest.json</code>. Firefox removes temporary add-ons when it closes.</li>
 </ul>
 <p>An unpacked build in a Chromium browser has its own extension ID. You need that ID if you also use the <a href="helper.html#register-the-helper">local helper</a>.</p>
+<div class="note"><p><strong>Security:</strong> your browser does not update a build you loaded yourself, so security fixes reach you only when you build again. For everyday use, take the version from the store. Install OmniVault only from the two store pages above or from its own repository.</p></div>
 <h2 id="check-a-release">Check a release<a class="anchor" href="#check-a-release" aria-label="Link to this section">#</a></h2>
 <p>The packages in the stores are built from the public source with <code>npm run package</code>, and the same source always gives identical archives. Each <a href="https://github.com/omni-vault/OmniVault/releases">release on GitHub</a> carries the packages and a <code>SHA256SUMS</code> file, so you can build the version yourself and compare.</p>
 <h2 id="uninstall">Uninstall<a class="anchor" href="#uninstall" aria-label="Link to this section">#</a></h2>

@@ -97,6 +97,7 @@
 <h1>The local helper</h1>
 <p>pass, gopass, 1Password, LastPass, Dashlane and Proton Pass have no server interface that OmniVault could use, but each has a command-line program. A small helper on your computer connects OmniVault to that program.</p>
 <p>The helper needs Python 3.8 or later and nothing else. It does not include any of the programs: you install them and sign in to them yourself, so OmniVault never sees your master password for these managers.</p>
+<div class="note"><p><strong>Security:</strong> locking OmniVault does not lock these programs. While <code>op</code>, <code>lpass</code>, <code>dcli</code>, <code>pass-cli</code> or your GnuPG key is unlocked, other programs under your user account may be able to use it too. To end the session, run <code>op signout</code>, <code>lpass logout</code>, <code>dcli lock</code>, <code>pass-cli logout</code> or <code>gpgconf --kill gpg-agent</code>.</p></div>
 <h2 id="set-up-the-program">Set up the program<a class="anchor" href="#set-up-the-program" aria-label="Link to this section">#</a></h2>
 <p>Install the program from its provider and sign in once in a terminal. Then check that it works:</p>
 <div class="table" tabindex="0"><table><thead><tr><th scope="col">Password manager</th><th scope="col">Program</th><th scope="col">Sign in</th><th scope="col">Check</th></tr></thead><tbody>
@@ -112,7 +113,7 @@
 <li>Download <code>omnivault-helper-&lt;version&gt;.zip</code> from the <a href="https://github.com/omni-vault/OmniVault/releases/latest">latest release</a> and unpack it.</li>
 <li>Open a terminal in the unpacked folder and run:
 <pre tabindex="0"><code>python3 install.py</code></pre>
-<p>This registers the helper for the version from the Chrome Web Store and for Firefox. If you loaded a build of your own into a Chromium browser, add its ID from <code>chrome://extensions</code>:</p>
+<p>This registers the helper for the version from the Chrome Web Store and for Firefox. No other extension may start it. If you loaded a build of your own into a Chromium browser, add its ID from <code>chrome://extensions</code>. Enter only the ID of your own build, because that extension can then reach your vaults through the helper:</p>
 <pre tabindex="0"><code>python3 install.py --chrome-id &lt;EXTENSION-ID&gt;</code></pre></li>
 </ol>
 <ol>
@@ -136,6 +137,7 @@
 <p><code>dcli</code> must keep your master password saved, which is its default. If OmniVault reports the vault as locked, run:</p>
 <pre tabindex="0"><code>dcli configure save-master-password true
 dcli sync</code></pre>
+<div class="note"><p><strong>Security:</strong> <code>dcli</code> stores the master password encrypted, with its key in your system's keychain. While you are logged in to your computer, programs under your user account may be able to use it.</p></div>
 <h2 id="proton-pass">Proton Pass<a class="anchor" href="#proton-pass" aria-label="Link to this section">#</a></h2>
 <p>Proton offers <code>pass-cli</code> only on paid plans. On other accounts it answers &quot;Your account is not yet allowed to use our CLI&quot;, and OmniVault cannot connect. One-time codes and custom fields can be read but not changed.</p>
 <div class="note"><p><strong>When you edit an entry,</strong> <code>pass-cli</code> accepts new values only on its command line. For that short moment, other programs running under your own user account could see them.</p></div>

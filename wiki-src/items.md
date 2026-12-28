@@ -22,7 +22,7 @@ The dice at the top opens the **Password generator**. It creates:
 - **PINs**
 - **Usernames:** a random word, a plus address (`name+random@example.org`) or an address at your own catch-all domain
 
-Everything is generated on your computer. The last ten passwords, passphrases and PINs stay available until the browser closes, in case a website did not accept one.
+Everything is generated on your computer. The last ten passwords, passphrases and PINs stay available until the browser closes, in case a website did not accept one. They are kept in memory, and anyone using your unlocked browser can see them there.
 
 In the editor, the dice next to the username and password use the same settings. To insert a new password straight into a web page, right-click the field and choose **Insert strong password (OmniVault)**.
 
@@ -36,4 +36,4 @@ You can store the secret of an authenticator app in a login and let OmniVault sh
 
 OmniVault takes one screenshot of the visible part of the tab, reads the code and discards the picture. If the website shows a text key instead, paste it into the field.
 
-> Keeping the password and the one-time code in the same place is convenient, but anyone who gets into that vault has both. For your most important accounts, consider keeping the code in a separate app.
+> **Security:** keeping the password and the one-time code in the same place is convenient, but anyone who gets into that vault has both. For your most important accounts, consider keeping the code in a separate app.

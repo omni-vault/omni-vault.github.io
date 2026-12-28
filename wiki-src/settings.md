@@ -23,6 +23,19 @@ The interface is available in English, German, Spanish, French, Italian, Portugu
 
 Settings belong to this browser profile. OmniVault does not sync them.
 
+## What the settings mean for your security
+
+| Setting | If you change it |
+|---|---|
+| Lock after inactivity | A longer time leaves your vaults open longer when you walk away. [More](accounts.md#lock-and-unlock) |
+| Lock when the computer locks | When off, OmniVault stays unlocked behind the lock screen until its own time runs out |
+| Clear copied passwords from the clipboard after | A longer time gives other programs more time to read them. [More](fill.md#find-an-entry) |
+| Copy the verification code (TOTP) after filling in a login | Puts a code on the clipboard each time you fill such a login |
+| PIN and device unlock | Keeps a sealed copy of the session in memory while locked. [More](security.md#pin-and-device-unlock) |
+| The three options under **On websites** | OmniVault gets access to all websites. [More](fill.md#turn-on-the-website-features) |
+| Clicking the OmniVault icon opens | An open sidebar can be read by people looking at your screen |
+| Sync unlocked accounts | [Mirror rules](tools.md#mirror-one-account-to-another) then run without a click |
+
 ## Keyboard shortcuts
 
 | Action | Windows, Linux | macOS |

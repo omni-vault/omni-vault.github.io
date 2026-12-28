@@ -116,6 +116,7 @@ npm test</code></pre>
 <li>Cryptography comes from the browser or from established libraries.</li>
 <li>No code is taken from the official password manager apps.</li>
 <li>Interfaces and web pages have no third-party dependencies.</li>
+<li>Security implications are explained in the interface next to the setting or action, and in this wiki.</li>
 <li>A change to a password manager also updates its row in the <a href="https://github.com/omni-vault/OmniVault/blob/main/FEATURES.md">feature list</a>.</li>
 </ul>
 <p>For the desktop app, start with its <a href="https://github.com/omni-vault/OmniVault-Desktop#readme">README</a>.</p>
@@ -124,7 +125,7 @@ npm test</code></pre>
 <p>If you work on a clone, rebuild the pages and commit the result too:</p>
 <pre tabindex="0"><code>node tools/wiki.mjs</code></pre>
 <p>The script needs only Node.js. It stops if a link points to a page or heading that does not exist. To add a page, create the file and list it in <code>wiki-src/nav.json</code>.</p>
-<p>Write in English, use the names from the English interface, and describe only what is in a released version.</p>
+<p>Write in English, use the names from the English interface, and describe only what is in a released version. If a feature affects security, say so right next to it in a note that starts with <strong>Security:</strong>.</p>
 </article>
 <nav class="steps" aria-label="Previous and next page"><a rel="prev" href="faq.html"><span>Previous</span>Questions and answers</a><span></span></nav>
 <p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/contribute.md">Edit this page on GitHub</a></p>

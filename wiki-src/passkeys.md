@@ -15,6 +15,8 @@ Start on the website, usually in its security settings. When the site asks for a
 
 To save the passkey somewhere else, such as on your phone or a security key, choose **Use another device or the browser**.
 
+> **Security:** a passkey in OmniVault is as safe as the Bitwarden or Vaultwarden account it is stored in. Protect that account with a strong master password and a second factor. A passkey on a security key cannot be copied, which makes it the better choice for your most important accounts. Keep a second way to sign in in case you lose access to the vault.
+
 ## Sign in
 
 When a website asks for a passkey, OmniVault lists the ones that fit. If the account is locked, you can unlock it right there. If OmniVault has no matching passkey, your browser's own dialog appears as usual.

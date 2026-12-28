@@ -21,6 +21,8 @@ What the form asks for depends on the manager:
 
 For a self-hosted server, your browser asks once whether OmniVault may access that address. For the managers that run through a program on your computer, it asks for permission to communicate with native applications.
 
+> **Security:** enter server addresses with `https://`. OmniVault also accepts `http://` for test servers, but then others on the network can read or change what is sent.
+
 ## Use several accounts
 
 You can add as many accounts as you like, including several of the same manager. Give each one a name, a short badge and a color, so that you can tell its entries apart in the list.
@@ -33,12 +35,16 @@ OmniVault locks itself after 15 minutes without activity and when your computer 
 
 You can change both rules under **Settings → Security**.
 
+> **Security:** while an account is unlocked, anyone at your computer can use it. A longer time or **Never** makes that window larger. With **Never**, OmniVault stays open until you lock it or close the browser, unless it also locks with the computer.
+
 After an automatic lock, or when you lock everything with the lock button, there are two faster ways to get back in. Both are optional and set up under **Settings → Security**:
 
 - **PIN:** 4 to 12 digits. After five wrong attempts the PIN no longer works and you need your master password.
 - **Your device:** Windows Hello, Touch ID, your phone or a security key. This is available in Chrome and other Chromium browsers. Firefox does not let extensions create the passkey that is needed for it.
 
-Neither survives a browser restart, and neither opens an account that you locked on its own from its menu. In both cases you sign in with your master password. [Security model](security.md#pin-and-device-unlock) explains why.
+Neither survives a browser restart, and neither opens an account that you locked on its own from its menu. In both cases you sign in with your master password.
+
+> **Security:** with a PIN or device unlock, a sealed copy of your session stays in memory while OmniVault is locked. Without them, locking discards the session. Choose a PIN that people around you cannot guess, and not the one of your phone or bank card. Anyone who can pass your device's own check, such as a second fingerprint stored there, can also use device unlock. [Security model](security.md#pin-and-device-unlock) explains why.
 
 ## Sync
 

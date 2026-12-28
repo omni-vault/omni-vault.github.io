@@ -21,7 +21,7 @@ Two things to know about encrypted Bitwarden exports: a *password-protected* exp
 
 What the target cannot store, including unknown CSV columns, goes into the notes.
 
-> Export files from browsers and many managers contain all your passwords as plain text. Delete them after the import, also from the trash and any synced folder.
+> **Security:** export files from browsers and many managers contain all your passwords as plain text. Delete them after the import, also from the trash and any synced folder.
 
 ## Export your entries
 
@@ -34,3 +34,5 @@ You can export one account or all unlocked accounts.
 | CSV | None | Anything else; contains logins and notes only |
 
 The password of an encrypted export is not stored anywhere. If you lose it, the file cannot be opened.
+
+> **Security:** whoever has an unencrypted export has all your passwords. Save it only on an encrypted drive, never in a synced folder, and delete it right after use. An encrypted export can be attacked with unlimited guesses once someone has the file, so choose a long passphrase.

@@ -25,6 +25,22 @@ When OmniVault locks all accounts, automatically or with the lock button, it can
 - With device unlock, Windows Hello, Touch ID, your phone or a security key releases the secret only after verifying you.
 - The sealed copy is never written to disk. After a browser restart, only your master password opens the account.
 
+## What your choices change
+
+Most risks depend on how you use OmniVault. Each guide has a note marked **Security** next to the feature it is about. These matter most:
+
+| Choice | What to consider |
+|---|---|
+| Time until OmniVault locks, PIN, device unlock | [Add and unlock accounts](accounts.md#lock-and-unlock) |
+| Copying instead of filling | [Clipboard](fill.md#find-an-entry) |
+| Access to all websites | [Website features](fill.md#turn-on-the-website-features) |
+| One-time codes next to passwords | [Add a one-time code](items.md#add-a-one-time-code) |
+| Passkeys in a vault | [Create a passkey](passkeys.md#create-a-passkey) |
+| Unencrypted export files | [Export your entries](import-export.md#export-your-entries) |
+| Mirroring between accounts | [Mirror one account to another](tools.md#mirror-one-account-to-another) |
+| Programs that stay signed in | [The local helper](helper.md) |
+| All settings at a glance | [Settings](settings.md#what-the-settings-mean-for-your-security) |
+
 ## Changed servers
 
 For Passbolt and Psono, OmniVault remembers the server's key from the first sign-in and refuses to continue if it changes. For the other managers it relies on the `https` connection.

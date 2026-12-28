@@ -106,6 +106,7 @@
 <tr><th scope="row">Sign-in method</th><td>A token, or username and password (<code>userpass</code>)</td></tr>
 </tbody></table></div>
 <p>The token is kept in memory only and renewed while you use it. OIDC and server-side MFA are not supported.</p>
+<div class="note"><p><strong>Security:</strong> OmniVault can do whatever your token can. Use a token or user whose policy covers only the paths you need, never a root token. Everyone with read access to a path sees what you save there.</p></div>
 <h2 id="how-secrets-become-entries">How secrets become entries<a class="anchor" href="#how-secrets-become-entries" aria-label="Link to this section">#</a></h2>
 <div class="table" tabindex="0"><table><thead><tr><th scope="col">In Vault or OpenBao</th><th scope="col">In OmniVault</th></tr></thead><tbody>
 <tr><th scope="row">Path <code>web/github</code></th><td>Folder <code>web</code>, title <code>github</code></td></tr>

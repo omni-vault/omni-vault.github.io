@@ -6,6 +6,8 @@ pass, gopass, 1Password, LastPass, Dashlane and Proton Pass have no server inter
 
 The helper needs Python 3.8 or later and nothing else. It does not include any of the programs: you install them and sign in to them yourself, so OmniVault never sees your master password for these managers.
 
+> **Security:** locking OmniVault does not lock these programs. While `op`, `lpass`, `dcli`, `pass-cli` or your GnuPG key is unlocked, other programs under your user account may be able to use it too. To end the session, run `op signout`, `lpass logout`, `dcli lock`, `pass-cli logout` or `gpgconf --kill gpg-agent`.
+
 ## Set up the program
 
 Install the program from its provider and sign in once in a terminal. Then check that it works:
@@ -28,7 +30,7 @@ Install the program from its provider and sign in once in a terminal. Then check
    python3 install.py
    ```
 
-   This registers the helper for the version from the Chrome Web Store and for Firefox. If you loaded a build of your own into a Chromium browser, add its ID from `chrome://extensions`:
+   This registers the helper for the version from the Chrome Web Store and for Firefox. No other extension may start it. If you loaded a build of your own into a Chromium browser, add its ID from `chrome://extensions`. Enter only the ID of your own build, because that extension can then reach your vaults through the helper:
 
    ```
    python3 install.py --chrome-id <EXTENSION-ID>
@@ -72,6 +74,8 @@ Dashlane is read-only, because `dcli` can only read. You see logins with their o
 dcli configure save-master-password true
 dcli sync
 ```
+
+> **Security:** `dcli` stores the master password encrypted, with its key in your system's keychain. While you are logged in to your computer, programs under your user account may be able to use it.
 
 ## Proton Pass
 

@@ -17,6 +17,8 @@ Choose **Add account** and pick **HashiCorp Vault / OpenBao**. The form asks for
 
 The token is kept in memory only and renewed while you use it. OIDC and server-side MFA are not supported.
 
+> **Security:** OmniVault can do whatever your token can. Use a token or user whose policy covers only the paths you need, never a root token. Everyone with read access to a path sees what you save there.
+
 ## How secrets become entries
 
 | In Vault or OpenBao | In OmniVault |
