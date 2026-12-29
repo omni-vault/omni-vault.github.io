@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Questions and answers – OmniVault Wiki</title>
-<meta name="description" content="Short answers about OmniVault: cost, accounts, offline use, mobile, safety and its relation to the password managers.">
+<meta name="description" content="Short answers about the OmniVault app and extension: cost, accounts, offline use, mobile, safety and its relation to the password managers.">
 <link rel="canonical" href="https://omnivau.lt/wiki/faq.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://omnivau.lt/wiki/faq.html">
 <meta property="og:title" content="Questions and answers – OmniVault Wiki">
-<meta property="og:description" content="Short answers about OmniVault: cost, accounts, offline use, mobile, safety and its relation to the password managers.">
+<meta property="og:description" content="Short answers about the OmniVault app and extension: cost, accounts, offline use, mobile, safety and its relation to the password managers.">
 <meta property="og:site_name" content="OmniVault">
 <meta property="og:image" content="https://omnivau.lt/og-image.png">
 <meta property="og:image:width" content="1400">
@@ -30,9 +30,12 @@
   <div class="wrap">
     <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
     <nav aria-label="Site">
-      <a href="../">Website</a>
-      <a class="gh" href="./">Wiki</a>
-      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+      <a href="../#app">Desktop app</a>
+      <a href="../#extension">Browser extension</a>
+      <a href="../#managers">Managers</a>
+      <a href="../#security">Security</a>
+      <a class="gh" href="./" aria-current="true">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault">GitHub</a>
     </nav>
   </div>
 </header>
@@ -50,12 +53,34 @@
 <p>Start here</p>
 <ul>
 <li><a href="./">Overview</a></li>
-<li><a href="install.html">Install</a></li>
-<li><a href="accounts.html">Accounts</a></li>
+<li><a href="app-or-extension.html">App, extension or both</a></li>
+<li><a href="managers.html">Password managers</a></li>
+<li><a href="connect.html">Connect app and extension</a></li>
 </ul>
-<p>Password managers</p>
+<p>Desktop app</p>
 <ul>
-<li><a href="managers.html">Overview</a></li>
+<li><a href="desktop.html">Get to know the app</a></li>
+<li><a href="desktop-install.html">Install the app</a></li>
+<li><a href="desktop-accounts.html">Accounts</a></li>
+<li><a href="desktop-unlock.html">PIN and Windows Hello</a></li>
+<li><a href="desktop-autotype.html">Auto-type</a></li>
+<li><a href="desktop-settings.html">Security settings</a></li>
+</ul>
+<p>Browser extension</p>
+<ul>
+<li><a href="install.html">Install the extension</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Managers in the extension</p>
+<ul>
 <li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
 <li><a href="passbolt.html">Passbolt</a></li>
 <li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
@@ -63,27 +88,9 @@
 <li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
 <li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
 </ul>
-<p>Using OmniVault</p>
-<ul>
-<li><a href="fill.html">Find and fill logins</a></li>
-<li><a href="items.html">Create and edit entries</a></li>
-<li><a href="passkeys.html">Passkeys</a></li>
-<li><a href="tools.html">Copy, move, mirror and check</a></li>
-<li><a href="import-export.html">Import and export</a></li>
-<li><a href="send-emergency.html">Send and emergency access</a></li>
-<li><a href="settings.html">Settings and shortcuts</a></li>
-</ul>
-<p>Security</p>
+<p>Security and help</p>
 <ul>
 <li><a href="security.html">Security model</a></li>
-<li><a href="permissions.html">Browser permissions</a></li>
-</ul>
-<p>Desktop app</p>
-<ul>
-<li><a href="desktop.html">Desktop app (preview)</a></li>
-</ul>
-<p>Help</p>
-<ul>
 <li><a href="troubleshooting.html">Troubleshooting</a></li>
 <li><a href="faq.html" aria-current="page">Questions and answers</a></li>
 <li><a href="build-targets.html">Build targets</a></li>
@@ -98,6 +105,8 @@
 <h1>Questions and answers</h1>
 <h2 id="is-omnivault-a-password-manager">Is OmniVault a password manager?<a class="anchor" href="#is-omnivault-a-password-manager" aria-label="Link to this section">#</a></h2>
 <p>Not by itself. It has no vault of its own. It is one interface for the password managers you already use, and your entries stay with them.</p>
+<h2 id="do-i-need-the-app-the-extension-or-both">Do I need the app, the extension or both?<a class="anchor" href="#do-i-need-the-app-the-extension-or-both" aria-label="Link to this section">#</a></h2>
+<p>One is enough. The extension fills logins on websites, and the app gives you a window of its own, opens KeePass files and types into other programs. See <a href="app-or-extension.html">App, extension or both</a>.</p>
 <h2 id="what-does-it-cost">What does it cost?<a class="anchor" href="#what-does-it-cost" aria-label="Link to this section">#</a></h2>
 <p>Nothing. OmniVault is open source under the Mozilla Public License 2.0. Some features need a paid plan at your password manager, such as attachments in the Bitwarden cloud or the command-line program of Proton Pass.</p>
 <h2 id="do-i-need-an-omnivault-account">Do I need an OmniVault account?<a class="anchor" href="#do-i-need-an-omnivault-account" aria-label="Link to this section">#</a></h2>
@@ -107,13 +116,13 @@
 <h2 id="is-it-affiliated-with-bitwarden-1password-or-the-others">Is it affiliated with Bitwarden, 1Password or the others?<a class="anchor" href="#is-it-affiliated-with-bitwarden-1password-or-the-others" aria-label="Link to this section">#</a></h2>
 <p>No. OmniVault is an independent project. It is neither made nor endorsed by the password managers it supports.</p>
 <h2 id="does-it-work-offline">Does it work offline?<a class="anchor" href="#does-it-work-offline" aria-label="Link to this section">#</a></h2>
-<p>The extension keeps no copy of your vaults on disk, so signing in to a server needs a connection. pass, gopass and KeePassXC work with data on your computer.</p>
+<p>The app does: it keeps an encrypted copy of Bitwarden and Vaultwarden accounts that you can read without a connection. The extension keeps no copy, so signing in to a server needs one. KeePass, pass and gopass work with data on your computer anyway.</p>
 <h2 id="is-there-a-version-for-phones">Is there a version for phones?<a class="anchor" href="#is-there-a-version-for-phones" aria-label="Link to this section">#</a></h2>
-<p>No. OmniVault runs in desktop browsers. There is also a <a href="desktop.html">desktop app in preview</a>.</p>
+<p>No. OmniVault runs in desktop browsers and as an app for Windows and Linux.</p>
 <h2 id="does-it-work-in-safari">Does it work in Safari?<a class="anchor" href="#does-it-work-in-safari" aria-label="Link to this section">#</a></h2>
-<p>No. It supports Firefox and Chromium-based browsers such as Chrome, Edge and Brave.</p>
+<p>No. The extension supports Firefox and Chromium-based browsers such as Chrome, Edge and Brave.</p>
 <h2 id="what-happens-to-my-entries-if-i-remove-omnivault">What happens to my entries if I remove OmniVault?<a class="anchor" href="#what-happens-to-my-entries-if-i-remove-omnivault" aria-label="Link to this section">#</a></h2>
-<p>Nothing. They stay in your password managers. Only the settings OmniVault kept in your browser are deleted.</p>
+<p>Nothing. They stay in your password managers. Removing the extension deletes the settings it kept in your browser. The app's <a href="desktop.html#what-it-stores-on-your-computer">files</a> stay until you delete them. A KeePass file or a password store on your computer is your vault itself, so keep it.</p>
 <h2 id="can-it-move-everything-from-one-manager-to-another">Can it move everything from one manager to another?<a class="anchor" href="#can-it-move-everything-from-one-manager-to-another" aria-label="Link to this section">#</a></h2>
 <p>Logins and notes, yes. What else comes along depends on both managers. OmniVault tells you what the target cannot store before it starts. See <a href="tools.html#move-to-another-password-manager">Move to another password manager</a>.</p>
 <h2 id="has-it-been-audited">Has it been audited?<a class="anchor" href="#has-it-been-audited" aria-label="Link to this section">#</a></h2>
@@ -127,6 +136,7 @@
 <p>On this page</p>
 <ol>
 <li><a href="#is-omnivault-a-password-manager">Is OmniVault a password manager?</a></li>
+<li><a href="#do-i-need-the-app-the-extension-or-both">Do I need the app, the extension or both?</a></li>
 <li><a href="#what-does-it-cost">What does it cost?</a></li>
 <li><a href="#do-i-need-an-omnivault-account">Do I need an OmniVault account?</a></li>
 <li><a href="#does-it-replace-the-official-extension">Does it replace the official extension?</a></li>
@@ -148,8 +158,10 @@
       <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
     </div>
     <nav aria-label="Project links">
-      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
-      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="./">Wiki</a>
+      <a href="https://github.com/omni-vault/OmniVault-Desktop">Source code of the app</a>
+      <a href="https://github.com/omni-vault/OmniVault">Source code of the extension</a>
+      <a href="./contribute.html#report-a-problem">Report a bug</a>
       <a href="../privacy.html">Privacy policy</a>
       <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
     </nav>

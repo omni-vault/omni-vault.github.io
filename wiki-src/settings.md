@@ -1,6 +1,9 @@
-title: Settings and shortcuts
+title: Settings and shortcuts of the extension
+nav: Settings and shortcuts
 description: All settings of the OmniVault extension with their defaults, and the keyboard shortcuts.
 ---
+The app has its own [security settings](desktop-settings.md).
+
 Open the settings with the gear at the top of OmniVault. Changes are saved immediately.
 
 ## Settings and their defaults

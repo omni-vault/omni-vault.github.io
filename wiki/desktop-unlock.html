@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIN and Windows Hello – OmniVault Wiki</title>
+<meta name="description" content="Open the OmniVault desktop app again with a PIN or Windows Hello, and decide whether that also works after a restart.">
+<link rel="canonical" href="https://omnivau.lt/wiki/desktop-unlock.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/desktop-unlock.html">
+<meta property="og:title" content="PIN and Windows Hello – OmniVault Wiki">
+<meta property="og:description" content="Open the OmniVault desktop app again with a PIN or Windows Hello, and decide whether that also works after a restart.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../#app">Desktop app</a>
+      <a href="../#extension">Browser extension</a>
+      <a href="../#managers">Managers</a>
+      <a href="../#security">Security</a>
+      <a class="gh" href="./" aria-current="true">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="app-or-extension.html">App, extension or both</a></li>
+<li><a href="managers.html">Password managers</a></li>
+<li><a href="connect.html">Connect app and extension</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Get to know the app</a></li>
+<li><a href="desktop-install.html">Install the app</a></li>
+<li><a href="desktop-accounts.html">Accounts</a></li>
+<li><a href="desktop-unlock.html" aria-current="page">PIN and Windows Hello</a></li>
+<li><a href="desktop-autotype.html">Auto-type</a></li>
+<li><a href="desktop-settings.html">Security settings</a></li>
+</ul>
+<p>Browser extension</p>
+<ul>
+<li><a href="install.html">Install the extension</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Managers in the extension</p>
+<ul>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Security and help</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="build-targets.html">Build targets</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>PIN and Windows Hello</h1>
+<p>After the app has locked, a PIN or, on Windows, Windows Hello can open your accounts again. Set them up in the app's settings.</p>
+<h2 id="pin">PIN<a class="anchor" href="#pin" aria-label="Link to this section">#</a></h2>
+<p>The PIN has 4 to 12 digits, works until you close the app and is discarded after five wrong attempts.</p>
+<h2 id="windows-hello">Windows Hello<a class="anchor" href="#windows-hello" aria-label="Link to this section">#</a></h2>
+<p>Windows Hello accepts your face, your fingerprint or your Windows Hello PIN.</p>
+<p>The key is tied to Windows Hello. Without your confirmation, no program can read it.</p>
+<div class="note"><p><strong>Security:</strong> anyone who knows your Windows Hello PIN can open OmniVault. Malicious software in your user account can show a Windows Hello prompt too, so confirm one only if you have just clicked in OmniVault.</p></div>
+<h2 id="also-after-a-restart">Also after a restart<a class="anchor" href="#also-after-a-restart" aria-label="Link to this section">#</a></h2>
+<p>Normally you need your master password after a restart. If you turn on <strong>Also after a restart of OmniVault or the computer</strong>, Windows Hello is enough. KeePass and Passbolt accounts always ask for their password, because OmniVault does not store master passwords.</p>
+<div class="note"><p><strong>Security:</strong> with this option, the keys of your accounts stay on your computer, encrypted with the key behind Windows Hello. It is off by default. Leave it off if other people know your Windows Hello PIN. To delete the stored keys, turn the option off again or choose <strong>Use the master password</strong> on the lock screen.</p></div>
+<p>The option needs a Windows Hello key that is in the TPM, the security chip found in most current computers. The app asks Windows where the key is and shows the answer in the settings. If Windows protects the key by software only, someone with a copy of your disk could try out your Windows Hello PIN. The option is therefore not available then, and the app turns it off if it was on.</p>
+<p>An active TPM is not enough: if Windows Hello was set up before the TPM was turned on, new keys can still be protected by software only. Setting up Windows Hello again in OmniVault does not change that. You have to reset Windows Hello in Windows.</p>
+<div class="note"><p><strong>Security:</strong> resetting Windows Hello deletes your PIN, face and fingerprint and, on current versions of Windows 11, <a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/faq">all passkeys stored in Windows</a>. Set up another way to sign in for each of these passkeys first, and make sure that you can sign in to Windows with your password.</p></div>
+<p>The <a href="https://github.com/omni-vault/OmniVault-Desktop#moving-windows-hello-into-the-tpm">steps</a> are in the repository. They have worked on one computer with Windows 11, but Microsoft does not document that they move the key, so check the result in the app's settings.</p>
+<h2 id="entries-that-ask-for-the-master-password">Entries that ask for the master password<a class="anchor" href="#entries-that-ask-for-the-master-password" aria-label="Link to this section">#</a></h2>
+<p>Some entries ask for the master password before they open. You can let Windows Hello answer instead, separately for each account: enter the master password once and tick <strong>From now on, accept Windows Hello instead for this account</strong>. Exports do not accept Windows Hello.</p>
+<div class="note"><p><strong>Security:</strong> the extra question then protects these entries only as well as your Windows Hello PIN. You can turn this off for each account in the settings.</p></div>
+<p>Setting up, locking and unlocking have been tried on Windows 11. So have moving the key into the TPM and unlocking after a restart. The protected entries have not been tested on Windows yet.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="desktop-accounts.html"><span>Previous</span>Accounts in the app</a><a rel="next" href="desktop-autotype.html"><span>Next</span>Auto-type</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/desktop-unlock.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#pin">PIN</a></li>
+<li><a href="#windows-hello">Windows Hello</a></li>
+<li><a href="#also-after-a-restart">Also after a restart</a></li>
+<li><a href="#entries-that-ask-for-the-master-password">Entries that ask for the master password</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="./">Wiki</a>
+      <a href="https://github.com/omni-vault/OmniVault-Desktop">Source code of the app</a>
+      <a href="https://github.com/omni-vault/OmniVault">Source code of the extension</a>
+      <a href="./contribute.html#report-a-problem">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

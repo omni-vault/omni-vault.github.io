@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supported password managers – OmniVault Wiki</title>
-<meta name="description" content="Which password managers OmniVault supports, how it connects to them and what works with each.">
+<meta name="description" content="Which password managers the OmniVault desktop app and browser extension support, and what works with each.">
 <link rel="canonical" href="https://omnivau.lt/wiki/managers.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://omnivau.lt/wiki/managers.html">
 <meta property="og:title" content="Supported password managers – OmniVault Wiki">
-<meta property="og:description" content="Which password managers OmniVault supports, how it connects to them and what works with each.">
+<meta property="og:description" content="Which password managers the OmniVault desktop app and browser extension support, and what works with each.">
 <meta property="og:site_name" content="OmniVault">
 <meta property="og:image" content="https://omnivau.lt/og-image.png">
 <meta property="og:image:width" content="1400">
@@ -30,9 +30,12 @@
   <div class="wrap">
     <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
     <nav aria-label="Site">
-      <a href="../">Website</a>
-      <a class="gh" href="./">Wiki</a>
-      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+      <a href="../#app">Desktop app</a>
+      <a href="../#extension">Browser extension</a>
+      <a href="../#managers">Managers</a>
+      <a href="../#security">Security</a>
+      <a class="gh" href="./" aria-current="true">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault">GitHub</a>
     </nav>
   </div>
 </header>
@@ -50,12 +53,34 @@
 <p>Start here</p>
 <ul>
 <li><a href="./">Overview</a></li>
-<li><a href="install.html">Install</a></li>
-<li><a href="accounts.html">Accounts</a></li>
+<li><a href="app-or-extension.html">App, extension or both</a></li>
+<li><a href="managers.html" aria-current="page">Password managers</a></li>
+<li><a href="connect.html">Connect app and extension</a></li>
 </ul>
-<p>Password managers</p>
+<p>Desktop app</p>
 <ul>
-<li><a href="managers.html" aria-current="page">Overview</a></li>
+<li><a href="desktop.html">Get to know the app</a></li>
+<li><a href="desktop-install.html">Install the app</a></li>
+<li><a href="desktop-accounts.html">Accounts</a></li>
+<li><a href="desktop-unlock.html">PIN and Windows Hello</a></li>
+<li><a href="desktop-autotype.html">Auto-type</a></li>
+<li><a href="desktop-settings.html">Security settings</a></li>
+</ul>
+<p>Browser extension</p>
+<ul>
+<li><a href="install.html">Install the extension</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Managers in the extension</p>
+<ul>
 <li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
 <li><a href="passbolt.html">Passbolt</a></li>
 <li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
@@ -63,27 +88,9 @@
 <li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
 <li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
 </ul>
-<p>Using OmniVault</p>
-<ul>
-<li><a href="fill.html">Find and fill logins</a></li>
-<li><a href="items.html">Create and edit entries</a></li>
-<li><a href="passkeys.html">Passkeys</a></li>
-<li><a href="tools.html">Copy, move, mirror and check</a></li>
-<li><a href="import-export.html">Import and export</a></li>
-<li><a href="send-emergency.html">Send and emergency access</a></li>
-<li><a href="settings.html">Settings and shortcuts</a></li>
-</ul>
-<p>Security</p>
+<p>Security and help</p>
 <ul>
 <li><a href="security.html">Security model</a></li>
-<li><a href="permissions.html">Browser permissions</a></li>
-</ul>
-<p>Desktop app</p>
-<ul>
-<li><a href="desktop.html">Desktop app (preview)</a></li>
-</ul>
-<p>Help</p>
-<ul>
 <li><a href="troubleshooting.html">Troubleshooting</a></li>
 <li><a href="faq.html">Questions and answers</a></li>
 <li><a href="build-targets.html">Build targets</a></li>
@@ -96,24 +103,25 @@
 <main id="content">
 <article>
 <h1>Supported password managers</h1>
-<p>OmniVault connects to each password manager in the way that manager allows: directly to its server, or through its official program on your computer.</p>
-<div class="table" tabindex="0"><table><thead><tr><th scope="col">Password manager</th><th scope="col">Connection</th><th scope="col">Read</th><th scope="col">Change</th></tr></thead><tbody>
-<tr><th scope="row"><a href="bitwarden.html">Bitwarden</a> (bitwarden.com, bitwarden.eu)</th><td>Direct</td><td>Yes</td><td>Yes</td></tr>
-<tr><th scope="row"><a href="bitwarden.html">Vaultwarden</a> and self-hosted Bitwarden</th><td>Direct</td><td>Yes</td><td>Yes</td></tr>
-<tr><th scope="row"><a href="passbolt.html">Passbolt</a> v4 and v5</th><td>Direct</td><td>Yes</td><td>Yes</td></tr>
-<tr><th scope="row"><a href="vault.html">HashiCorp Vault, OpenBao</a> (KV version 2)</th><td>Direct</td><td>Yes</td><td>Yes</td></tr>
-<tr><th scope="row"><a href="psono.html">Psono</a></th><td>Direct</td><td>Yes</td><td>Logins and notes</td></tr>
-<tr><th scope="row"><a href="helper.html#pass-and-gopass">pass</a></th><td>Local helper and <code>pass</code></td><td>Yes</td><td>Yes</td></tr>
-<tr><th scope="row"><a href="helper.html#pass-and-gopass">gopass</a></th><td>Local helper and <code>gopass</code></td><td>Yes</td><td>Yes</td></tr>
-<tr><th scope="row"><a href="helper.html#1password">1Password</a></th><td>Local helper and <code>op</code></td><td>Yes</td><td>Yes</td></tr>
-<tr><th scope="row"><a href="helper.html#lastpass">LastPass</a></th><td>Local helper and <code>lpass</code></td><td>Yes</td><td>Yes</td></tr>
-<tr><th scope="row"><a href="helper.html#dashlane">Dashlane</a></th><td>Local helper and <code>dcli</code></td><td>Yes, except cards</td><td>No</td></tr>
-<tr><th scope="row"><a href="helper.html#proton-pass">Proton Pass</a></th><td>Local helper and <code>pass-cli</code></td><td>Yes</td><td>Yes</td></tr>
-<tr><th scope="row"><a href="keepassxc.html">KeePassXC</a></th><td>KeePassXC's browser integration</td><td>Logins</td><td>Logins</td></tr>
+<p>The app and the extension connect to each password manager in the way that manager allows: directly to its server, through its official program on your computer, or by opening its files.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Password manager</th><th scope="col">Desktop app</th><th scope="col">Browser extension</th></tr></thead><tbody>
+<tr><th scope="row"><a href="bitwarden.html">Bitwarden</a> (bitwarden.com, bitwarden.eu)</th><td>Read and change</td><td>Read and change</td></tr>
+<tr><th scope="row"><a href="bitwarden.html">Vaultwarden</a> and self-hosted Bitwarden</th><td>Read and change</td><td>Read and change</td></tr>
+<tr><th scope="row"><a href="passbolt.html">Passbolt</a> v4 and v5</th><td>Read and change</td><td>Read and change</td></tr>
+<tr><th scope="row"><a href="vault.html">HashiCorp Vault, OpenBao</a> (KV version 2)</th><td>Read and change</td><td>Read and change</td></tr>
+<tr><th scope="row"><a href="psono.html">Psono</a></th><td>Read and change</td><td>Read, change logins and notes</td></tr>
+<tr><th scope="row"><a href="helper.html#pass-and-gopass">pass, gopass</a></th><td>Read and change</td><td>Read and change, with the helper</td></tr>
+<tr><th scope="row"><a href="helper.html#1password">1Password</a></th><td>Read and change, with <code>op</code></td><td>Read and change, with the helper and <code>op</code></td></tr>
+<tr><th scope="row"><a href="helper.html#lastpass">LastPass</a></th><td>Read and change, with <code>lpass</code></td><td>Read and change, with the helper and <code>lpass</code></td></tr>
+<tr><th scope="row"><a href="helper.html#dashlane">Dashlane</a></th><td>Read, with <code>dcli</code></td><td>Read except cards, with the helper and <code>dcli</code></td></tr>
+<tr><th scope="row"><a href="helper.html#proton-pass">Proton Pass</a></th><td>Import only</td><td>Read and change, with the helper and <code>pass-cli</code></td></tr>
+<tr><th scope="row"><a href="desktop-accounts.html#keepass-files">KeePass files</a> (<code>.kdbx</code>)</th><td>Read and change (KDBX 4)</td><td>Import only</td></tr>
+<tr><th scope="row"><a href="keepassxc.html">KeePassXC</a> while it is running</th><td>No</td><td>Logins, through its browser integration</td></tr>
 </tbody></table></div>
+<p>The guides for each manager describe the extension. <a href="desktop-accounts.html">Accounts in the app</a> has the notes for the app.</p>
 <p>If yours is missing, you can still <a href="import-export.html">import an export file</a> into one of these accounts.</p>
 <h2 id="what-works-with-each-manager">What works with each manager<a class="anchor" href="#what-works-with-each-manager" aria-label="Link to this section">#</a></h2>
-<p>Not every manager can store or hand out everything. These are the differences people notice most:</p>
+<p>Not every manager can store or hand out everything. In the extension, these are the differences people notice most:</p>
 <div class="table" tabindex="0"><table><thead><tr><th scope="col">Feature</th><th scope="col">Available with</th></tr></thead><tbody>
 <tr><th scope="row">Create and use <a href="passkeys.html">passkeys</a> on websites</th><td>Bitwarden, Vaultwarden</td></tr>
 <tr><th scope="row">Notes</th><td>All except pass, gopass and KeePassXC</td></tr>
@@ -126,10 +134,10 @@
 </tbody></table></div>
 <p>Favorites work everywhere. Where the manager has none of its own, OmniVault remembers them in your browser.</p>
 <h2 id="how-well-each-one-is-tested">How well each one is tested<a class="anchor" href="#how-well-each-one-is-tested" aria-label="Link to this section">#</a></h2>
-<p>Bitwarden's protocol is tested against a real Vaultwarden server, and Passbolt, OpenBao, Psono, pass and gopass against the real software. 1Password, LastPass, Dashlane, Proton Pass and KeePassXC are tested against simulated programs, because the real ones need an account or a desktop session. If you use one of those, keep the official app at hand and <a href="contribute.html#report-a-problem">report anything odd</a>.</p>
-<p>The <a href="https://github.com/omni-vault/OmniVault/blob/main/FEATURES.md">feature list</a> has the details for every feature.</p>
+<p>Bitwarden's protocol is tested against a real Vaultwarden server, and Passbolt, OpenBao, Psono, pass and gopass against the real software. 1Password, LastPass, Dashlane, Proton Pass and KeePassXC are tested against simulated programs because the real ones need an account or a desktop session. If you use one of those, keep the official app at hand and <a href="contribute.html#report-a-problem">report anything odd</a>.</p>
+<p>The <a href="https://github.com/omni-vault/OmniVault/blob/main/FEATURES.md">feature list</a> has the details for the extension, the <a href="https://github.com/omni-vault/OmniVault-Desktop#accounts">README</a> those for the app.</p>
 </article>
-<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="accounts.html"><span>Previous</span>Add and unlock accounts</a><a rel="next" href="bitwarden.html"><span>Next</span>Bitwarden and Vaultwarden</a></nav>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="app-or-extension.html"><span>Previous</span>App, extension or both</a><a rel="next" href="connect.html"><span>Next</span>Connect app and extension</a></nav>
 <p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/managers.md">Edit this page on GitHub</a></p>
 </main>
 
@@ -149,8 +157,10 @@
       <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
     </div>
     <nav aria-label="Project links">
-      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
-      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="./">Wiki</a>
+      <a href="https://github.com/omni-vault/OmniVault-Desktop">Source code of the app</a>
+      <a href="https://github.com/omni-vault/OmniVault">Source code of the extension</a>
+      <a href="./contribute.html#report-a-problem">Report a bug</a>
       <a href="../privacy.html">Privacy policy</a>
       <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
     </nav>

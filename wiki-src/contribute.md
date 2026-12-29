@@ -34,7 +34,9 @@ The [development guide](https://github.com/omni-vault/OmniVault/blob/main/DEVELO
 - Security implications are explained in the interface next to the setting or action, and in this wiki.
 - A change to a password manager also updates its row in the [feature list](https://github.com/omni-vault/OmniVault/blob/main/FEATURES.md).
 
-For the desktop app, start with its [README](https://github.com/omni-vault/OmniVault-Desktop#readme).
+## Work on the desktop app
+
+The app is written in Rust with Tauri. Its [README](https://github.com/omni-vault/OmniVault-Desktop#readme) describes the structure, the build and the tests. The same principles apply.
 
 ## Edit this wiki
 
@@ -48,4 +50,4 @@ node tools/wiki.mjs
 
 The script needs only Node.js. It stops if a link points to a page or heading that does not exist. To add a page, create the file and list it in `wiki-src/nav.json`.
 
-Write in English, use the names from the English interface, and describe only what is in a released version. If a feature affects security, say so right next to it in a note that starts with **Security:**.
+Write in English, use the names from the English interface, say whether you mean the app or the extension, and describe only what is in a released version. If a feature affects security, say so right next to it in a note that starts with **Security:**.

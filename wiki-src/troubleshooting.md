@@ -1,6 +1,8 @@
 title: Troubleshooting
 description: Fixes for common OmniVault problems with signing in, filling, passkeys, the local helper and KeePassXC.
 ---
+Most of this page is about the browser extension. For the connection to the desktop app, see [Connect app and extension](connect.md#if-it-does-not-work).
+
 ## Signing in
 
 ### "Too many requests"
@@ -72,6 +74,15 @@ If your browser was installed as a Snap or Flatpak package, its sandbox may stop
 | "KeePassXC doesn't recognize this connection (anymore)" | Edit the account in OmniVault and connect again |
 | "KeePassXC isn't responding" | Look for a question waiting in the KeePassXC window |
 
+## The desktop app
+
+| Problem | What to do |
+|---|---|
+| Bitwarden sign-in is refused because of the key derivation | Raise the settings in the web vault. [Why](desktop-accounts.md#bitwarden-sign-in) |
+| Auto-type is not available | It does not work with Wayland or on macOS. See [Where it works](desktop-autotype.md#where-it-works) |
+| Windows Hello cannot be used after a restart | See [Also after a restart](desktop-unlock.md#also-after-a-restart) |
+| The browser does not find the app | See [Connect app and extension](connect.md#if-it-does-not-work) |
+
 ## Still stuck
 
-[Report the problem](contribute.md#report-a-problem) with your browser, the OmniVault version from **Settings → About** and the exact message. Leave out passwords, codes and entry names.
+[Report the problem](contribute.md#report-a-problem) with your operating system, your browser, the version of the extension from **Settings → About** or of the app, and the exact message. Leave out passwords, codes and entry names.

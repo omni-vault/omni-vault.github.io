@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OmniVault Desktop – OmniVault Wiki</title>
-<meta name="description" content="What the OmniVault desktop app can do today, how to build it, and what is still missing.">
+<title>The desktop app – OmniVault Wiki</title>
+<meta name="description" content="What the OmniVault desktop app does, how to get started with it, what it stores and what it cannot do yet.">
 <link rel="canonical" href="https://omnivau.lt/wiki/desktop.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://omnivau.lt/wiki/desktop.html">
-<meta property="og:title" content="OmniVault Desktop – OmniVault Wiki">
-<meta property="og:description" content="What the OmniVault desktop app can do today, how to build it, and what is still missing.">
+<meta property="og:title" content="The desktop app – OmniVault Wiki">
+<meta property="og:description" content="What the OmniVault desktop app does, how to get started with it, what it stores and what it cannot do yet.">
 <meta property="og:site_name" content="OmniVault">
 <meta property="og:image" content="https://omnivau.lt/og-image.png">
 <meta property="og:image:width" content="1400">
@@ -30,9 +30,12 @@
   <div class="wrap">
     <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
     <nav aria-label="Site">
-      <a href="../">Website</a>
-      <a class="gh" href="./">Wiki</a>
-      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+      <a href="../#app">Desktop app</a>
+      <a href="../#extension">Browser extension</a>
+      <a href="../#managers">Managers</a>
+      <a href="../#security">Security</a>
+      <a class="gh" href="./" aria-current="true">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault">GitHub</a>
     </nav>
   </div>
 </header>
@@ -50,12 +53,34 @@
 <p>Start here</p>
 <ul>
 <li><a href="./">Overview</a></li>
-<li><a href="install.html">Install</a></li>
-<li><a href="accounts.html">Accounts</a></li>
+<li><a href="app-or-extension.html">App, extension or both</a></li>
+<li><a href="managers.html">Password managers</a></li>
+<li><a href="connect.html">Connect app and extension</a></li>
 </ul>
-<p>Password managers</p>
+<p>Desktop app</p>
 <ul>
-<li><a href="managers.html">Overview</a></li>
+<li><a href="desktop.html" aria-current="page">Get to know the app</a></li>
+<li><a href="desktop-install.html">Install the app</a></li>
+<li><a href="desktop-accounts.html">Accounts</a></li>
+<li><a href="desktop-unlock.html">PIN and Windows Hello</a></li>
+<li><a href="desktop-autotype.html">Auto-type</a></li>
+<li><a href="desktop-settings.html">Security settings</a></li>
+</ul>
+<p>Browser extension</p>
+<ul>
+<li><a href="install.html">Install the extension</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Managers in the extension</p>
+<ul>
 <li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
 <li><a href="passbolt.html">Passbolt</a></li>
 <li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
@@ -63,27 +88,9 @@
 <li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
 <li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
 </ul>
-<p>Using OmniVault</p>
-<ul>
-<li><a href="fill.html">Find and fill logins</a></li>
-<li><a href="items.html">Create and edit entries</a></li>
-<li><a href="passkeys.html">Passkeys</a></li>
-<li><a href="tools.html">Copy, move, mirror and check</a></li>
-<li><a href="import-export.html">Import and export</a></li>
-<li><a href="send-emergency.html">Send and emergency access</a></li>
-<li><a href="settings.html">Settings and shortcuts</a></li>
-</ul>
-<p>Security</p>
+<p>Security and help</p>
 <ul>
 <li><a href="security.html">Security model</a></li>
-<li><a href="permissions.html">Browser permissions</a></li>
-</ul>
-<p>Desktop app</p>
-<ul>
-<li><a href="desktop.html" aria-current="page">Desktop app (preview)</a></li>
-</ul>
-<p>Help</p>
-<ul>
 <li><a href="troubleshooting.html">Troubleshooting</a></li>
 <li><a href="faq.html">Questions and answers</a></li>
 <li><a href="build-targets.html">Build targets</a></li>
@@ -95,93 +102,60 @@
 
 <main id="content">
 <article>
-<h1>OmniVault Desktop</h1>
-<p>OmniVault Desktop puts the same idea into a window of its own: several password managers in one app, outside the browser.</p>
-<div class="note"><p><strong>The desktop app is a preview.</strong> It has not been reviewed by others, and work on its security is still going on. Try it with a test vault, and do not make it your only way into an important one.</p></div>
-<p>The app and the browser extension are separate programs. They do not exchange accounts, settings or entries.</p>
-<h2 id="security-notes">Security notes<a class="anchor" href="#security-notes" aria-label="Link to this section">#</a></h2>
-<ul>
-<li><strong>Exports, mirrors, sharing and one-time codes</strong> have the same consequences as in the extension. Before an export, the app asks for the password of every account in it, or, for accounts without a password, for your PIN if one is set. After five wrong attempts it locks everything. See <a href="import-export.html#export-your-entries">Import and export</a> and <a href="tools.html#mirror-one-account-to-another">Copy, move, mirror and check</a>.</li>
-<li><strong>Copied values</strong> can be read by other programs until they are cleared. The app asks Windows and Linux clipboard managers not to keep them, but programs can ignore that.</li>
-<li><strong>Weak key settings:</strong> the app refuses to sign in to a Bitwarden or Vaultwarden account whose key derivation settings are far too weak, such as fewer than 5,000 PBKDF2 iterations. Raise them in the web vault first.</li>
-<li><strong>Questions about changes:</strong> the app asks before it uses a server without encryption (<code>http://</code>), a weaker key derivation than last time, a new or changed external program such as <code>gpg</code> or <code>op</code>, or a new or changed key of a Passbolt recipient. If you did not expect the change, refuse and find out why.</li>
-<li><strong>Auto-type</strong> cannot see which field is active or check the address of a website. See <a href="#auto-type">Auto-type</a>.</li>
-<li><strong>Bitwarden offline copies</strong> are stored on your disk with their contents encrypted. How well they are protected depends on your master password and your key derivation settings in Bitwarden. In the settings you can have copies deleted that were not renewed for some days.</li>
-<li><strong>Your own build</strong> does not update itself. Pull and build again regularly to get fixes.</li>
-</ul>
-<h2 id="supported-accounts">Supported accounts<a class="anchor" href="#supported-accounts" aria-label="Link to this section">#</a></h2>
-<div class="table" tabindex="0"><table><thead><tr><th scope="col">Kind</th><th scope="col">Notes</th></tr></thead><tbody>
-<tr><th scope="row">Bitwarden, Vaultwarden</th><td>With Duo and SSO; security keys are experimental; accounts with encryption v2 are read-only; no accounts without a master password</td></tr>
-<tr><th scope="row">KeePass files (<code>.kdbx</code>)</th><td>KDBX 4 can be read and changed, older formats only read</td></tr>
-<tr><th scope="row">pass, gopass</th><td>Uses your store folder and GnuPG directly</td></tr>
-<tr><th scope="row">HashiCorp Vault, OpenBao</th><td>KV version 2</td></tr>
-<tr><th scope="row">Passbolt</th><td>v4 and v5, including sharing</td></tr>
-<tr><th scope="row">Psono</th><td>With authenticator app or YubiKey</td></tr>
-<tr><th scope="row">1Password, LastPass, Dashlane</th><td>Through the official programs; tested against simulated programs only; Dashlane is read-only</td></tr>
-</tbody></table></div>
-<p>Unlike the extension, the app opens <code>.kdbx</code> files directly and needs no helper for pass, gopass and the command-line programs.</p>
+<h1>The desktop app</h1>
+<p>The OmniVault desktop app shows the entries of several password managers in a window of its own, outside the browser. A keyboard shortcut shows and hides it, <code>Ctrl+Shift+Space</code> unless you change it.</p>
+<div class="note"><p><strong>The app is new.</strong> It has not been independently reviewed. Keep another way into your important vaults.</p></div>
+<h2 id="start">Start<a class="anchor" href="#start" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><a href="desktop-install.html">Install the app</a>.</li>
+<li><a href="desktop-accounts.html">Add your first account</a>.</li>
+<li>Set up a <a href="desktop-unlock.html">PIN or Windows Hello</a> if you do not want to enter your master password every time.</li>
+<li>If you also use the extension, <a href="connect.html">connect the two</a>.</li>
+</ol>
+<h2 id="when-you-close-the-window">When you close the window<a class="anchor" href="#when-you-close-the-window" aria-label="Link to this section">#</a></h2>
+<p>The app keeps running in the tray, next to the clock. On Windows its icon may be behind the small arrow. A click on the icon opens the window again, and a right click lets you quit. The first time you close the window, the app explains this and offers <strong>Quit instead</strong>. You can change your choice in the settings.</p>
+<div class="note"><p><strong>Security:</strong> in the tray, open accounts stay unlocked until OmniVault locks them after the time in the settings, or until you lock it.</p></div>
 <h2 id="what-it-can-do">What it can do<a class="anchor" href="#what-it-can-do" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Search, create, edit, copy and move entries across accounts, and mirror them with rules</li>
 <li>Show one-time codes, attachments and password history</li>
+<li>Type logins into other programs with <a href="desktop-autotype.html">auto-type</a></li>
+<li>Fill logins in your browser, once you have <a href="connect.html">connected the extension</a></li>
 <li>Generate passwords and check them for weakness, reuse and known breaches</li>
 <li>Import and export files</li>
 </ul>
-<p>Passkeys can be shown, kept and copied, but the app cannot sign in with them. Touch ID, an installer and automatic updates do not exist yet.</p>
-<h2 id="auto-type">Auto-type<a class="anchor" href="#auto-type" aria-label="Link to this section">#</a></h2>
-<p>Auto-type enters the username, Tab and the password into the window that was active before OmniVault. Click into the username field there, open OmniVault, select the entry and check the window name next to <strong>Type into</strong>. The app asks before it types into a program for the first time, separately for each entry. For browsers, terminals, remote desktops and runtimes such as Java it asks every time.</p>
-<div class="note"><p><strong>Security:</strong> the app cannot see which field is active. If another window comes to the front, typing stops, but a few characters can still end up there. In a browser the app sees only the page title, and a fake page can choose any title. Use the browser extension for websites, because it checks the address. Browsers that the app does not know are treated like ordinary programs.</p></div>
-<p>Under <strong>Options</strong> next to an entry you can let auto-type press Enter at the end and remove confirmed programs. Enter is off by default, so that you can check where the text went before you send it.</p>
-<p>Auto-type works on Windows and on Linux with X11. It is off with Wayland and on macOS, where the app cannot tell which window is active. It has not been tested on Windows yet.</p>
-<h2 id="security-settings">Security settings<a class="anchor" href="#security-settings" aria-label="Link to this section">#</a></h2>
-<div class="table" tabindex="0"><table><thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What to consider</th></tr></thead><tbody>
-<tr><th scope="row">Lock the vault after</th><td>5 minutes</td><td>Until then, anyone at your computer can open and copy your passwords.</td></tr>
-<tr><th scope="row">Also lock when the screen is locked or the computer was asleep</th><td>On</td><td>On some Linux systems the app cannot notice a locked screen. The settings then say so.</td></tr>
-<tr><th scope="row">Ask for the master passwords again after</th><td>Off</td><td>Ends the session even while you are working, and also with a PIN, Windows Hello or after a restart.</td></tr>
-<tr><th scope="row">Clear the clipboard after</th><td>30 seconds</td><td>Until then, other programs can read what you copied.</td></tr>
-<tr><th scope="row">Turn off copying to the clipboard</th><td>Off</td><td>Protects against programs that read the clipboard. You then enter passwords with auto-type or by hand. On Linux with X11, text you select in an input field can still be read.</td></tr>
-<tr><th scope="row">Keep the window out of screenshots, recordings and shared screens</th><td>On</td><td>Not available on Linux. It does not help against a camera or a program with administrator rights.</td></tr>
-<tr><th scope="row">Delete offline copies not renewed for</th><td>Never</td><td>Whoever steals a copy can try master passwords without limit.</td></tr>
-</tbody></table></div>
-<h2 id="unlock-with-a-pin-or-windows-hello">Unlock with a PIN or Windows Hello<a class="anchor" href="#unlock-with-a-pin-or-windows-hello" aria-label="Link to this section">#</a></h2>
-<p>After the app has locked, a PIN or, on Windows, Windows Hello can open your accounts again. Set them up in the app's settings. The PIN has 4 to 12 digits, works until you close the app and is discarded after five wrong attempts. Windows Hello accepts your face, your fingerprint or your Windows Hello PIN, and it needs no installed version of the app.</p>
-<p>The key is tied to Windows Hello. Without your confirmation, no program can read it.</p>
-<div class="note"><p><strong>Security:</strong> anyone who knows your Windows Hello PIN can open OmniVault. Malicious software in your user account can show a Windows Hello prompt too, so confirm one only if you have just clicked in OmniVault.</p></div>
-<h3 id="also-after-a-restart">Also after a restart<a class="anchor" href="#also-after-a-restart" aria-label="Link to this section">#</a></h3>
-<p>Normally you need your master password after a restart. If you turn on <strong>Also after a restart of OmniVault or the computer</strong>, Windows Hello is enough. KeePass and Passbolt accounts always ask for their password, because OmniVault does not store master passwords.</p>
-<div class="note"><p><strong>Security:</strong> with this option, the keys of your accounts stay on your computer, encrypted with the key behind Windows Hello. It is off by default. Leave it off if other people know your Windows Hello PIN. To delete the stored keys, turn the option off again or choose <strong>Use the master password</strong> on the lock screen.</p></div>
-<p>The option needs a Windows Hello key that is in the TPM, the security chip found in most current computers. The app asks Windows where the key is and shows the answer in the settings. If Windows protects the key by software only, someone with a copy of your disk could try out your Windows Hello PIN. The option is therefore not available then, and the app turns it off if it was on.</p>
-<p>An active TPM is not enough: if Windows Hello was set up before the TPM was turned on, new keys can still be protected by software only. Setting up Windows Hello again in OmniVault does not change that. You have to reset Windows Hello in Windows.</p>
-<div class="note"><p><strong>Security:</strong> resetting Windows Hello deletes your PIN, face and fingerprint and, on current versions of Windows 11, <a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/faq">all passkeys stored in Windows</a>. Set up another way to sign in for each of these passkeys first, and make sure that you can sign in to Windows with your password.</p></div>
-<p>The <a href="https://github.com/omni-vault/OmniVault-Desktop#moving-windows-hello-into-the-tpm">steps</a> are in the repository. They have worked on one computer with Windows 11, but Microsoft does not document that they move the key, so check the result in the app's settings.</p>
-<h3 id="entries-that-ask-for-the-master-password">Entries that ask for the master password<a class="anchor" href="#entries-that-ask-for-the-master-password" aria-label="Link to this section">#</a></h3>
-<p>Some entries ask for the master password before they open. You can let Windows Hello answer instead, separately for each account: enter the master password once and tick <strong>From now on, accept Windows Hello instead for this account</strong>. Exports do not accept Windows Hello.</p>
-<div class="note"><p><strong>Security:</strong> the extra question then protects these entries only as well as your Windows Hello PIN. You can turn this off for each account in the settings.</p></div>
-<p>Setting up, locking and unlocking have been tried on Windows 11. So have moving the key into the TPM and unlocking after a restart. The protected entries have not been tested on Windows yet.</p>
+<div class="note"><p><strong>Security:</strong> exports, mirrors, sharing and one-time codes have the same consequences as in the extension. See <a href="import-export.html#export-your-entries">Import and export</a> and <a href="tools.html#mirror-one-account-to-another">Copy, move, mirror and check</a>. Before an export, the app asks for the password of every account in it, or, for accounts without a password, for your PIN if one is set. After five wrong attempts it locks everything.</p></div>
+<h2 id="what-it-cannot-do-yet">What it cannot do yet<a class="anchor" href="#what-it-cannot-do-yet" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Sign in with passkeys. They can be shown, kept and copied.</li>
+<li>Use Touch ID or other fingerprint readers outside Windows Hello.</li>
+</ul>
+<h2 id="what-it-stores-on-your-computer">What it stores on your computer<a class="anchor" href="#what-it-stores-on-your-computer" aria-label="Link to this section">#</a></h2>
+<p>The app keeps its files in <code>%APPDATA%\OmniVault</code> on Windows and in <code>~/.config/omnivault</code> on Linux:</p>
+<ul>
+<li>the list of your accounts, without passwords, and settings such as the language, all readable</li>
+<li>your <a href="desktop-settings.html#how-the-settings-are-protected">security settings and confirmations</a>, mirror rules and the programs you confirmed for auto-type, all encrypted</li>
+<li>offline copies of Bitwarden and Vaultwarden accounts, with the contents of the entries encrypted; the names of your organizations, for example, are readable</li>
+<li>the keys for connected browsers and, if you set them up, for the PIN and Windows Hello, all encrypted</li>
+</ul>
+<p>It also keeps one key in the Windows Credential Manager or the Linux keyring. The <a href="../privacy.html">privacy policy</a> has the complete list.</p>
+<p>The app has no telemetry and talks only to your password managers, to Have I Been Pwned if you start the check for known breaches, and to GitHub if you let it <a href="desktop-settings.html#updates">look for updates</a>.</p>
 <h2 id="platforms">Platforms<a class="anchor" href="#platforms" aria-label="Link to this section">#</a></h2>
-<p>The app is developed and tested on Linux. It can also be built for Windows, where it is less tested. On macOS it is untested.</p>
-<h2 id="get-it">Get it<a class="anchor" href="#get-it" aria-label="Link to this section">#</a></h2>
-<p>There are no official downloads yet. You need <a href="https://www.rust-lang.org/tools/install">Rust</a> and, on Linux, the WebKitGTK development packages listed in the <a href="https://github.com/omni-vault/OmniVault-Desktop#build-and-measure-linux">repository</a>. Then run:</p>
-<pre tabindex="0"><code>git clone https://github.com/omni-vault/OmniVault-Desktop.git
-cd OmniVault-Desktop
-cargo build --release -p omnivault-app -p omnivault-host --features omnivault-app/custom-protocol</code></pre>
-<p>The two finished programs are in <code>target/release</code>. <a href="build-targets.html#desktop-app">Build targets</a> lists the systems it is built for. Please <a href="https://github.com/omni-vault/OmniVault-Desktop/issues">report what does not work</a>.</p>
+<p>The app is developed and tested on Linux. It also runs on Windows, where it is less tested. On macOS it is untested. <a href="build-targets.html#desktop-app">Build targets</a> has the details.</p>
 </article>
-<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="permissions.html"><span>Previous</span>Browser permissions</a><a rel="next" href="troubleshooting.html"><span>Next</span>Troubleshooting</a></nav>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="connect.html"><span>Previous</span>Connect app and extension</a><a rel="next" href="desktop-install.html"><span>Next</span>Install the desktop app</a></nav>
 <p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/desktop.md">Edit this page on GitHub</a></p>
 </main>
 
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
 <ol>
-<li><a href="#security-notes">Security notes</a></li>
-<li><a href="#supported-accounts">Supported accounts</a></li>
+<li><a href="#start">Start</a></li>
+<li><a href="#when-you-close-the-window">When you close the window</a></li>
 <li><a href="#what-it-can-do">What it can do</a></li>
-<li><a href="#auto-type">Auto-type</a></li>
-<li><a href="#security-settings">Security settings</a></li>
-<li><a href="#unlock-with-a-pin-or-windows-hello">Unlock with a PIN or Windows Hello</a></li>
+<li><a href="#what-it-cannot-do-yet">What it cannot do yet</a></li>
+<li><a href="#what-it-stores-on-your-computer">What it stores on your computer</a></li>
 <li><a href="#platforms">Platforms</a></li>
-<li><a href="#get-it">Get it</a></li>
 </ol>
 </nav>
 </div>
@@ -193,8 +167,10 @@ cargo build --release -p omnivault-app -p omnivault-host --features omnivault-ap
       <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
     </div>
     <nav aria-label="Project links">
-      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
-      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="./">Wiki</a>
+      <a href="https://github.com/omni-vault/OmniVault-Desktop">Source code of the app</a>
+      <a href="https://github.com/omni-vault/OmniVault">Source code of the extension</a>
+      <a href="./contribute.html#report-a-problem">Report a bug</a>
       <a href="../privacy.html">Privacy policy</a>
       <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
     </nav>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect app and extension – OmniVault Wiki</title>
+<meta name="description" content="Connect the OmniVault extension with the desktop app, fill logins from the app in your browser, and know what the browser gets.">
+<link rel="canonical" href="https://omnivau.lt/wiki/connect.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/connect.html">
+<meta property="og:title" content="Connect app and extension – OmniVault Wiki">
+<meta property="og:description" content="Connect the OmniVault extension with the desktop app, fill logins from the app in your browser, and know what the browser gets.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../#app">Desktop app</a>
+      <a href="../#extension">Browser extension</a>
+      <a href="../#managers">Managers</a>
+      <a href="../#security">Security</a>
+      <a class="gh" href="./" aria-current="true">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="app-or-extension.html">App, extension or both</a></li>
+<li><a href="managers.html">Password managers</a></li>
+<li><a href="connect.html" aria-current="page">Connect app and extension</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Get to know the app</a></li>
+<li><a href="desktop-install.html">Install the app</a></li>
+<li><a href="desktop-accounts.html">Accounts</a></li>
+<li><a href="desktop-unlock.html">PIN and Windows Hello</a></li>
+<li><a href="desktop-autotype.html">Auto-type</a></li>
+<li><a href="desktop-settings.html">Security settings</a></li>
+</ul>
+<p>Browser extension</p>
+<ul>
+<li><a href="install.html">Install the extension</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Managers in the extension</p>
+<ul>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Security and help</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="build-targets.html">Build targets</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Connect app and extension</h1>
+<p>Once connected, the extension can fill logins from the accounts in the app. The accounts stay in the app: you pick and confirm each login in a window of the app, and before that the browser learns nothing about your entries.</p>
+<p>The connection is optional. Accounts you added to the extension itself keep working as before, with or without the app.</p>
+<h2 id="connect-them">Connect them<a class="anchor" href="#connect-them" aria-label="Link to this section">#</a></h2>
+<p>You need both on the same computer.</p>
+<ol>
+<li>In the app, unlock OmniVault and open <strong>Settings → Browsers</strong>. Choose <strong>Set up</strong> next to your browser, then <strong>Connect a browser</strong>.</li>
+<li>In the extension, open <strong>Settings → Desktop app</strong> and choose <strong>Connect with the app …</strong>, then <strong>Connect</strong>. Your browser may ask whether OmniVault may communicate with programs on your computer.</li>
+<li>Both show a six-digit code. If the codes are the same, choose <strong>Same code</strong> in both.</li>
+<li>In the app, choose the accounts this browser may use. None are chosen at first.</li>
+</ol>
+<p>You have two minutes to finish. If the browser does not find the app, restart the browser.</p>
+<div class="note"><p><strong>Security:</strong> if the codes differ, another program is between the browser and the app. Choose <strong>The codes differ</strong> in that case.</p></div>
+<h2 id="fill-a-login-from-the-app">Fill a login from the app<a class="anchor" href="#fill-a-login-from-the-app" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Open the sign-in page. In the extension, choose <strong>Login from app …</strong> above the list. The list inside a login field has the same entry at its end. The shortcut and the right-click menu also ask the app if the extension has no matching login.</li>
+<li>A window of the app shows the address of the page and the logins that fit it. Pick one, or search for another.</li>
+<li>Choose <strong>Fill in</strong>.</li>
+</ol>
+<p>If the app is locked, you unlock it first. If only the account you need is locked, choose <strong>Sign in …</strong> next to it. Until the app locks again, the same login goes to the same address without another question. Entries that ask for the master password always ask.</p>
+<div class="note"><p><strong>Security:</strong> compare the address in the window with the page you want to sign in to, and confirm only what you started yourself. The window warns you when an entry belongs to another address, when the form comes from another website and when the page is not encrypted. Such a page may be a fake that wants your password.</p></div>
+<p>One-time codes and passkeys from the app are not available in the browser yet, and the extension cannot save new logins to the app.</p>
+<h3 id="store-the-address-in-the-entry">Store the address in the entry<a class="anchor" href="#store-the-address-in-the-entry" aria-label="Link to this section">#</a></h3>
+<p>If an entry has no address, the window can store the address of the page in it. If the address of a service has changed, open <strong>Has the address of this service changed?</strong> and add the new one. The addresses stored so far stay.</p>
+<div class="note"><p><strong>Security:</strong> afterwards the window no longer warns you on this address. Add it only if you are sure that the page belongs to the same service.</p></div>
+<h2 id="lock-and-open-the-app-from-the-browser">Lock and open the app from the browser<a class="anchor" href="#lock-and-open-the-app-from-the-browser" aria-label="Link to this section">#</a></h2>
+<p>The bar above the list shows whether the app is unlocked. From there you can open its window and lock it.</p>
+<h2 id="what-the-browser-gets">What the browser gets<a class="anchor" href="#what-the-browser-gets" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody>
+<tr><th scope="row">Before you confirm</th><td>Whether the app is locked. No entries, no account names.</td></tr>
+<tr><th scope="row">After you confirm</th><td>The one login you chose. The extension does not store it.</td></tr>
+<tr><th scope="row">Never</th><td>Master passwords, keys or lists of your entries</td></tr>
+</tbody></table></div>
+<p>Everything between the two is encrypted, and each side proves that it is the one you connected.</p>
+<div class="note"><p><strong>Security:</strong> the connection cannot protect you from malicious software in your user account while the app is unlocked. A website or a manipulated extension can also read a login that you confirmed for it.</p></div>
+<h2 id="disconnect">Disconnect<a class="anchor" href="#disconnect" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>Disconnect</strong> under <strong>Settings → Desktop app</strong> in the extension. Then also remove the browser in the app under <strong>Settings → Browsers</strong>.</p>
+<div class="note"><p><strong>Security:</strong> disconnect a browser you no longer use, and any browser whose request you did not start yourself.</p></div>
+<h2 id="if-it-does-not-work">If it does not work<a class="anchor" href="#if-it-does-not-work" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Message in the extension</th><th scope="col">What to do</th></tr></thead><tbody>
+<tr><th scope="row">&quot;The browser does not find the desktop app&quot;</th><td>Set up the browser in the app under <strong>Settings → Browsers</strong> and restart the browser</td></tr>
+<tr><th scope="row">&quot;The helper of the desktop app does not answer&quot;</th><td>Quit the app, start the newest version, then restart the browser</td></tr>
+<tr><th scope="row">&quot;The desktop app no longer knows this browser&quot;</th><td>Disconnect in the extension and connect again</td></tr>
+</tbody></table></div>
+<p>If only accounts other than Bitwarden and Vaultwarden were open in the app when you connected, the connection lasts until you close the app.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="managers.html"><span>Previous</span>Supported password managers</a><a rel="next" href="desktop.html"><span>Next</span>The desktop app</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/connect.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#connect-them">Connect them</a></li>
+<li><a href="#fill-a-login-from-the-app">Fill a login from the app</a></li>
+<li><a href="#lock-and-open-the-app-from-the-browser">Lock and open the app from the browser</a></li>
+<li><a href="#what-the-browser-gets">What the browser gets</a></li>
+<li><a href="#disconnect">Disconnect</a></li>
+<li><a href="#if-it-does-not-work">If it does not work</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="./">Wiki</a>
+      <a href="https://github.com/omni-vault/OmniVault-Desktop">Source code of the app</a>
+      <a href="https://github.com/omni-vault/OmniVault">Source code of the extension</a>
+      <a href="./contribute.html#report-a-problem">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

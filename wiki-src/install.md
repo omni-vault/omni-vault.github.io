@@ -1,7 +1,9 @@
-title: Install OmniVault
-nav: Install
-description: Install the OmniVault extension from the Chrome Web Store or Firefox Add-ons, or build it from source.
+title: Install the browser extension
+nav: Install the extension
+description: Install the OmniVault browser extension from the Chrome Web Store or Firefox Add-ons, or build it from source.
 ---
+This page is about the browser extension. There is a separate page for the [desktop app](desktop-install.md).
+
 ## From your browser's store
 
 - **Chrome, Edge, Brave and other Chromium browsers:** [OmniVault in the Chrome Web Store](https://chromewebstore.google.com/detail/omnivault/nkikoegklogmlgcecbmfcamcgjmpjkpi)

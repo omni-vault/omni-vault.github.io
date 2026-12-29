@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OmniVault: one browser extension for all your password managers</title>
-<meta name="description" content="Free, open-source browser extension for Chrome and Firefox that searches and fills logins from Bitwarden, Passbolt, 1Password, KeePassXC and more at once.">
+<title>OmniVault: all your password managers in one place</title>
+<meta name="description" content="Free, open-source desktop app and browser extension that search and fill logins from Bitwarden, Passbolt, 1Password, KeePass, pass and more at once.">
 <link rel="canonical" href="https://omnivau.lt/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://omnivau.lt/">
-<meta property="og:title" content="OmniVault: one browser extension for all your password managers">
-<meta property="og:description" content="Search, fill and move logins across Bitwarden, Passbolt, 1Password, KeePassXC and more. Open source, no telemetry, no OmniVault servers.">
+<meta property="og:title" content="OmniVault: all your password managers in one place">
+<meta property="og:description" content="A desktop app and a browser extension for Bitwarden, Passbolt, 1Password, KeePass, pass and more. Open source, no telemetry, no OmniVault servers.">
 <meta property="og:image" content="https://omnivau.lt/og-image.png">
 <meta property="og:image:width" content="1400">
 <meta property="og:image:height" content="560">
@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#ff4d9a">
 <meta property="og:site_name" content="OmniVault">
 <meta property="og:locale" content="en_US">
-<meta property="og:image:alt" content="The OmniVault popup listing logins from several password managers">
+<meta property="og:image:alt" content="The OmniVault desktop app and the popup of the browser extension, both listing logins from several password managers">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,9 +32,26 @@
     {
       "@type": "SoftwareApplication",
       "@id": "https://omnivau.lt/#app",
-      "name": "OmniVault",
+      "name": "OmniVault Desktop",
+      "description": "Desktop app that shows the entries of Bitwarden, Vaultwarden, Passbolt, KeePass files, pass, 1Password, LastPass and other password managers in one list, types logins into other programs and fills them in a connected browser.",
+      "url": "https://omnivau.lt/#app",
+      "image": "https://omnivau.lt/og-image.png",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Password manager desktop app",
+      "operatingSystem": "Windows, Linux",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "license": "https://www.mozilla.org/en-US/MPL/2.0/",
+      "downloadUrl": "https://github.com/omni-vault/OmniVault-Desktop/releases/latest",
+      "sameAs": ["https://github.com/omni-vault/OmniVault-Desktop"],
+      "isPartOf": { "@id": "https://omnivau.lt/#website" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://omnivau.lt/#extension",
+      "name": "OmniVault browser extension",
       "description": "Browser extension that shows the entries of Bitwarden, Vaultwarden, Passbolt, 1Password, LastPass, pass, Proton Pass, KeePassXC and other password managers in one list, fills logins and passkeys and moves entries between managers.",
-      "url": "https://omnivau.lt/",
+      "url": "https://omnivau.lt/#extension",
       "image": "https://omnivau.lt/og-image.png",
       "applicationCategory": "SecurityApplication",
       "applicationSubCategory": "Password manager browser extension",
@@ -69,18 +86,27 @@
 .btn.secondary:hover { background: var(--accent-soft); }
 .btn svg { width: 18px; height: 18px; }
 
-/* hero */
-.hero { padding: 72px 0 88px; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) 392px; gap: 48px 64px; align-items: center; }
+/* hero: the two products side by side */
+.hero { padding: 64px 0 88px; }
 .hero h1 {
   font-size: clamp(42px, 6.2vw, 76px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800;
-  margin: 0 0 24px; max-width: 12ch; text-wrap: balance;
+  margin: 0 0 24px; max-width: 18ch; text-wrap: balance;
 }
-.hero .lede { font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 34em; margin: 0 0 32px; }
-.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero .note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+.hero .lede { font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 40em; margin: 0 0 56px; }
+.products { display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 28px 56px; }
+/* title, text, links and picture of both products share their rows, so that they line up */
+.product { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 0; align-content: start; scroll-margin-top: 84px; }
+.product h2 { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin: 0; padding-top: 16px; border-top: 2px solid var(--accent); }
+.product > p { margin: 10px 0 20px; color: var(--muted); max-width: 36em; }
+.product .get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 28px; min-height: 60px; }
+.product .get .btn { min-height: 52px; }
+.product .small { margin: 14px 2px 0; font-size: 14px; color: var(--muted); }
+/* a window around the pictures of the app */
+.window { margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
+.window .bar { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--border); }
+.window .bar .logo { width: 16px; height: 16px; }
+.window img { display: block; width: 100%; height: auto; }
 /* store badges: the store for the visitor's browser comes first and larger (see the script at the end) */
-.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 16px; }
 .store { display: block; line-height: 0; border-radius: 8px; transition: transform .15s; }
 .store img { display: block; height: 60px; width: auto; }
 .store.soon {
@@ -90,8 +116,7 @@
 .store.soon b { font-weight: 600; }
 .store.soon span { font-size: 13px; color: var(--muted); }
 .store.soon:hover { background: var(--accent-soft); }
-.stores .gh-btn { order: 1; }
-.stores-hint { display: none; margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+.stores-hint { display: none; margin: 14px 2px 0; font-size: 14px; color: var(--muted); }
 html[data-browser] .store.match { order: -1; }
 html[data-browser]:not([data-browser="other"]) .store:not(.match) img { height: 44px; }
 html[data-browser]:not([data-browser="other"]) .store.soon:not(.match) { height: 44px; padding: 0 14px; font-size: 13px; }
@@ -99,10 +124,18 @@ html[data-browser]:not([data-browser="other"]) .store.soon:not(.match) span { fo
 html[data-browser="other"] .stores-hint { display: block; }
 /* OmniVault in a browser toolbar (demo/, built from the OmniVault repository); the sample website opens on demand */
 .demo iframe { display: block; width: 392px; max-width: 100%; height: 614px; border: 0; border-radius: 10px; background: transparent; box-shadow: var(--shadow); }
-.demo p { margin: 14px 2px 0; font-size: 14px; color: var(--muted); max-width: 392px; }
-.hero.expanded .wrap { grid-template-columns: minmax(0, 1fr); }
+.demo { min-height: 614px; }
+.demo iframe.starting { position: fixed; top: 0; left: 0; opacity: 0; pointer-events: none; }
+.demo:has(.starting) { padding-top: 614px; }
+.hero.expanded .products { grid-template-columns: minmax(0, 1fr); }
+.hero.expanded .product { grid-template-rows: none; }
 .hero.expanded .demo iframe { width: 100%; height: 660px; }
-.hero.expanded .demo p { max-width: 60em; }
+
+/* app and extension together */
+.together { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 48px 64px; align-items: center; }
+.together ol { margin: 0 0 24px; padding: 0 0 0 1.3em; }
+.together li { padding: 6px 0 6px 6px; }
+.together li::marker { font-weight: 700; color: var(--accent-ink); }
 
 /* account hues, the same as the demo accounts */
 .bw { --acc-h: 212; } .pb { --acc-h: 148; } .op { --acc-h: 272; } .kx { --acc-h: 32; } .ps { --acc-h: 186; }
@@ -112,16 +145,22 @@ section.block { padding: 88px 0; border-top: 1px solid var(--border); }
 section.block h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.025em; font-weight: 800; margin: 0 0 16px; max-width: 18ch; text-wrap: balance; }
 section.block .intro { color: var(--muted); font-size: 19px; max-width: 38em; margin: 0 0 48px; }
 
-/* providers: rows whose left edge carries an account color, like entries in the popup */
-.providers { list-style: none; margin: 0; padding: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-.providers li { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline; padding: 18px 24px 18px 28px; box-shadow: inset 5px 0 0 hsl(var(--acc-h) 65% var(--badge-l)); }
-.providers li + li { border-top: 1px solid var(--border); }
-.providers .pn { font-weight: 700; font-size: 18px; }
-.providers .how { color: var(--muted); }
-.providers .rw { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-.providers .rw.full { color: var(--ok); }
-.providers li.imp { --acc-h: 0; box-shadow: inset 5px 0 0 var(--border); }
-@media (max-width: 720px) { .providers li { grid-template-columns: 1fr auto; } .providers .how { grid-column: 1 / -1; grid-row: 2; } }
+/* managers: rows whose left edge carries an account color, like entries in the popup */
+.providers { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--panel); }
+.providers table { border-collapse: collapse; width: 100%; }
+.providers th, .providers td { text-align: left; vertical-align: top; padding: 16px 20px; }
+.providers thead th { font-size: 15px; font-weight: 600; color: var(--muted); }
+.providers tbody tr > * { border-top: 1px solid var(--border); }
+.providers tbody th { font-size: 18px; font-weight: 700; padding-left: 28px; box-shadow: inset 5px 0 0 hsl(var(--acc-h) 65% var(--badge-l)); }
+.providers tbody th span { display: block; font-size: 15px; font-weight: 400; color: var(--muted); }
+.providers td { width: 11.5em; font-size: 15px; font-weight: 600; color: var(--muted); }
+.providers td.full { color: var(--ok); }
+.providers tr.imp th { box-shadow: inset 5px 0 0 var(--border); }
+@media (max-width: 720px) {
+  .providers th, .providers td { padding: 14px 10px; }
+  .providers tbody th { font-size: 16px; padding-left: 18px; }
+  .providers td { width: 6.2em; font-size: 14px; }
+}
 .aside { margin: 20px 0 0; font-size: 15px; color: var(--muted); max-width: 46em; }
 
 /* features */
@@ -141,10 +180,10 @@ section.block .intro { color: var(--muted); font-size: 19px; max-width: 38em; ma
 @media (max-width: 760px) { .sec { grid-template-columns: 1fr; } }
 
 /* install: a real sequence, so numbered */
-.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 40px; max-width: 760px; }
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 32px; }
 .steps > li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 20px; }
 .steps > li::before { content: counter(s); width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; background: var(--accent); color: var(--accent-text); font-weight: 800; font-size: 20px; }
-.steps h3 { margin: 6px 0 8px; font-size: 21px; letter-spacing: -.01em; }
+.steps h4 { margin: 8px 0 8px; font-size: 19px; letter-spacing: -.01em; }
 .steps p { margin: 0 0 12px; color: var(--muted); }
 .steps ul { margin: 0; padding-left: 1.1em; color: var(--muted); }
 .steps ul li { margin-bottom: 6px; }
@@ -152,17 +191,19 @@ section.block .intro { color: var(--muted); font-size: 19px; max-width: 38em; ma
 pre { margin: 0 0 12px; background: var(--code-bg); color: var(--code-text); border-radius: 10px; padding: 16px 18px; font-size: 14px; line-height: 1.7; overflow-x: auto; }
 pre code { background: none; padding: 0; font-size: inherit; border-radius: 0; color: inherit; }
 pre .c { color: oklch(0.68 0.02 var(--h)); }
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 64px; }
+.ways > div > h3 { font-size: 24px; letter-spacing: -.015em; margin: 0 0 24px; padding-top: 14px; border-top: 2px solid var(--accent); }
 .steps .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 12px; }
 .steps .small { font-size: 15px; }
-h3.sub { margin: 64px 0 8px; font-size: 21px; letter-spacing: -.01em; }
-.subintro { margin: 0 0 12px; color: var(--muted); max-width: 760px; }
-pre.narrow { max-width: 760px; }
 code, pre { font-variant-ligatures: none; }
 
 @media (max-width: 900px) {
   .hero { padding: 48px 0 64px; }
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .products { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .product { grid-template-rows: none; }
+  .together { grid-template-columns: minmax(0, 1fr); }
   section.block { padding: 64px 0; }
+  .ways { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) { .hero .lede { font-size: 18px; } }
 </style>
@@ -172,13 +213,13 @@ code, pre { font-variant-ligatures: none; }
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
-    <nav aria-label="Sections">
+    <nav aria-label="Site">
+      <a href="#app">Desktop app</a>
+      <a href="#extension">Browser extension</a>
       <a href="#managers">Managers</a>
-      <a href="#features">Features</a>
       <a href="#security">Security</a>
-      <a href="#install">Install</a>
-      <a href="wiki/">Wiki</a>
-      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+      <a class="gh" href="wiki/">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault">GitHub</a>
     </nav>
   </div>
 </header>
@@ -186,46 +227,102 @@ code, pre { font-variant-ligatures: none; }
 <main>
   <section class="hero" id="hero">
     <div class="wrap">
-      <div>
-        <h1>One browser extension for all your password managers.</h1>
-        <p class="lede">Search Bitwarden, Passbolt, 1Password, KeePassXC and more at once. Copy and fill logins, sign in with passkeys and move entries between managers, without giving up the one you already use.</p>
-        <div class="stores">
-          <a class="store" data-for="firefox" href="https://addons.mozilla.org/en-US/firefox/addon/omnivault/"><img src="badges/get-the-addon-firefox.svg" width="172" height="60" alt="Get the add-on for Firefox"></a>
-          <a class="store" data-for="chromium" href="https://chromewebstore.google.com/detail/omnivault/nkikoegklogmlgcecbmfcamcgjmpjkpi"><img src="badges/available-in-chrome-web-store.png" width="198" height="60" alt="Available in the Chrome Web Store"></a>
-          <a class="btn secondary gh-btn" href="https://github.com/omni-vault/OmniVault">
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            View on GitHub
-          </a>
+      <h1>All your password managers in one place.</h1>
+      <p class="lede">OmniVault searches Bitwarden, Passbolt, 1Password, KeePass and more at once, as an app for your desktop and as an extension for your browser. Use one of them or both, and keep the password managers you already have.</p>
+      <div class="products">
+        <div class="product" id="app">
+          <h2>Desktop app</h2>
+          <p>Every account in a window of its own, one shortcut away. Opens KeePass files, types logins into other programs and shows your Bitwarden vault offline.</p>
+          <div class="get">
+            <a class="btn" href="https://github.com/omni-vault/OmniVault-Desktop/releases/latest">Download the app</a>
+            <a class="btn secondary" href="wiki/desktop.html">Guide to the app</a>
+          </div>
+          <div>
+        <figure class="window">
+          <div class="bar" aria-hidden="true"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</div>
+          <picture>
+            <source srcset="img/app-window-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="img/app-window-light.webp" width="900" height="760" alt="The desktop app with entries from four accounts on the left and an open login on the right">
+          </picture>
+        </figure>
+            <p class="small">For Windows and Linux. Shown with sample accounts.</p>
+          </div>
         </div>
-        <p class="stores-hint">OmniVault runs in Firefox 140+ on the desktop and in Chrome, Edge, Brave and other Chromium browsers.</p>
-        <p class="note">Free and open source under MPL 2.0. For Chrome, Edge, Brave and other Chromium browsers, and Firefox 140+ on the desktop.</p>
+        <div class="product" id="extension">
+          <h2>Browser extension</h2>
+          <p>Your logins where you sign in. Fills forms, saves new logins and signs in with passkeys.</p>
+          <div class="get stores">
+            <a class="store" data-for="firefox" href="https://addons.mozilla.org/en-US/firefox/addon/omnivault/"><img src="badges/get-the-addon-firefox.svg" width="172" height="60" alt="Get the add-on for Firefox"></a>
+            <a class="store" data-for="chromium" href="https://chromewebstore.google.com/detail/omnivault/nkikoegklogmlgcecbmfcamcgjmpjkpi"><img src="badges/available-in-chrome-web-store.png" width="198" height="60" alt="Available in the Chrome Web Store"></a>
+          </div>
+          <div class="demo">
+            <iframe id="demo" src="demo/index.html" title="Live demo of the OmniVault popup in a browser toolbar"></iframe>
+            <script>
+              // the demo puts the cursor into its search field when it starts, and the browser would scroll the page down
+              // to it; it does not do that for something in a fixed place, so the demo starts there, unseen
+              {
+                const demo = document.getElementById('demo');
+                const show = () => demo.classList.remove('starting');
+                demo.classList.add('starting');
+                demo.addEventListener('load', () => setTimeout(show, 700), { once: true });
+                setTimeout(show, 6000);
+              }
+            </script>
+            <p class="small">For Chrome, Edge, Brave and other Chromium browsers, and Firefox 140+ on the desktop. Try it here with four sample accounts: any password unlocks the demo.</p>
+          </div>
+        </div>
       </div>
-      <div class="demo">
-        <iframe id="demo" src="demo/index.html" title="Live demo of the OmniVault popup in a browser toolbar"></iframe>
-        <p>Try it with four sample accounts. Fill opens a sample website to fill into. Locked? Any password unlocks the demo.</p>
+    </div>
+  </section>
+
+  <section class="block" id="together">
+    <div class="wrap together">
+      <div>
+        <h2>Better together</h2>
+        <p class="intro">Connect the two, and your browser can fill logins from accounts that only the app has open.</p>
+        <ol>
+          <li>On a sign-in page, the extension asks the app for a login.</li>
+          <li>The app shows you the address of the page and the logins that fit it.</li>
+          <li>You confirm one, and the browser gets this login and nothing else.</li>
+        </ol>
+        <p>Before you confirm, the browser learns only whether the app is locked. The connection is encrypted, optional and made once with a six-digit code.</p>
+        <p><a href="wiki/connect.html">How to connect app and extension</a></p>
       </div>
+      <figure class="window">
+          <div class="bar" aria-hidden="true"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</div>
+          <picture>
+            <source srcset="img/app-confirm-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="img/app-confirm-light.webp" width="460" height="340" loading="lazy" alt="A window of the app: Firefox asks for a login for mail.example.com, with the buttons Refuse and Fill in">
+          </picture>
+        </figure>
     </div>
   </section>
 
   <section class="block" id="managers">
     <div class="wrap">
       <h2>Works with the managers you already use</h2>
-      <p class="intro">OmniVault connects to each manager the way that manager allows: directly through its API, or through its official command-line tool on your computer. Several accounts of the same manager are fine.</p>
-      <ul class="providers">
-        <li class="bw"><span class="pn">Bitwarden</span><span class="how">Directly. bitwarden.com and bitwarden.eu; your vault is decrypted in the browser.</span><span class="rw full">Read and write</span></li>
-        <li class="bw"><span class="pn">Vaultwarden</span><span class="how">Directly. Also self-hosted Bitwarden servers.</span><span class="rw full">Read and write</span></li>
-        <li class="pb"><span class="pn">Passbolt</span><span class="how">Directly. Versions 4 and 5 with sharing; OpenPGP runs in the browser.</span><span class="rw full">Read and write</span></li>
-        <li style="--acc-h:48"><span class="pn">HashiCorp Vault / OpenBao</span><span class="how">Directly. KV secrets engine v2, with token or userpass sign-in and version history.</span><span class="rw full">Read and write</span></li>
-        <li class="ps"><span class="pn">Psono</span><span class="how">Directly. Self-hosted or psono.pw; end-to-end encryption in the browser.</span><span class="rw full">Read and write</span></li>
-        <li class="op"><span class="pn">1Password</span><span class="how">Local helper and the official <code>op</code> CLI.</span><span class="rw full">Read and write</span></li>
-        <li style="--acc-h:0"><span class="pn">LastPass</span><span class="how">Local helper and the official <code>lpass</code> CLI.</span><span class="rw full">Read and write</span></li>
-        <li style="--acc-h:120"><span class="pn">pass</span><span class="how">Local helper with <code>pass</code> and GnuPG.</span><span class="rw full">Read and write</span></li>
-        <li style="--acc-h:150"><span class="pn">gopass</span><span class="how">Local helper with <code>gopass</code> and GnuPG.</span><span class="rw full">Read and write</span></li>
-        <li style="--acc-h:200"><span class="pn">Dashlane</span><span class="how">Local helper and the official <code>dcli</code>, which can only read.</span><span class="rw">Read only</span></li>
-        <li style="--acc-h:330"><span class="pn">Proton Pass</span><span class="how">Local helper and the official <code>pass-cli</code>, which Proton offers on paid plans only.</span><span class="rw full">Read and write</span></li>
-        <li class="kx"><span class="pn">KeePassXC</span><span class="how">KeePassXC’s own browser integration via <code>keepassxc-proxy</code>, end-to-end encrypted.</span><span class="rw">Read, write logins</span></li>
-        <li class="imp"><span class="pn">Everything else</span><span class="how">Import CSV, JSON, KeePass (.kdbx) and 1Password or Proton Pass exports from other managers and browsers into any account above.</span><span class="rw">Import</span></li>
-      </ul>
+      <p class="intro">OmniVault connects to each manager the way that manager allows: directly to its server, through its official command-line tool or by opening its files. Several accounts of the same manager are fine.</p>
+      <div class="providers">
+        <table>
+          <thead><tr><th scope="col">Password manager</th><th scope="col">Desktop app</th><th scope="col">Extension</th></tr></thead>
+          <tbody>
+            <tr style="--acc-h:212"><th scope="row">Bitwarden<span>bitwarden.com and bitwarden.eu</span></th><td class="full">Read and write</td><td class="full">Read and write</td></tr>
+            <tr style="--acc-h:212"><th scope="row">Vaultwarden<span>And self-hosted Bitwarden servers</span></th><td class="full">Read and write</td><td class="full">Read and write</td></tr>
+            <tr style="--acc-h:148"><th scope="row">Passbolt<span>Versions 4 and 5, with sharing</span></th><td class="full">Read and write</td><td class="full">Read and write</td></tr>
+            <tr style="--acc-h:48"><th scope="row">HashiCorp Vault / OpenBao<span>KV secrets engine v2, with version history</span></th><td class="full">Read and write</td><td class="full">Read and write</td></tr>
+            <tr style="--acc-h:186"><th scope="row">Psono<span>Self-hosted or psono.pw</span></th><td class="full">Read and write</td><td class="full">Read and write</td></tr>
+            <tr style="--acc-h:32"><th scope="row">KeePass files<span><code>.kdbx</code>; the app writes KDBX 4 and reads older formats</span></th><td class="full">Read and write</td><td>Import</td></tr>
+            <tr style="--acc-h:32"><th scope="row">KeePassXC<span>Through KeePassXC’s own browser integration</span></th><td>–</td><td>Read, write logins</td></tr>
+            <tr style="--acc-h:120"><th scope="row">pass and gopass<span>With GnuPG</span></th><td class="full">Read and write</td><td class="full">Read and write *</td></tr>
+            <tr style="--acc-h:272"><th scope="row">1Password<span>Official <code>op</code> CLI</span></th><td class="full">Read and write</td><td class="full">Read and write *</td></tr>
+            <tr style="--acc-h:0"><th scope="row">LastPass<span>Official <code>lpass</code> CLI</span></th><td class="full">Read and write</td><td class="full">Read and write *</td></tr>
+            <tr style="--acc-h:200"><th scope="row">Dashlane<span>Official <code>dcli</code>, which can only read</span></th><td>Read only</td><td>Read only *</td></tr>
+            <tr style="--acc-h:330"><th scope="row">Proton Pass<span>Official <code>pass-cli</code>, on paid plans only</span></th><td>Import</td><td class="full">Read and write *</td></tr>
+            <tr class="imp"><th scope="row">Everything else<span>CSV, JSON and other exports from managers and browsers</span></th><td>Import</td><td>Import</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="aside">* The extension needs the <a href="wiki/helper.html">local helper</a> for these. The <a href="wiki/managers.html">wiki</a> lists what works with each manager and how well it is tested.</p>
       <p class="aside">OmniVault is an independent project and is not affiliated with, endorsed by or sponsored by Bitwarden Inc., Passbolt S.A., Proton AG, AgileBits Inc. (1Password), LastPass US LP, Dashlane SAS, HashiCorp, the Linux Foundation (OpenBao) or esaqa GmbH (Psono). All trademarks belong to their owners.</p>
     </div>
   </section>
@@ -233,97 +330,111 @@ code, pre { font-variant-ligatures: none; }
   <section class="block" id="features">
     <div class="wrap">
       <h2>Everything in one list</h2>
-      <p class="intro">Each account gets its own color, so you always see where an entry lives. Logins for the site you’re on come first.</p>
+      <p class="intro">Each account gets its own color, so you always see where an entry lives.</p>
       <div class="cols">
         <div>
-          <h3>Everyday use</h3>
+          <h3>In both</h3>
           <ul>
             <li>Search by name, username, address, folder or account</li>
-            <li>Copy username, password and TOTP code with one click</li>
+            <li>Create and edit logins, notes, cards, identities and folders</li>
+            <li>One-time codes, attachments and password history</li>
+            <li>Copy, move or mirror entries between accounts and managers</li>
+            <li>Password generator, and a check for reused, weak and duplicate logins</li>
+            <li>Import from other managers; export to Bitwarden JSON or CSV</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Desktop app</h3>
+          <ul>
+            <li>Opens from anywhere with <code>Ctrl+Shift+Space</code> and waits in the tray</li>
+            <li>Auto-type for programs outside the browser (Windows, and Linux with X11)</li>
+            <li>KeePass files without KeePass or KeePassXC</li>
+            <li>pass, gopass, 1Password, LastPass and Dashlane without a helper</li>
+            <li>Bitwarden and Vaultwarden readable offline</li>
+            <li>Unlock with a PIN or Windows Hello</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Browser extension</h3>
+          <ul>
+            <li>Logins for the site you’re on come first</li>
             <li>Fill with a click, <code>Ctrl+Shift+L</code> or the context menu</li>
             <li>Optional button inside login fields and a “Save login?” prompt</li>
-            <li>Create and edit logins, notes, cards, identities and folders</li>
-            <li>Password generator with strength meter and history</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Passkeys</h3>
-          <ul>
-            <li>Create passkeys on websites and sign in with them</li>
-            <li>Stored in your Bitwarden or Vaultwarden account, in the format the official Bitwarden apps use</li>
-            <li>No matching passkey? Your browser’s own passkey handling takes over</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Across managers</h3>
-          <ul>
-            <li>Copy, move or mirror entries between accounts and providers</li>
-            <li>Find duplicates within and across accounts</li>
-            <li>Spot reused and weak passwords, checked locally only</li>
-            <li>Import from other managers; export to Bitwarden JSON or CSV</li>
-            <li>Trash view for Bitwarden and Vaultwarden</li>
+            <li>Create passkeys and sign in with them, stored in Bitwarden or Vaultwarden</li>
+            <li>Popup, sidebar or its own window</li>
+            <li>Unlock with a PIN or, in Chromium browsers, your device</li>
           </ul>
         </div>
       </div>
-      <p class="langs">Available in English, German, Spanish, French, Italian, Portuguese (Brazil), Simplified Chinese and Japanese. Popup, sidebar or its own window, as you prefer.</p>
+      <p class="langs">Both are available in English, German, Spanish, French, Italian, Portuguese (Brazil), Simplified Chinese and Japanese.</p>
     </div>
   </section>
 
   <section class="block" id="security">
     <div class="wrap">
       <h2>Your passwords stay between you and your manager</h2>
-      <p class="intro">OmniVault has no servers of its own and sends no telemetry. It talks only to your password manager’s server or to its official tool on your computer. The <a href="privacy.html">privacy policy</a> lists every destination and everything it stores.</p>
+      <p class="intro">OmniVault has no servers of its own and sends no telemetry. The app and the extension talk only to your password managers, and to Have I Been Pwned if you start the check for known breaches. If you let it, the app also asks GitHub for updates.</p>
       <dl class="sec">
-        <div><dt>No master passwords stored</dt><dd>Decrypted keys live only in the browser’s session memory and are discarded when you lock, after your chosen timeout, when your computer locks and when the browser closes.</dd></div>
-        <div><dt>Optional PIN or device unlock</dt><dd>A 4–12 digit PIN, or in Chromium browsers Windows Hello, Touch ID, your phone or a security key, opens a sealed in-memory copy of your session. Five wrong PIN attempts discard it; after a restart your master password is required again.</dd></div>
-        <div><dt>Filling only when you ask</dt><dd>Websites never receive entries on their own. OmniVault fills on a click and asks first if the address doesn’t match.</dd></div>
+        <div><dt>No master passwords stored</dt><dd>Decrypted keys are kept in memory and discarded when you lock, after your chosen time, when your computer locks and when you close the browser or the app. Only if you turn it on, the app keeps them encrypted behind Windows Hello for the next start.</dd></div>
+        <div><dt>Nothing without your click</dt><dd>Websites never receive entries on their own. The extension asks first if the address doesn’t match, and the app before it types into a program for the first time.</dd></div>
+        <div><dt>Quick unlock with limits</dt><dd>A PIN of 4 to 12 digits opens a sealed copy of your session in memory. Five wrong attempts discard it.</dd></div>
         <div><dt>Site-bound passkeys</dt><dd>A website only gets its own passkey back. Private keys never reach the popup and leave the background only encrypted.</dd></div>
-        <div><dt>Established cryptography</dt><dd>WebCrypto, OpenPGP.js, argon2id and @noble/ciphers instead of home-grown crypto. No code from the official clients.</dd></div>
-        <div><dt>Minimal permissions</dt><dd>Access to self-hosted servers and native apps is requested only when you add such an account. Passbolt and Psono server keys are pinned on first sign-in.</dd></div>
+        <div><dt>Questions when something changes</dt><dd>The app stops and asks if a server uses weaker protection than before, or if a program it relies on has been replaced.</dd></div>
+        <div><dt>Established cryptography</dt><dd>Well-known open-source libraries instead of home-grown crypto. No code from the official clients.</dd></div>
       </dl>
-      <p class="aside">Found a security issue? Please report it privately through <a href="https://github.com/omni-vault/OmniVault/security/advisories/new">GitHub security advisories</a>.</p>
+      <p class="aside">Read the <a href="wiki/security.html">security model</a>, including what OmniVault cannot protect you from, and the <a href="privacy.html">privacy policy</a>, which lists what the app and the extension store and send. OmniVault has not had an independent security audit.</p>
+      <p class="aside">Found a security issue? Please report it privately, for the <a href="https://github.com/omni-vault/OmniVault-Desktop/security/advisories/new">app</a> or the <a href="https://github.com/omni-vault/OmniVault/security/advisories/new">extension</a>.</p>
     </div>
   </section>
 
   <section class="block" id="install">
     <div class="wrap">
       <h2>Install</h2>
-      <ol class="steps">
-        <li>
-          <div>
-            <h3>Add OmniVault to your browser</h3>
-            <p>Your browser keeps it up to date.</p>
-            <div class="cta">
-              <a class="btn" href="https://chromewebstore.google.com/detail/omnivault/nkikoegklogmlgcecbmfcamcgjmpjkpi">Chrome Web Store</a>
-              <a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/omnivault/">Firefox Add-ons</a>
-            </div>
-            <p class="small">Edge, Brave, Vivaldi and other Chromium browsers install from the Chrome Web Store too. Firefox 140 or later, desktop only.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Add your accounts</h3>
-            <p>Click the OmniVault icon, then the plus sign and Add account. Bitwarden, Vaultwarden, Passbolt, HashiCorp Vault / OpenBao and Psono sign in directly; for a self-hosted server your browser asks once for access to its address.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Optional: the local helper</h3>
-            <p>For pass, gopass, 1Password, LastPass, Dashlane, Proton Pass and KeePassXC, download <code>omnivault-helper-&lt;version&gt;.zip</code> from the <a href="https://github.com/omni-vault/OmniVault/releases/latest">latest release</a>, unpack it and register it once:</p>
-<pre><code>cd omnivault-helper-&lt;version&gt;
-python3 install.py
-python3 install.py --keepassxc   <span class="c"># with KeePassXC</span></code></pre>
-            <p>The helper needs Python 3.8 or later and nothing else. Details are in the <a href="https://github.com/omni-vault/OmniVault#local-helper-for-pass-gopass-1password-lastpass-dashlane-and-proton-pass">README</a>.</p>
-          </div>
-        </li>
-      </ol>
-      <h3 class="sub">Build from source</h3>
-      <p class="subintro">To try the newest code or to check the store packages yourself (they are built reproducibly from the same sources):</p>
-<pre class="narrow"><code>git clone https://github.com/omni-vault/OmniVault.git
-cd OmniVault
-npm install
-npm run build   <span class="c"># creates dist/chrome and dist/firefox</span></code></pre>
-      <p class="subintro">Then load <code>dist/chrome</code> on <code>chrome://extensions</code> (Developer mode, Load unpacked) or <code>dist/firefox/manifest.json</code> on <code>about:debugging#/runtime/this-firefox</code>. For the helper, add <code>--chrome-id &lt;EXTENSION-ID&gt;</code> with the ID that <code>chrome://extensions</code> shows for your build.</p>
+      <p class="intro">Start with either one. You can add the other at any time.</p>
+      <div class="ways">
+        <div>
+          <h3>Desktop app</h3>
+          <ol class="steps">
+            <li><div>
+              <h4>Download it</h4>
+              <p>For Windows and Linux, from the latest release on GitHub.</p>
+              <div class="cta"><a class="btn" href="https://github.com/omni-vault/OmniVault-Desktop/releases/latest">Download the app</a></div>
+              <p class="small">The <a href="wiki/desktop-install.html">installation guide</a> explains why the folder it is installed in matters for security.</p>
+            </div></li>
+            <li><div>
+              <h4>Add your accounts</h4>
+              <p>Sign in to a server, open a <code>.kdbx</code> file or choose your password store. For 1Password, LastPass and Dashlane, install their official command-line tool first.</p>
+            </div></li>
+            <li><div>
+              <h4>Optional: connect your browser</h4>
+              <p>With the extension installed, open <b>Settings → Browsers</b> in the app. The <a href="wiki/connect.html">guide</a> shows each step.</p>
+            </div></li>
+          </ol>
+        </div>
+        <div>
+          <h3>Browser extension</h3>
+          <ol class="steps">
+            <li><div>
+              <h4>Add it to your browser</h4>
+              <p>Your browser keeps it up to date.</p>
+              <div class="cta">
+                <a class="btn" href="https://chromewebstore.google.com/detail/omnivault/nkikoegklogmlgcecbmfcamcgjmpjkpi">Chrome Web Store</a>
+                <a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/omnivault/">Firefox Add-ons</a>
+              </div>
+              <p class="small">Edge, Brave, Vivaldi and other Chromium browsers install from the Chrome Web Store too.</p>
+            </div></li>
+            <li><div>
+              <h4>Add your accounts</h4>
+              <p>Click the OmniVault icon, then the plus sign and <b>Add account</b>. For a self-hosted server your browser asks once for access to its address.</p>
+            </div></li>
+            <li><div>
+              <h4>Optional: the local helper</h4>
+              <p>For pass, gopass, 1Password, LastPass, Dashlane, Proton Pass and KeePassXC. The <a href="wiki/helper.html">helper guide</a> shows how to register it.</p>
+            </div></li>
+          </ol>
+        </div>
+      </div>
+      <p class="langs">Both are open source under MPL 2.0. To build them yourself, see the guides for the <a href="wiki/desktop-install.html#build-it-yourself">app</a> and the <a href="wiki/install.html#build-from-source">extension</a>.</p>
     </div>
   </section>
 </main>
@@ -336,8 +447,9 @@ npm run build   <span class="c"># creates dist/chrome and dist/firefox</span></c
     </div>
     <nav aria-label="Project links">
       <a href="wiki/">Wiki</a>
-      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
-      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="https://github.com/omni-vault/OmniVault-Desktop">Source code of the app</a>
+      <a href="https://github.com/omni-vault/OmniVault">Source code of the extension</a>
+      <a href="wiki/contribute.html#report-a-problem">Report a bug</a>
       <a href="privacy.html">Privacy policy</a>
       <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
     </nav>

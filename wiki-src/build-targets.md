@@ -54,12 +54,12 @@ There are no releases yet. The app consists of two programs, which belong in the
 | `omnivault-app` | The app itself, with its window and tray icon |
 | `omnivault-host` | A small helper that browsers start to reach the app |
 
-On Windows, both names end in `.exe`. [OmniVault Desktop](desktop.md#get-it) explains how to build the app.
+On Windows, both names end in `.exe`. [Install the desktop app](desktop-install.md#build-it-yourself) explains how to build the app.
 
 | System | Rust target | What is checked | Status |
 |---|---|---|---|
 | Linux, x86-64 | `x86_64-unknown-linux-gnu` | Every change: the whole app is built and tested on Ubuntu 24.04 | **Build it yourself** |
-| Windows, x86-64, Microsoft tools | `x86_64-pc-windows-msvc` | Every change: tests of the connection to the browser and of the key check for Windows Hello, not of the whole app | **Build it yourself** |
+| Windows, x86-64, Microsoft tools | `x86_64-pc-windows-msvc` | Every change: the app is built, installed, replaced and removed with the installer. The connection to the browser, updates and the key check for Windows Hello are tested, the rest of the app is not | **Build it yourself** |
 | Windows, x86-64, built on Linux | `x86_64-pc-windows-gnu` | Not part of the automatic checks; used for test versions that are tried by hand | **Build it yourself** |
 | macOS | – | Nothing. The source code has parts for macOS, but they are untested. | Not built |
 | Windows or Linux on ARM | – | Nothing | Not built |
@@ -68,10 +68,13 @@ On Linux the app needs WebKitGTK 4.1. Auto-type works with X11, but not with Way
 
 > **Security:** an app you built yourself does not update itself. Pull the source code and build again regularly to get fixes.
 
+### Installer for Windows
+
+The source code also contains an [installer](desktop-install.md#install-it-on-windows), `OmniVault-<version>-windows-x86_64-setup.exe`. It is built with NSIS 3 and installs the app for all users or only for you. There is no download yet.
+
 ### Planned
 
-- An installer for Windows, with the option to install for your own user account only
 - A portable version for Windows
-- Automatic updates
+- Downloads that the app can use to update itself. The [search for updates](desktop-settings.md#updates) is in the source code and starts with the first release.
 
 Packages for Linux distributions, macOS and ARM are not decided.
