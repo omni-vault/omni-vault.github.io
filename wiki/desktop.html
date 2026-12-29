@@ -100,11 +100,12 @@
 <p>The app and the browser extension are separate programs. They do not exchange accounts, settings or entries.</p>
 <h2 id="security-notes">Security notes<a class="anchor" href="#security-notes" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><strong>Exports, mirrors, sharing and one-time codes</strong> have the same consequences as in the extension. See <a href="import-export.html#export-your-entries">Import and export</a> and <a href="tools.html#mirror-one-account-to-another">Copy, move, mirror and check</a>.</li>
+<li><strong>Exports, mirrors, sharing and one-time codes</strong> have the same consequences as in the extension. Before an export, the app asks for the password of every account in it, or, for accounts without a password, for your PIN if one is set. After five wrong attempts it locks everything. See <a href="import-export.html#export-your-entries">Import and export</a> and <a href="tools.html#mirror-one-account-to-another">Copy, move, mirror and check</a>.</li>
 <li><strong>Copied values</strong> can be read by other programs until they are cleared. The app asks Windows and Linux clipboard managers not to keep them, but programs can ignore that.</li>
 <li><strong>Weak key settings:</strong> the app refuses to sign in to a Bitwarden or Vaultwarden account whose key derivation settings are far too weak, such as fewer than 5,000 PBKDF2 iterations. Raise them in the web vault first.</li>
-<li><strong>Auto-type</strong> sends the username and password as keystrokes to the window that was active before. Make sure that this is the right window. Unlike the extension, the app cannot check the address of a website.</li>
-<li><strong>Bitwarden offline copies</strong> are stored on your disk with their contents encrypted. How well they are protected depends on your master password and your key derivation settings in Bitwarden.</li>
+<li><strong>Questions about changes:</strong> the app asks before it uses a server without encryption (<code>http://</code>), a weaker key derivation than last time, a new or changed external program such as <code>gpg</code> or <code>op</code>, or a new or changed key of a Passbolt recipient. If you did not expect the change, refuse and find out why.</li>
+<li><strong>Auto-type</strong> cannot see which field is active or check the address of a website. See <a href="#auto-type">Auto-type</a>.</li>
+<li><strong>Bitwarden offline copies</strong> are stored on your disk with their contents encrypted. How well they are protected depends on your master password and your key derivation settings in Bitwarden. In the settings you can have copies deleted that were not renewed for some days.</li>
 <li><strong>Your own build</strong> does not update itself. Pull and build again regularly to get fixes.</li>
 </ul>
 <h2 id="supported-accounts">Supported accounts<a class="anchor" href="#supported-accounts" aria-label="Link to this section">#</a></h2>
@@ -126,17 +127,36 @@
 <li>Import and export files</li>
 </ul>
 <p>Passkeys can be shown, kept and copied, but the app cannot sign in with them. Touch ID, an installer and automatic updates do not exist yet.</p>
+<h2 id="auto-type">Auto-type<a class="anchor" href="#auto-type" aria-label="Link to this section">#</a></h2>
+<p>Auto-type enters the username, Tab and the password into the window that was active before OmniVault. Click into the username field there, open OmniVault, select the entry and check the window name next to <strong>Type into</strong>. The app asks before it types into a program for the first time, separately for each entry. For browsers, terminals, remote desktops and runtimes such as Java it asks every time.</p>
+<div class="note"><p><strong>Security:</strong> the app cannot see which field is active. If another window comes to the front, typing stops, but a few characters can still end up there. In a browser the app sees only the page title, and a fake page can choose any title. Use the browser extension for websites, because it checks the address. Browsers that the app does not know are treated like ordinary programs.</p></div>
+<p>Under <strong>Options</strong> next to an entry you can let auto-type press Enter at the end and remove confirmed programs. Enter is off by default, so that you can check where the text went before you send it.</p>
+<p>Auto-type works on Windows and on Linux with X11. It is off with Wayland and on macOS, where the app cannot tell which window is active. It has not been tested on Windows yet.</p>
+<h2 id="security-settings">Security settings<a class="anchor" href="#security-settings" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What to consider</th></tr></thead><tbody>
+<tr><th scope="row">Lock the vault after</th><td>5 minutes</td><td>Until then, anyone at your computer can open and copy your passwords.</td></tr>
+<tr><th scope="row">Also lock when the screen is locked or the computer was asleep</th><td>On</td><td>On some Linux systems the app cannot notice a locked screen. The settings then say so.</td></tr>
+<tr><th scope="row">Ask for the master passwords again after</th><td>Off</td><td>Ends the session even while you are working, and also with a PIN, Windows Hello or after a restart.</td></tr>
+<tr><th scope="row">Clear the clipboard after</th><td>30 seconds</td><td>Until then, other programs can read what you copied.</td></tr>
+<tr><th scope="row">Turn off copying to the clipboard</th><td>Off</td><td>Protects against programs that read the clipboard. You then enter passwords with auto-type or by hand. On Linux with X11, text you select in an input field can still be read.</td></tr>
+<tr><th scope="row">Keep the window out of screenshots, recordings and shared screens</th><td>On</td><td>Not available on Linux. It does not help against a camera or a program with administrator rights.</td></tr>
+<tr><th scope="row">Delete offline copies not renewed for</th><td>Never</td><td>Whoever steals a copy can try master passwords without limit.</td></tr>
+</tbody></table></div>
 <h2 id="unlock-with-a-pin-or-windows-hello">Unlock with a PIN or Windows Hello<a class="anchor" href="#unlock-with-a-pin-or-windows-hello" aria-label="Link to this section">#</a></h2>
 <p>After the app has locked, a PIN or, on Windows, Windows Hello can open your accounts again. Set them up in the app's settings. The PIN has 4 to 12 digits, works until you close the app and is discarded after five wrong attempts. Windows Hello accepts your face, your fingerprint or your Windows Hello PIN, and it needs no installed version of the app.</p>
 <p>The key is tied to Windows Hello. Without your confirmation, no program can read it.</p>
 <div class="note"><p><strong>Security:</strong> anyone who knows your Windows Hello PIN can open OmniVault. Malicious software in your user account can show a Windows Hello prompt too, so confirm one only if you have just clicked in OmniVault.</p></div>
 <h3 id="also-after-a-restart">Also after a restart<a class="anchor" href="#also-after-a-restart" aria-label="Link to this section">#</a></h3>
-<p>Normally you need your master password after a restart. If you turn on <strong>Also after a restart of OmniVault or the computer</strong>, Windows Hello is enough. This needs a TPM 2.0, the security chip found in most current computers. KeePass and Passbolt accounts always ask for their password, because OmniVault does not store master passwords.</p>
+<p>Normally you need your master password after a restart. If you turn on <strong>Also after a restart of OmniVault or the computer</strong>, Windows Hello is enough. KeePass and Passbolt accounts always ask for their password, because OmniVault does not store master passwords.</p>
 <div class="note"><p><strong>Security:</strong> with this option, the keys of your accounts stay on your computer, encrypted with the key behind Windows Hello. It is off by default. Leave it off if other people know your Windows Hello PIN. To delete the stored keys, turn the option off again or choose <strong>Use the master password</strong> on the lock screen.</p></div>
+<p>The option needs a Windows Hello key that is in the TPM, the security chip found in most current computers. The app asks Windows where the key is and shows the answer in the settings. If Windows protects the key by software only, someone with a copy of your disk could try out your Windows Hello PIN. The option is therefore not available then, and the app turns it off if it was on.</p>
+<p>An active TPM is not enough: if Windows Hello was set up before the TPM was turned on, new keys can still be protected by software only. Setting up Windows Hello again in OmniVault does not change that. You have to reset Windows Hello in Windows.</p>
+<div class="note"><p><strong>Security:</strong> resetting Windows Hello deletes your PIN, face and fingerprint and, on current versions of Windows 11, <a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/faq">all passkeys stored in Windows</a>. Set up another way to sign in for each of these passkeys first, and make sure that you can sign in to Windows with your password.</p></div>
+<p>The <a href="https://github.com/omni-vault/OmniVault-Desktop#moving-windows-hello-into-the-tpm">steps</a> are in the repository. They are based on reports by others, and we have not confirmed yet that they work.</p>
 <h3 id="entries-that-ask-for-the-master-password">Entries that ask for the master password<a class="anchor" href="#entries-that-ask-for-the-master-password" aria-label="Link to this section">#</a></h3>
 <p>Some entries ask for the master password before they open. You can let Windows Hello answer instead, separately for each account: enter the master password once and tick <strong>From now on, accept Windows Hello instead for this account</strong>. Exports do not accept Windows Hello.</p>
 <div class="note"><p><strong>Security:</strong> the extra question then protects these entries only as well as your Windows Hello PIN. You can turn this off for each account in the settings.</p></div>
-<p>Setting up, locking and unlocking have been tried on Windows 11. The restart option and the protected entries have not been tested on Windows yet.</p>
+<p>Setting up, locking and unlocking have been tried on Windows 11. The restart option with a key in the TPM and the protected entries have not been tested on Windows yet.</p>
 <h2 id="platforms">Platforms<a class="anchor" href="#platforms" aria-label="Link to this section">#</a></h2>
 <p>The app is developed and tested on Linux. It can also be built for Windows, where it is less tested. On macOS it is untested.</p>
 <h2 id="get-it">Get it<a class="anchor" href="#get-it" aria-label="Link to this section">#</a></h2>
@@ -156,6 +176,8 @@ cargo build --release -p omnivault-app --features omnivault-app/custom-protocol<
 <li><a href="#security-notes">Security notes</a></li>
 <li><a href="#supported-accounts">Supported accounts</a></li>
 <li><a href="#what-it-can-do">What it can do</a></li>
+<li><a href="#auto-type">Auto-type</a></li>
+<li><a href="#security-settings">Security settings</a></li>
 <li><a href="#unlock-with-a-pin-or-windows-hello">Unlock with a PIN or Windows Hello</a></li>
 <li><a href="#platforms">Platforms</a></li>
 <li><a href="#get-it">Get it</a></li>
