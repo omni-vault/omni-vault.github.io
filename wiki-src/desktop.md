@@ -91,7 +91,7 @@ Some entries ask for the master password before they open. You can let Windows H
 
 > **Security:** the extra question then protects these entries only as well as your Windows Hello PIN. You can turn this off for each account in the settings.
 
-Setting up, locking and unlocking have been tried on Windows 11. So has moving the key into the TPM. The restart option with such a key and the protected entries have not been tested on Windows yet.
+Setting up, locking and unlocking have been tried on Windows 11. So have moving the key into the TPM and unlocking after a restart. The protected entries have not been tested on Windows yet.
 
 ## Platforms
 
