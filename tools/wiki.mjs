@@ -211,9 +211,12 @@ function render(page) {
   <div class="wrap">
     <a class="brand" href="../" aria-label="OmniVault home">${LOGO}OmniVault</a>
     <nav aria-label="Site">
-      <a href="../">Website</a>
-      <a class="gh" href="./">Wiki</a>
-      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+      <a href="../#app">Desktop app</a>
+      <a href="../#extension">Browser extension</a>
+      <a href="../#managers">Managers</a>
+      <a href="../#security">Security</a>
+      <a class="gh" href="./" aria-current="true">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault">GitHub</a>
     </nav>
   </div>
 </header>
@@ -257,8 +260,10 @@ ${toc.map((h) => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('\n')}
       <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
     </div>
     <nav aria-label="Project links">
-      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
-      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="./">Wiki</a>
+      <a href="https://github.com/omni-vault/OmniVault-Desktop">Source code of the app</a>
+      <a href="https://github.com/omni-vault/OmniVault">Source code of the extension</a>
+      <a href="./contribute.html#report-a-problem">Report a bug</a>
       <a href="../privacy.html">Privacy policy</a>
       <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
     </nav>

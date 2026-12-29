@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts in the app – OmniVault Wiki</title>
+<meta name="description" content="Which password managers the OmniVault desktop app supports, how it opens KeePass files and what works offline.">
+<link rel="canonical" href="https://omnivau.lt/wiki/desktop-accounts.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/desktop-accounts.html">
+<meta property="og:title" content="Accounts in the app – OmniVault Wiki">
+<meta property="og:description" content="Which password managers the OmniVault desktop app supports, how it opens KeePass files and what works offline.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../#app">Desktop app</a>
+      <a href="../#extension">Browser extension</a>
+      <a href="../#managers">Managers</a>
+      <a href="../#security">Security</a>
+      <a class="gh" href="./" aria-current="true">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="app-or-extension.html">App, extension or both</a></li>
+<li><a href="managers.html">Password managers</a></li>
+<li><a href="connect.html">Connect app and extension</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Get to know the app</a></li>
+<li><a href="desktop-install.html">Install the app</a></li>
+<li><a href="desktop-accounts.html" aria-current="page">Accounts</a></li>
+<li><a href="desktop-unlock.html">PIN and Windows Hello</a></li>
+<li><a href="desktop-autotype.html">Auto-type</a></li>
+<li><a href="desktop-settings.html">Security settings</a></li>
+</ul>
+<p>Browser extension</p>
+<ul>
+<li><a href="install.html">Install the extension</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Managers in the extension</p>
+<ul>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Security and help</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="build-targets.html">Build targets</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Accounts in the app</h1>
+<p>You can open any number of accounts at once, also several of the same kind. The app shows their entries together or by account.</p>
+<h2 id="supported-accounts">Supported accounts<a class="anchor" href="#supported-accounts" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Kind</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">Bitwarden, Vaultwarden</th><td>With Duo and SSO; security keys are experimental; accounts with encryption v2 are read-only; no accounts without a master password</td></tr>
+<tr><th scope="row">KeePass files (<code>.kdbx</code>)</th><td>KDBX 4 can be read and changed, older formats only read</td></tr>
+<tr><th scope="row">pass, gopass</th><td>Uses your store folder and GnuPG directly</td></tr>
+<tr><th scope="row">HashiCorp Vault, OpenBao</th><td>KV version 2</td></tr>
+<tr><th scope="row">Passbolt</th><td>v4 and v5, including sharing</td></tr>
+<tr><th scope="row">Psono</th><td>With authenticator app or YubiKey</td></tr>
+<tr><th scope="row">1Password, LastPass, Dashlane</th><td>Through the official programs; tested against simulated programs only; Dashlane is read-only</td></tr>
+</tbody></table></div>
+<p>The app needs no <a href="helper.html">local helper</a>. For pass, gopass, 1Password, LastPass and Dashlane, you install the manager's own programs, and the app uses them directly.</p>
+<p><a href="managers.html">Supported password managers</a> compares this with the extension.</p>
+<h2 id="keepass-files">KeePass files<a class="anchor" href="#keepass-files" aria-label="Link to this section">#</a></h2>
+<p>The app opens <code>.kdbx</code> files directly, with a password, a key file or both. It can change files in the KDBX 4 format. Older formats can only be read.</p>
+<h2 id="bitwarden-sign-in">Bitwarden sign-in<a class="anchor" href="#bitwarden-sign-in" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Duo</strong> opens in a separate window.</li>
+<li><strong>Single sign-on</strong> opens in your browser. You still need your master password to decrypt the vault.</li>
+<li><strong>Security keys</strong> are experimental and have not been tried with a real key. On Linux, keys that ask for a PIN do not work yet.</li>
+</ul>
+<div class="note"><p><strong>Security:</strong> the app refuses to sign in to a Bitwarden or Vaultwarden account whose key derivation settings are far too weak, such as fewer than 5,000 PBKDF2 iterations. Raise them in the web vault first.</p></div>
+<h2 id="work-offline">Work offline<a class="anchor" href="#work-offline" aria-label="Link to this section">#</a></h2>
+<p>The app keeps a copy of your Bitwarden and Vaultwarden accounts, so that you can read them without a connection.</p>
+<div class="note"><p><strong>Security:</strong> the copies are on your disk with their contents encrypted. How well they are protected depends on your master password and your key derivation settings in Bitwarden, because whoever steals a copy can try passwords without limit. In the <a href="desktop-settings.html">settings</a> you can have copies deleted that were not renewed for some days.</p></div>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="desktop-install.html"><span>Previous</span>Install the desktop app</a><a rel="next" href="desktop-unlock.html"><span>Next</span>PIN and Windows Hello</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/desktop-accounts.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#supported-accounts">Supported accounts</a></li>
+<li><a href="#keepass-files">KeePass files</a></li>
+<li><a href="#bitwarden-sign-in">Bitwarden sign-in</a></li>
+<li><a href="#work-offline">Work offline</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="./">Wiki</a>
+      <a href="https://github.com/omni-vault/OmniVault-Desktop">Source code of the app</a>
+      <a href="https://github.com/omni-vault/OmniVault">Source code of the extension</a>
+      <a href="./contribute.html#report-a-problem">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

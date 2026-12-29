@@ -54,7 +54,7 @@ There are no releases yet. The app consists of two programs, which belong in the
 | `omnivault-app` | The app itself, with its window and tray icon |
 | `omnivault-host` | A small helper that browsers start to reach the app |
 
-On Windows, both names end in `.exe`. [OmniVault Desktop](desktop.md#get-it) explains how to build the app.
+On Windows, both names end in `.exe`. [Install the desktop app](desktop-install.md#build-it-yourself) explains how to build the app.
 
 | System | Rust target | What is checked | Status |
 |---|---|---|---|

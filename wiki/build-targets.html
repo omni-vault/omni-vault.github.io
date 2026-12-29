@@ -30,9 +30,12 @@
   <div class="wrap">
     <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
     <nav aria-label="Site">
-      <a href="../">Website</a>
-      <a class="gh" href="./">Wiki</a>
-      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+      <a href="../#app">Desktop app</a>
+      <a href="../#extension">Browser extension</a>
+      <a href="../#managers">Managers</a>
+      <a href="../#security">Security</a>
+      <a class="gh" href="./" aria-current="true">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault">GitHub</a>
     </nav>
   </div>
 </header>
@@ -50,12 +53,34 @@
 <p>Start here</p>
 <ul>
 <li><a href="./">Overview</a></li>
-<li><a href="install.html">Install</a></li>
-<li><a href="accounts.html">Accounts</a></li>
+<li><a href="app-or-extension.html">App, extension or both</a></li>
+<li><a href="managers.html">Password managers</a></li>
+<li><a href="connect.html">Connect app and extension</a></li>
 </ul>
-<p>Password managers</p>
+<p>Desktop app</p>
 <ul>
-<li><a href="managers.html">Overview</a></li>
+<li><a href="desktop.html">Get to know the app</a></li>
+<li><a href="desktop-install.html">Install the app</a></li>
+<li><a href="desktop-accounts.html">Accounts</a></li>
+<li><a href="desktop-unlock.html">PIN and Windows Hello</a></li>
+<li><a href="desktop-autotype.html">Auto-type</a></li>
+<li><a href="desktop-settings.html">Security settings</a></li>
+</ul>
+<p>Browser extension</p>
+<ul>
+<li><a href="install.html">Install the extension</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Managers in the extension</p>
+<ul>
 <li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
 <li><a href="passbolt.html">Passbolt</a></li>
 <li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
@@ -63,27 +88,9 @@
 <li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
 <li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
 </ul>
-<p>Using OmniVault</p>
-<ul>
-<li><a href="fill.html">Find and fill logins</a></li>
-<li><a href="items.html">Create and edit entries</a></li>
-<li><a href="passkeys.html">Passkeys</a></li>
-<li><a href="tools.html">Copy, move, mirror and check</a></li>
-<li><a href="import-export.html">Import and export</a></li>
-<li><a href="send-emergency.html">Send and emergency access</a></li>
-<li><a href="settings.html">Settings and shortcuts</a></li>
-</ul>
-<p>Security</p>
+<p>Security and help</p>
 <ul>
 <li><a href="security.html">Security model</a></li>
-<li><a href="permissions.html">Browser permissions</a></li>
-</ul>
-<p>Desktop app</p>
-<ul>
-<li><a href="desktop.html">Desktop app (preview)</a></li>
-</ul>
-<p>Help</p>
-<ul>
 <li><a href="troubleshooting.html">Troubleshooting</a></li>
 <li><a href="faq.html">Questions and answers</a></li>
 <li><a href="build-targets.html" aria-current="page">Build targets</a></li>
@@ -136,7 +143,7 @@
 <tr><th scope="row"><code>omnivault-app</code></th><td>The app itself, with its window and tray icon</td></tr>
 <tr><th scope="row"><code>omnivault-host</code></th><td>A small helper that browsers start to reach the app</td></tr>
 </tbody></table></div>
-<p>On Windows, both names end in <code>.exe</code>. <a href="desktop.html#get-it">OmniVault Desktop</a> explains how to build the app.</p>
+<p>On Windows, both names end in <code>.exe</code>. <a href="desktop-install.html#build-it-yourself">Install the desktop app</a> explains how to build the app.</p>
 <div class="table" tabindex="0"><table><thead><tr><th scope="col">System</th><th scope="col">Rust target</th><th scope="col">What is checked</th><th scope="col">Status</th></tr></thead><tbody>
 <tr><th scope="row">Linux, x86-64</th><td><code>x86_64-unknown-linux-gnu</code></td><td>Every change: the whole app is built and tested on Ubuntu 24.04</td><td><strong>Build it yourself</strong></td></tr>
 <tr><th scope="row">Windows, x86-64, Microsoft tools</th><td><code>x86_64-pc-windows-msvc</code></td><td>Every change: tests of the connection to the browser and of the key check for Windows Hello, not of the whole app</td><td><strong>Build it yourself</strong></td></tr>
@@ -175,8 +182,10 @@
       <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
     </div>
     <nav aria-label="Project links">
-      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
-      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="./">Wiki</a>
+      <a href="https://github.com/omni-vault/OmniVault-Desktop">Source code of the app</a>
+      <a href="https://github.com/omni-vault/OmniVault">Source code of the extension</a>
+      <a href="./contribute.html#report-a-problem">Report a bug</a>
       <a href="../privacy.html">Privacy policy</a>
       <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
     </nav>

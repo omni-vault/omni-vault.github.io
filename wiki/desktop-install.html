@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install the desktop app – OmniVault Wiki</title>
+<meta name="description" content="Download the OmniVault desktop app for Windows or Linux, or build it yourself, and keep it up to date.">
+<link rel="canonical" href="https://omnivau.lt/wiki/desktop-install.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/desktop-install.html">
+<meta property="og:title" content="Install the desktop app – OmniVault Wiki">
+<meta property="og:description" content="Download the OmniVault desktop app for Windows or Linux, or build it yourself, and keep it up to date.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../#app">Desktop app</a>
+      <a href="../#extension">Browser extension</a>
+      <a href="../#managers">Managers</a>
+      <a href="../#security">Security</a>
+      <a class="gh" href="./" aria-current="true">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="app-or-extension.html">App, extension or both</a></li>
+<li><a href="managers.html">Password managers</a></li>
+<li><a href="connect.html">Connect app and extension</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Get to know the app</a></li>
+<li><a href="desktop-install.html" aria-current="page">Install the app</a></li>
+<li><a href="desktop-accounts.html">Accounts</a></li>
+<li><a href="desktop-unlock.html">PIN and Windows Hello</a></li>
+<li><a href="desktop-autotype.html">Auto-type</a></li>
+<li><a href="desktop-settings.html">Security settings</a></li>
+</ul>
+<p>Browser extension</p>
+<ul>
+<li><a href="install.html">Install the extension</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Managers in the extension</p>
+<ul>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Security and help</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="build-targets.html">Build targets</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Install the desktop app</h1>
+<h2 id="download">Download<a class="anchor" href="#download" aria-label="Link to this section">#</a></h2>
+<p>Get the app from the <a href="https://github.com/omni-vault/OmniVault-Desktop/releases/latest">latest release on GitHub</a>. <a href="build-targets.html#desktop-app">Build targets</a> lists the systems it is made for.</p>
+<div class="note"><p><strong>Security:</strong> download the app only from this page. A changed copy could read everything you unlock in it.</p></div>
+<h2 id="where-the-app-is-installed">Where the app is installed<a class="anchor" href="#where-the-app-is-installed" aria-label="Link to this section">#</a></h2>
+<div class="note"><p><strong>Security:</strong> if the app is in a folder that your user account can change, any program that runs under your account can replace it. This is the case when it is installed for your account only, when you use a portable version and when you built it yourself. An installation for all users needs administrator rights, and so does changing it.</p></div>
+<p>The parts of the app belong in the same folder. If you move them, start the app once, so that connected browsers find it again.</p>
+<h2 id="build-it-yourself">Build it yourself<a class="anchor" href="#build-it-yourself" aria-label="Link to this section">#</a></h2>
+<p>You need <a href="https://www.rust-lang.org/tools/install">Rust</a> and, on Linux, the WebKitGTK development packages listed in the <a href="https://github.com/omni-vault/OmniVault-Desktop#build-and-measure-linux">repository</a>. Then run:</p>
+<pre tabindex="0"><code>git clone https://github.com/omni-vault/OmniVault-Desktop.git
+cd OmniVault-Desktop
+cargo build --release -p omnivault-app -p omnivault-host --features omnivault-app/custom-protocol</code></pre>
+<p>The two finished programs are in <code>target/release</code>. Please <a href="https://github.com/omni-vault/OmniVault-Desktop/issues">report what does not work</a>.</p>
+<div class="note"><p><strong>Security:</strong> your own build does not update itself. Pull the source code and build again regularly to get fixes.</p></div>
+<h2 id="uninstall">Uninstall<a class="anchor" href="#uninstall" aria-label="Link to this section">#</a></h2>
+<p>Before you remove the app, open its settings and remove Windows Hello and your browsers there. Removing an account in the app also deletes its offline copy. The files listed under <a href="desktop.html#what-it-stores-on-your-computer">What it stores on your computer</a> stay until you delete them. Your vaults are not affected.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="desktop.html"><span>Previous</span>The desktop app</a><a rel="next" href="desktop-accounts.html"><span>Next</span>Accounts in the app</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/desktop-install.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#download">Download</a></li>
+<li><a href="#where-the-app-is-installed">Where the app is installed</a></li>
+<li><a href="#build-it-yourself">Build it yourself</a></li>
+<li><a href="#uninstall">Uninstall</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="./">Wiki</a>
+      <a href="https://github.com/omni-vault/OmniVault-Desktop">Source code of the app</a>
+      <a href="https://github.com/omni-vault/OmniVault">Source code of the extension</a>
+      <a href="./contribute.html#report-a-problem">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

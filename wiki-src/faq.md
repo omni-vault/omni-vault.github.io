@@ -1,9 +1,13 @@
 title: Questions and answers
-description: Short answers about OmniVault: cost, accounts, offline use, mobile, safety and its relation to the password managers.
+description: Short answers about the OmniVault app and extension: cost, accounts, offline use, mobile, safety and its relation to the password managers.
 ---
 ## Is OmniVault a password manager?
 
 Not by itself. It has no vault of its own. It is one interface for the password managers you already use, and your entries stay with them.
+
+## Do I need the app, the extension or both?
+
+One is enough. The extension fills logins on websites, and the app gives you a window of its own, opens KeePass files and types into other programs. See [App, extension or both](app-or-extension.md).
 
 ## What does it cost?
 
@@ -23,19 +27,19 @@ No. OmniVault is an independent project. It is neither made nor endorsed by the 
 
 ## Does it work offline?
 
-The extension keeps no copy of your vaults on disk, so signing in to a server needs a connection. pass, gopass and KeePassXC work with data on your computer.
+The app does: it keeps an encrypted copy of Bitwarden and Vaultwarden accounts that you can read without a connection. The extension keeps no copy, so signing in to a server needs one. KeePass, pass and gopass work with data on your computer anyway.
 
 ## Is there a version for phones?
 
-No. OmniVault runs in desktop browsers. There is also a [desktop app in preview](desktop.md).
+No. OmniVault runs in desktop browsers and as an app for Windows and Linux.
 
 ## Does it work in Safari?
 
-No. It supports Firefox and Chromium-based browsers such as Chrome, Edge and Brave.
+No. The extension supports Firefox and Chromium-based browsers such as Chrome, Edge and Brave.
 
 ## What happens to my entries if I remove OmniVault?
 
-Nothing. They stay in your password managers. Only the settings OmniVault kept in your browser are deleted.
+Nothing. They stay in your password managers. Removing the extension deletes the settings it kept in your browser. The app's [files](desktop.md#what-it-stores-on-your-computer) stay until you delete them. A KeePass file or a password store on your computer is your vault itself, so keep it.
 
 ## Can it move everything from one manager to another?
 

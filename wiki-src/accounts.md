@@ -1,7 +1,9 @@
-title: Add and unlock accounts
+title: Accounts in the extension
 nav: Accounts
-description: Connect your password managers to OmniVault, keep several accounts apart, and lock and unlock them.
+description: Connect your password managers to the OmniVault extension, keep several accounts apart, and lock and unlock them.
 ---
+These steps are for the browser extension. For the app, see [Accounts in the app](desktop-accounts.md).
+
 ## Add an account
 
 1. Click the OmniVault icon in your toolbar.

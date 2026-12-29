@@ -1,15 +1,15 @@
 title: Security model
-description: What OmniVault protects, what it stores, how PIN and device unlock work, and what it cannot protect you from.
+description: What the OmniVault app and extension protect, what they store, how PIN and device unlock work, and what they cannot protect you from.
 ---
-This page explains the design in plain terms. The complete list of what is stored and sent is in the [privacy policy](/privacy.html).
+This page explains the design in plain terms. For the extension, the complete list of what is stored and sent is in the [privacy policy](/privacy.html). For the app, see [What it stores on your computer](desktop.md#what-it-stores-on-your-computer).
 
 ## The basics
 
 - **No servers of our own.** OmniVault talks to your password manager and to nothing else, apart from the breach check if you allow it. There is no telemetry.
-- **Decryption on your computer.** Vaults are decrypted in the browser or by the manager's own program.
-- **Master passwords are never stored.** Decrypted keys are kept in the browser's session memory. They are gone when you lock OmniVault or close the browser.
+- **Decryption on your computer.** Vaults are decrypted in the app, in the browser or by the manager's own program.
+- **Master passwords are never stored.** Decrypted keys are kept in memory. They are gone when you lock OmniVault or close the browser or the app, unless you allow [Windows Hello after a restart](desktop-unlock.md#also-after-a-restart) in the app.
 - **Nothing is filled without you.** Websites do not learn which entries you have, and get a login only after you ask for it.
-- **Established cryptography.** OmniVault uses the browser's own functions and well-known open-source libraries, listed in the [third-party notices](https://github.com/omni-vault/OmniVault/blob/main/THIRD_PARTY_NOTICES.md). It contains no code from the official password manager apps.
+- **Established cryptography.** OmniVault uses well-known open-source libraries and, in the extension, the browser's own functions. The extension's libraries are listed in the [third-party notices](https://github.com/omni-vault/OmniVault/blob/main/THIRD_PARTY_NOTICES.md). It contains no code from the official password manager apps.
 
 ## What stays in your browser
 
@@ -18,6 +18,8 @@ After a restart, OmniVault still has your account settings (such as server addre
 To recognize a site with a passkey while an account is locked, OmniVault stores salted hashes of those websites, not the addresses.
 
 ## PIN and device unlock
+
+This section is about the extension. For the app, see [PIN and Windows Hello](desktop-unlock.md).
 
 When OmniVault locks all accounts, automatically or with the lock button, it can keep your session as a sealed copy in memory. The seal opens with your PIN or with your device.
 
@@ -39,15 +41,21 @@ Most risks depend on how you use OmniVault. Each guide has a note marked **Secur
 | Unencrypted export files | [Export your entries](import-export.md#export-your-entries) |
 | Mirroring between accounts | [Mirror one account to another](tools.md#mirror-one-account-to-another) |
 | Programs that stay signed in | [The local helper](helper.md) |
-| All settings at a glance | [Settings](settings.md#what-the-settings-mean-for-your-security) |
+| Accounts a connected browser may use | [Connect app and extension](connect.md#what-the-browser-gets) |
+| Auto-type into other programs | [Auto-type](desktop-autotype.md#type-a-login) |
+| Windows Hello after a restart | [PIN and Windows Hello](desktop-unlock.md#also-after-a-restart) |
+| Offline copies in the app | [Work offline](desktop-accounts.md#work-offline) |
+| Where the app is installed | [Install the desktop app](desktop-install.md#where-the-app-is-installed) |
+| Settings of the app | [Security settings of the app](desktop-settings.md) |
+| Settings of the extension | [Settings](settings.md#what-the-settings-mean-for-your-security) |
 
 ## Changed servers
 
-For Passbolt and Psono, OmniVault remembers the server's key from the first sign-in and refuses to continue if it changes. For the other managers it relies on the `https` connection.
+For Passbolt and Psono, the app and the extension remember the server's key from the first sign-in and refuse to continue if it changes. For the other managers they rely on the `https` connection.
 
 ## What OmniVault cannot protect you from
 
-- **Malicious software on your computer.** A program running under your user account can read what your browser holds while OmniVault is unlocked.
+- **Malicious software on your computer.** A program running under your user account can read what your browser or the app holds while OmniVault is unlocked.
 - **A changed web page.** Once a login is filled in, the website has it.
 - **Someone at your unlocked computer.** Keep the automatic lock on.
 - **Losing your master password.** OmniVault cannot recover it. Only your password manager may be able to help.
@@ -56,8 +64,8 @@ One more thing is worth weighing: while several accounts are unlocked, one place
 
 ## Review it yourself
 
-OmniVault is a young open-source project and has not had an independent security audit. The [source code](https://github.com/omni-vault/OmniVault) is public, and [release packages can be reproduced](install.md#check-a-release).
+OmniVault is a young open-source project and has not had an independent security audit. The source code of the [extension](https://github.com/omni-vault/OmniVault) and the [app](https://github.com/omni-vault/OmniVault-Desktop) is public, and the [packages of the extension can be reproduced](install.md#check-a-release).
 
 ## Report a vulnerability
 
-Please report security problems privately through [GitHub's security advisories](https://github.com/omni-vault/OmniVault/security/advisories/new), not in a public issue. This is also the right place for problems in the desktop app.
+Please report security problems privately, not in a public issue. GitHub has a form for the [extension](https://github.com/omni-vault/OmniVault/security/advisories/new) and one for the [desktop app](https://github.com/omni-vault/OmniVault-Desktop/security/advisories/new).

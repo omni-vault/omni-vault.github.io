@@ -85,7 +85,7 @@ p code, li code, td code { font-size: .86em; background: var(--accent-soft); pad
 .logo circle.hub { fill: var(--primary); stroke: none; }
 .top nav { display: flex; gap: 22px; font-size: 15px; }
 .top nav a { color: var(--muted); text-decoration: none; }
-.top nav a:hover { color: var(--text); }
+.top nav a:hover, .top nav a[aria-current] { color: var(--text); }
 @media (max-width: 720px) { .top nav a:not(.gh) { display: none; } }
 
 footer { border-top: 1px solid var(--border); padding: 48px 0 64px; color: var(--muted); font-size: 14px; }

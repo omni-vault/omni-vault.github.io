@@ -1,29 +1,31 @@
 title: Supported password managers
-nav: Overview
-description: Which password managers OmniVault supports, how it connects to them and what works with each.
+nav: Password managers
+description: Which password managers the OmniVault desktop app and browser extension support, and what works with each.
 ---
-OmniVault connects to each password manager in the way that manager allows: directly to its server, or through its official program on your computer.
+The app and the extension connect to each password manager in the way that manager allows: directly to its server, through its official program on your computer, or by opening its files.
 
-| Password manager | Connection | Read | Change |
-|---|---|---|---|
-| [Bitwarden](bitwarden.md) (bitwarden.com, bitwarden.eu) | Direct | Yes | Yes |
-| [Vaultwarden](bitwarden.md) and self-hosted Bitwarden | Direct | Yes | Yes |
-| [Passbolt](passbolt.md) v4 and v5 | Direct | Yes | Yes |
-| [HashiCorp Vault, OpenBao](vault.md) (KV version 2) | Direct | Yes | Yes |
-| [Psono](psono.md) | Direct | Yes | Logins and notes |
-| [pass](helper.md#pass-and-gopass) | Local helper and `pass` | Yes | Yes |
-| [gopass](helper.md#pass-and-gopass) | Local helper and `gopass` | Yes | Yes |
-| [1Password](helper.md#1password) | Local helper and `op` | Yes | Yes |
-| [LastPass](helper.md#lastpass) | Local helper and `lpass` | Yes | Yes |
-| [Dashlane](helper.md#dashlane) | Local helper and `dcli` | Yes, except cards | No |
-| [Proton Pass](helper.md#proton-pass) | Local helper and `pass-cli` | Yes | Yes |
-| [KeePassXC](keepassxc.md) | KeePassXC's browser integration | Logins | Logins |
+| Password manager | Desktop app | Browser extension |
+|---|---|---|
+| [Bitwarden](bitwarden.md) (bitwarden.com, bitwarden.eu) | Read and change | Read and change |
+| [Vaultwarden](bitwarden.md) and self-hosted Bitwarden | Read and change | Read and change |
+| [Passbolt](passbolt.md) v4 and v5 | Read and change | Read and change |
+| [HashiCorp Vault, OpenBao](vault.md) (KV version 2) | Read and change | Read and change |
+| [Psono](psono.md) | Read and change | Read, change logins and notes |
+| [pass, gopass](helper.md#pass-and-gopass) | Read and change | Read and change, with the helper |
+| [1Password](helper.md#1password) | Read and change, with `op` | Read and change, with the helper and `op` |
+| [LastPass](helper.md#lastpass) | Read and change, with `lpass` | Read and change, with the helper and `lpass` |
+| [Dashlane](helper.md#dashlane) | Read, with `dcli` | Read except cards, with the helper and `dcli` |
+| [Proton Pass](helper.md#proton-pass) | Import only | Read and change, with the helper and `pass-cli` |
+| [KeePass files](desktop-accounts.md#keepass-files) (`.kdbx`) | Read and change (KDBX 4) | Import only |
+| [KeePassXC](keepassxc.md) while it is running | No | Logins, through its browser integration |
+
+The guides for each manager describe the extension. [Accounts in the app](desktop-accounts.md) has the notes for the app.
 
 If yours is missing, you can still [import an export file](import-export.md) into one of these accounts.
 
 ## What works with each manager
 
-Not every manager can store or hand out everything. These are the differences people notice most:
+Not every manager can store or hand out everything. In the extension, these are the differences people notice most:
 
 | Feature | Available with |
 |---|---|
@@ -40,6 +42,6 @@ Favorites work everywhere. Where the manager has none of its own, OmniVault reme
 
 ## How well each one is tested
 
-Bitwarden's protocol is tested against a real Vaultwarden server, and Passbolt, OpenBao, Psono, pass and gopass against the real software. 1Password, LastPass, Dashlane, Proton Pass and KeePassXC are tested against simulated programs, because the real ones need an account or a desktop session. If you use one of those, keep the official app at hand and [report anything odd](contribute.md#report-a-problem).
+Bitwarden's protocol is tested against a real Vaultwarden server, and Passbolt, OpenBao, Psono, pass and gopass against the real software. 1Password, LastPass, Dashlane, Proton Pass and KeePassXC are tested against simulated programs because the real ones need an account or a desktop session. If you use one of those, keep the official app at hand and [report anything odd](contribute.md#report-a-problem).
 
-The [feature list](https://github.com/omni-vault/OmniVault/blob/main/FEATURES.md) has the details for every feature.
+The [feature list](https://github.com/omni-vault/OmniVault/blob/main/FEATURES.md) has the details for the extension, the [README](https://github.com/omni-vault/OmniVault-Desktop#accounts) those for the app.
