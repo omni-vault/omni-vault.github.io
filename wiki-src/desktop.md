@@ -83,7 +83,7 @@ An active TPM is not enough: if Windows Hello was set up before the TPM was turn
 
 > **Security:** resetting Windows Hello deletes your PIN, face and fingerprint and, on current versions of Windows 11, [all passkeys stored in Windows](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/faq). Set up another way to sign in for each of these passkeys first, and make sure that you can sign in to Windows with your password.
 
-The [steps](https://github.com/omni-vault/OmniVault-Desktop#moving-windows-hello-into-the-tpm) are in the repository. They are based on reports by others, and we have not confirmed yet that they work.
+The [steps](https://github.com/omni-vault/OmniVault-Desktop#moving-windows-hello-into-the-tpm) are in the repository. They have worked on one computer with Windows 11, but Microsoft does not document that they move the key, so check the result in the app's settings.
 
 ### Entries that ask for the master password
 
@@ -91,7 +91,7 @@ Some entries ask for the master password before they open. You can let Windows H
 
 > **Security:** the extra question then protects these entries only as well as your Windows Hello PIN. You can turn this off for each account in the settings.
 
-Setting up, locking and unlocking have been tried on Windows 11. The restart option with a key in the TPM and the protected entries have not been tested on Windows yet.
+Setting up, locking and unlocking have been tried on Windows 11. So has moving the key into the TPM. The restart option with such a key and the protected entries have not been tested on Windows yet.
 
 ## Platforms
 
