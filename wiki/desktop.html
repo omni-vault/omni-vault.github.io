@@ -86,6 +86,7 @@
 <ul>
 <li><a href="troubleshooting.html">Troubleshooting</a></li>
 <li><a href="faq.html">Questions and answers</a></li>
+<li><a href="build-targets.html">Build targets</a></li>
 <li><a href="contribute.html">Contribute</a></li>
 </ul>
 </nav>
@@ -163,8 +164,8 @@
 <p>There are no official downloads yet. You need <a href="https://www.rust-lang.org/tools/install">Rust</a> and, on Linux, the WebKitGTK development packages listed in the <a href="https://github.com/omni-vault/OmniVault-Desktop#build-and-measure-linux">repository</a>. Then run:</p>
 <pre tabindex="0"><code>git clone https://github.com/omni-vault/OmniVault-Desktop.git
 cd OmniVault-Desktop
-cargo build --release -p omnivault-app --features omnivault-app/custom-protocol</code></pre>
-<p>The finished program is in <code>target/release</code>. Please <a href="https://github.com/omni-vault/OmniVault-Desktop/issues">report what does not work</a>.</p>
+cargo build --release -p omnivault-app -p omnivault-host --features omnivault-app/custom-protocol</code></pre>
+<p>The two finished programs are in <code>target/release</code>. <a href="build-targets.html#desktop-app">Build targets</a> lists the systems it is built for. Please <a href="https://github.com/omni-vault/OmniVault-Desktop/issues">report what does not work</a>.</p>
 </article>
 <nav class="steps" aria-label="Previous and next page"><a rel="prev" href="permissions.html"><span>Previous</span>Browser permissions</a><a rel="next" href="troubleshooting.html"><span>Next</span>Troubleshooting</a></nav>
 <p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/desktop.md">Edit this page on GitHub</a></p>

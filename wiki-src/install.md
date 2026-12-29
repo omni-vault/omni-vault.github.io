@@ -37,7 +37,7 @@ An unpacked build in a Chromium browser has its own extension ID. You need that 
 
 ## Check a release
 
-The packages in the stores are built from the public source with `npm run package`, and the same source always gives identical archives. Each [release on GitHub](https://github.com/omni-vault/OmniVault/releases) carries the packages and a `SHA256SUMS` file, so you can build the version yourself and compare.
+The packages in the stores are built from the public source with `npm run package`, and the same source always gives identical archives. Each [release on GitHub](https://github.com/omni-vault/OmniVault/releases) carries the packages and a `SHA256SUMS` file, so you can build the version yourself and compare. [Build targets](build-targets.md) explains what each package is for.
 
 ## Uninstall
 

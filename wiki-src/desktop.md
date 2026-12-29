@@ -104,7 +104,7 @@ There are no official downloads yet. You need [Rust](https://www.rust-lang.org/t
 ```
 git clone https://github.com/omni-vault/OmniVault-Desktop.git
 cd OmniVault-Desktop
-cargo build --release -p omnivault-app --features omnivault-app/custom-protocol
+cargo build --release -p omnivault-app -p omnivault-host --features omnivault-app/custom-protocol
 ```
 
-The finished program is in `target/release`. Please [report what does not work](https://github.com/omni-vault/OmniVault-Desktop/issues).
+The two finished programs are in `target/release`. [Build targets](build-targets.md#desktop-app) lists the systems it is built for. Please [report what does not work](https://github.com/omni-vault/OmniVault-Desktop/issues).

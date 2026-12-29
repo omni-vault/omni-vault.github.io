@@ -24,6 +24,7 @@ There is no OmniVault server and no OmniVault account. The extension talks direc
 | know what OmniVault stores and protects | [Security model](security.md) |
 | fix a problem | [Troubleshooting](troubleshooting.md) |
 | try the desktop app | [OmniVault Desktop](desktop.md) |
+| know what is built for which system | [Build targets](build-targets.md) |
 | help with the project or this wiki | [Contribute](contribute.md) |
 
 ## About this wiki
