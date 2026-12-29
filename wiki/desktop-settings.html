@@ -115,6 +115,12 @@
 </tbody></table></div>
 <div class="note"><p><strong>Security:</strong> copied values can be read by other programs until they are cleared. The app asks Windows and Linux clipboard managers not to keep them, but programs can ignore that.</p></div>
 <p><a href="desktop-unlock.html">PIN and Windows Hello</a> and <a href="connect.html">connected browsers</a> are set up in the same window.</p>
+<h2 id="how-the-settings-are-protected">How the settings are protected<a class="anchor" href="#how-the-settings-are-protected" aria-label="Link to this section">#</a></h2>
+<p>The app stores these settings, the server addresses you confirmed, your answers to security questions, the permissions for auto-type and browsers, and your mirror rules encrypted and signed. The key that signs them is protected by your Bitwarden or Vaultwarden accounts. A second key, which can only read them, is in the Windows Credential Manager or the Linux keyring, so that your settings apply from the start.</p>
+<p>Without such an account, the signing key itself is in the keyring. If there is no usable keyring either, the settings are not encrypted, and the app says so there.</p>
+<p>As long as the app cannot read the settings, strict ones apply: it locks after 5 minutes at the latest, copies nothing, and nothing counts as confirmed.</p>
+<p>If the settings are missing or were changed, the app shows them after unlocking under <strong>Check your security settings</strong>. Choose <strong>These are my settings</strong> only if they are the ones you chose, otherwise <strong>Use strict settings</strong>. The question is also normal after you changed the encryption key of your Bitwarden account.</p>
+<div class="note"><p><strong>Security:</strong> this shows you changes by other programs. It does not stop malicious software written against OmniVault in your user account.</p></div>
 <h2 id="updates">Updates<a class="anchor" href="#updates" aria-label="Link to this section">#</a></h2>
 <p>At the first start the app asks how it should be updated. Nothing is preselected, and you can change the answer in the settings:</p>
 <div class="table" tabindex="0"><table><thead><tr><th scope="col">Choice</th><th scope="col">What happens</th></tr></thead><tbody>
@@ -129,6 +135,7 @@
 <p>The app stops and asks when something is new or has changed:</p>
 <ul>
 <li>a server without encryption (<code>http://</code>)</li>
+<li>the server address of a saved account, if the app has not confirmed it and cannot check it with the offline copy. Bitwarden's own servers need no question</li>
 <li>a weaker key derivation than last time</li>
 <li>a new or changed external program, such as <code>gpg</code> or <code>op</code></li>
 <li>a new or changed key of a Passbolt recipient</li>
@@ -144,6 +151,7 @@
 <p>On this page</p>
 <ol>
 <li><a href="#settings">Settings</a></li>
+<li><a href="#how-the-settings-are-protected">How the settings are protected</a></li>
 <li><a href="#updates">Updates</a></li>
 <li><a href="#questions-about-changes">Questions about changes</a></li>
 </ol>

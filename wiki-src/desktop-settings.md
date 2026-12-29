@@ -18,6 +18,18 @@ description: The security settings of the OmniVault desktop app, their defaults,
 
 [PIN and Windows Hello](desktop-unlock.md) and [connected browsers](connect.md) are set up in the same window.
 
+## How the settings are protected
+
+The app stores these settings, the server addresses you confirmed, your answers to security questions, the permissions for auto-type and browsers, and your mirror rules encrypted and signed. The key that signs them is protected by your Bitwarden or Vaultwarden accounts. A second key, which can only read them, is in the Windows Credential Manager or the Linux keyring, so that your settings apply from the start.
+
+Without such an account, the signing key itself is in the keyring. If there is no usable keyring either, the settings are not encrypted, and the app says so there.
+
+As long as the app cannot read the settings, strict ones apply: it locks after 5 minutes at the latest, copies nothing, and nothing counts as confirmed.
+
+If the settings are missing or were changed, the app shows them after unlocking under **Check your security settings**. Choose **These are my settings** only if they are the ones you chose, otherwise **Use strict settings**. The question is also normal after you changed the encryption key of your Bitwarden account.
+
+> **Security:** this shows you changes by other programs. It does not stop malicious software written against OmniVault in your user account.
+
 ## Updates
 
 At the first start the app asks how it should be updated. Nothing is preselected, and you can change the answer in the settings:
@@ -39,6 +51,7 @@ The app installs only updates with a valid signature, and never an older version
 The app stops and asks when something is new or has changed:
 
 - a server without encryption (`http://`)
+- the server address of a saved account, if the app has not confirmed it and cannot check it with the offline copy. Bitwarden's own servers need no question
 - a weaker key derivation than last time
 - a new or changed external program, such as `gpg` or `op`
 - a new or changed key of a Passbolt recipient

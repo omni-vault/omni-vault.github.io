@@ -133,13 +133,12 @@
 <h2 id="what-it-stores-on-your-computer">What it stores on your computer<a class="anchor" href="#what-it-stores-on-your-computer" aria-label="Link to this section">#</a></h2>
 <p>The app keeps its files in <code>%APPDATA%\OmniVault</code> on Windows and in <code>~/.config/omnivault</code> on Linux:</p>
 <ul>
-<li>your settings and the list of your accounts, without passwords</li>
+<li>the list of your accounts, without passwords, and settings such as the language, all readable</li>
+<li>your <a href="desktop-settings.html#how-the-settings-are-protected">security settings and confirmations</a>, mirror rules and the programs you confirmed for auto-type, all encrypted</li>
 <li>offline copies of Bitwarden and Vaultwarden accounts, with the contents of the entries encrypted; the names of your organizations, for example, are readable</li>
-<li>mirror rules and your answers to <a href="desktop-settings.html#questions-about-changes">questions about changes</a></li>
-<li>the programs you confirmed for auto-type</li>
 <li>the keys for connected browsers and, if you set them up, for the PIN and Windows Hello, all encrypted</li>
 </ul>
-<p>The <a href="../privacy.html">privacy policy</a> has the complete list.</p>
+<p>It also keeps one key in the Windows Credential Manager or the Linux keyring. The <a href="../privacy.html">privacy policy</a> has the complete list.</p>
 <p>The app has no telemetry and talks only to your password managers, to Have I Been Pwned if you start the check for known breaches, and to GitHub if you let it <a href="desktop-settings.html#updates">look for updates</a>.</p>
 <h2 id="platforms">Platforms<a class="anchor" href="#platforms" aria-label="Link to this section">#</a></h2>
 <p>The app is developed and tested on Linux. It also runs on Windows, where it is less tested. On macOS it is untested. <a href="build-targets.html#desktop-app">Build targets</a> has the details.</p>
