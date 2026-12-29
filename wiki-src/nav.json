@@ -4,5 +4,5 @@
   { "title": "Using OmniVault", "pages": ["fill", "items", "passkeys", "tools", "import-export", "send-emergency", "settings"] },
   { "title": "Security", "pages": ["security", "permissions"] },
   { "title": "Desktop app", "pages": ["desktop"] },
-  { "title": "Help", "pages": ["troubleshooting", "faq", "contribute"] }
+  { "title": "Help", "pages": ["troubleshooting", "faq", "build-targets", "contribute"] }
 ]

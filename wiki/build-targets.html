@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build targets – OmniVault Wiki</title>
+<meta name="description" content="Which packages of the OmniVault extension and desktop app are built, for which browsers, systems and processors, and which are only planned.">
+<link rel="canonical" href="https://omnivau.lt/wiki/build-targets.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omnivau.lt/wiki/build-targets.html">
+<meta property="og:title" content="Build targets – OmniVault Wiki">
+<meta property="og:description" content="Which packages of the OmniVault extension and desktop app are built, for which browsers, systems and processors, and which are only planned.">
+<meta property="og:site_name" content="OmniVault">
+<meta property="og:image" content="https://omnivau.lt/og-image.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="560">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4d9a">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="wiki.css">
+<script src="wiki.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="OmniVault home"><svg class="logo" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5"/><circle cx="10" cy="10" r="5.2"/><circle class="hub" cx="10" cy="10" r="1.6"/><path d="M11.99 5.2L12.53 3.9M14.8 8.01L16.1 7.47M14.8 11.99L16.1 12.53M11.99 14.8L12.53 16.1M8.01 14.8L7.47 16.1M5.2 11.99L3.9 12.53M5.2 8.01L3.9 7.47M8.01 5.2L7.47 3.9"/></svg>OmniVault</a>
+    <nav aria-label="Site">
+      <a href="../">Website</a>
+      <a class="gh" href="./">Wiki</a>
+      <a class="gh" href="https://github.com/omni-vault/OmniVault">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap wiki">
+<aside class="side">
+<div class="search" id="search" role="search" hidden>
+<input type="search" id="q" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off" spellcheck="false">
+<ul id="results" aria-label="Search results" hidden></ul>
+<p id="search-status" role="status"></p>
+</div>
+<details class="menu" open>
+<summary>All pages</summary>
+<nav aria-label="Wiki pages">
+<p>Start here</p>
+<ul>
+<li><a href="./">Overview</a></li>
+<li><a href="install.html">Install</a></li>
+<li><a href="accounts.html">Accounts</a></li>
+</ul>
+<p>Password managers</p>
+<ul>
+<li><a href="managers.html">Overview</a></li>
+<li><a href="bitwarden.html">Bitwarden and Vaultwarden</a></li>
+<li><a href="passbolt.html">Passbolt</a></li>
+<li><a href="vault.html">HashiCorp Vault and OpenBao</a></li>
+<li><a href="psono.html">Psono</a></li>
+<li><a href="helper.html">Local helper: pass, 1Password and others</a></li>
+<li><a href="keepassxc.html">KeePassXC and KeePass</a></li>
+</ul>
+<p>Using OmniVault</p>
+<ul>
+<li><a href="fill.html">Find and fill logins</a></li>
+<li><a href="items.html">Create and edit entries</a></li>
+<li><a href="passkeys.html">Passkeys</a></li>
+<li><a href="tools.html">Copy, move, mirror and check</a></li>
+<li><a href="import-export.html">Import and export</a></li>
+<li><a href="send-emergency.html">Send and emergency access</a></li>
+<li><a href="settings.html">Settings and shortcuts</a></li>
+</ul>
+<p>Security</p>
+<ul>
+<li><a href="security.html">Security model</a></li>
+<li><a href="permissions.html">Browser permissions</a></li>
+</ul>
+<p>Desktop app</p>
+<ul>
+<li><a href="desktop.html">Desktop app (preview)</a></li>
+</ul>
+<p>Help</p>
+<ul>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+<li><a href="build-targets.html" aria-current="page">Build targets</a></li>
+<li><a href="contribute.html">Contribute</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+
+<main id="content">
+<article>
+<h1>Build targets</h1>
+<p>This page lists what is built from the two OmniVault repositories, and for whom. It is based on the build files and automatic checks as of 29 December 2026.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Download</strong></th><td>You can install or download it now</td></tr>
+<tr><th scope="row"><strong>Build it yourself</strong></th><td>The source code builds, but there is no download</td></tr>
+<tr><th scope="row"><strong>Planned</strong></th><td>It does not exist yet, and there is no date</td></tr>
+</tbody></table></div>
+<h2 id="at-a-glance">At a glance<a class="anchor" href="#at-a-glance" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Target</th><th scope="col">Extension</th><th scope="col">Desktop app</th></tr></thead><tbody>
+<tr><th scope="row">Chrome, Edge, Brave and other Chromium browsers</th><td><strong>Download</strong></td><td>–</td></tr>
+<tr><th scope="row">Firefox 140 or later</th><td><strong>Download</strong></td><td>–</td></tr>
+<tr><th scope="row">Windows, 64-bit Intel and AMD (x86-64)</th><td>Runs in the browser</td><td><strong>Build it yourself</strong></td></tr>
+<tr><th scope="row">Linux, 64-bit Intel and AMD (x86-64)</th><td>Runs in the browser</td><td><strong>Build it yourself</strong></td></tr>
+<tr><th scope="row">macOS</th><td>Runs in the browser</td><td>Not built or tested</td></tr>
+<tr><th scope="row">ARM processors</th><td>Runs in the browser</td><td>Not built or tested</td></tr>
+<tr><th scope="row">Android, iOS</th><td>Not supported</td><td>Not supported</td></tr>
+</tbody></table></div>
+<h2 id="browser-extension">Browser extension<a class="anchor" href="#browser-extension" aria-label="Link to this section">#</a></h2>
+<p>One source tree gives two packages. They do not depend on the operating system or processor, because the browser runs them.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Package</th><th scope="col">For</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><th scope="row"><code>omnivault-&lt;version&gt;-chrome.zip</code></th><td>Chrome, Edge, Brave and other Chromium browsers. The Chrome Web Store delivers this package.</td><td><strong>Download</strong></td></tr>
+<tr><th scope="row"><code>omnivault-&lt;version&gt;-firefox.zip</code></th><td>Firefox 140 or later on the desktop. Firefox Add-ons delivers this package.</td><td><strong>Download</strong></td></tr>
+<tr><th scope="row"><code>omnivault-helper-&lt;version&gt;.zip</code></th><td>The <a href="helper.html">local helper</a> for pass, gopass, 1Password, LastPass, Dashlane, Proton Pass and KeePassXC. A set of Python scripts for Windows, macOS and Linux that needs Python 3.8 or later.</td><td><strong>Download</strong></td></tr>
+<tr><th scope="row"><code>omnivault-&lt;version&gt;-source.zip</code></th><td>The source code of the same version, for reviewers and for <a href="install.html#check-a-release">checking a release</a></td><td><strong>Download</strong></td></tr>
+<tr><th scope="row"><code>SHA256SUMS</code></th><td>Checksums of the four archives</td><td><strong>Download</strong></td></tr>
+</tbody></table></div>
+<p>Install the extension from <a href="install.html#from-your-browsers-store">your browser's store</a>. All five files are attached to the <a href="https://github.com/omni-vault/OmniVault/releases/latest">latest release on GitHub</a>.</p>
+<div class="note"><p><strong>Security:</strong> the browser updates only the version from the store. If you load a package from GitHub by hand, you have to replace it yourself when a new version fixes a problem.</p></div>
+<p>The two packages differ in a few places:</p>
+<ul>
+<li>The Chromium package uses the browser's side panel, the Firefox package its sidebar.</li>
+<li><a href="accounts.html#lock-and-unlock">Device unlock</a> works only in Chromium browsers.</li>
+<li>The code is compiled for Chrome 120 and Firefox 140 or later.</li>
+</ul>
+<p>Every change is built and tested automatically on Linux, in Chromium. The tests in Firefox are started by hand.</p>
+<h2 id="desktop-app">Desktop app<a class="anchor" href="#desktop-app" aria-label="Link to this section">#</a></h2>
+<p>There are no releases yet. The app consists of two programs, which belong in the same folder:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Program</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><th scope="row"><code>omnivault-app</code></th><td>The app itself, with its window and tray icon</td></tr>
+<tr><th scope="row"><code>omnivault-host</code></th><td>A small helper that browsers start to reach the app</td></tr>
+</tbody></table></div>
+<p>On Windows, both names end in <code>.exe</code>. <a href="desktop.html#get-it">OmniVault Desktop</a> explains how to build the app.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">System</th><th scope="col">Rust target</th><th scope="col">What is checked</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><th scope="row">Linux, x86-64</th><td><code>x86_64-unknown-linux-gnu</code></td><td>Every change: the whole app is built and tested on Ubuntu 24.04</td><td><strong>Build it yourself</strong></td></tr>
+<tr><th scope="row">Windows, x86-64, Microsoft tools</th><td><code>x86_64-pc-windows-msvc</code></td><td>Every change: tests of the connection to the browser and of the key check for Windows Hello, not of the whole app</td><td><strong>Build it yourself</strong></td></tr>
+<tr><th scope="row">Windows, x86-64, built on Linux</th><td><code>x86_64-pc-windows-gnu</code></td><td>Not part of the automatic checks; used for test versions that are tried by hand</td><td><strong>Build it yourself</strong></td></tr>
+<tr><th scope="row">macOS</th><td>–</td><td>Nothing. The source code has parts for macOS, but they are untested.</td><td>Not built</td></tr>
+<tr><th scope="row">Windows or Linux on ARM</th><td>–</td><td>Nothing</td><td>Not built</td></tr>
+</tbody></table></div>
+<p>On Linux the app needs WebKitGTK 4.1. Auto-type works with X11, but not with Wayland.</p>
+<div class="note"><p><strong>Security:</strong> an app you built yourself does not update itself. Pull the source code and build again regularly to get fixes.</p></div>
+<h3 id="planned">Planned<a class="anchor" href="#planned" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>An installer for Windows, with the option to install for your own user account only</li>
+<li>A portable version for Windows</li>
+<li>Automatic updates</li>
+</ul>
+<p>Packages for Linux distributions, macOS and ARM are not decided.</p>
+</article>
+<nav class="steps" aria-label="Previous and next page"><a rel="prev" href="faq.html"><span>Previous</span>Questions and answers</a><a rel="next" href="contribute.html"><span>Next</span>Contribute</a></nav>
+<p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/build-targets.md">Edit this page on GitHub</a></p>
+</main>
+
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#at-a-glance">At a glance</a></li>
+<li><a href="#browser-extension">Browser extension</a></li>
+<li><a href="#desktop-app">Desktop app</a></li>
+</ol>
+</nav>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>OmniVault is licensed under the Mozilla Public License 2.0. © The OmniVault contributors.</p>
+      <p>OmniVault is an independent project. Bitwarden, Passbolt, 1Password, LastPass, Dashlane, Proton Pass, KeePassXC, HashiCorp Vault, OpenBao and Psono are trademarks of their respective owners and are named only to describe compatibility.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/omni-vault/OmniVault">Source code</a>
+      <a href="https://github.com/omni-vault/OmniVault/issues">Report a bug</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/omni-vault/OmniVault/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
