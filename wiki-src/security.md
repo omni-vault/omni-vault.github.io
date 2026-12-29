@@ -5,7 +5,7 @@ This page explains the design in plain terms. The complete list of what the app 
 
 ## The basics
 
-- **No servers of our own.** OmniVault talks to your password manager and to nothing else, apart from the breach check if you allow it. There is no telemetry.
+- **No servers of our own.** OmniVault talks to your password manager and to nothing else, apart from the breach check and the app's [search for updates](desktop-settings.md#updates) if you allow them. There is no telemetry.
 - **Decryption on your computer.** Vaults are decrypted in the app, in the browser or by the manager's own program.
 - **Master passwords are never stored.** Decrypted keys are kept in memory. They are gone when you lock OmniVault or close the browser or the app, unless you allow [Windows Hello after a restart](desktop-unlock.md#also-after-a-restart) in the app.
 - **Nothing is filled without you.** Websites do not learn which entries you have, and get a login only after you ask for it.

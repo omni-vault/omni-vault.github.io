@@ -41,7 +41,7 @@ The app keeps its files in `%APPDATA%\OmniVault` on Windows and in `~/.config/om
 
 The [privacy policy](/privacy.html) has the complete list.
 
-The app has no telemetry and talks only to your password managers, or to Have I Been Pwned if you start the check for known breaches.
+The app has no telemetry and talks only to your password managers, to Have I Been Pwned if you start the check for known breaches, and to GitHub if you let it [look for updates](desktop-settings.md#updates).
 
 ## Platforms
 

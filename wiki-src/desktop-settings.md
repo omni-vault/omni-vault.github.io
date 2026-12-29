@@ -18,6 +18,22 @@ description: The security settings of the OmniVault desktop app, their defaults,
 
 [PIN and Windows Hello](desktop-unlock.md) and [connected browsers](connect.md) are set up in the same window.
 
+## Updates
+
+At the first start the app asks how it should be updated. Nothing is preselected, and you can change the answer in the settings:
+
+| Choice | What happens |
+|---|---|
+| Automatically in the background | Looks for a new version after each start and once a day, loads it and installs it at the next start or while the app is locked and not in use. |
+| Only tell me | Looks just as often and shows new versions. You install each one with a click. |
+| Do not look for updates | Never looks by itself. *Check now* still works. |
+
+If the app is installed for all users, Windows asks for administrator rights before an update is installed.
+
+The app installs only updates with a valid signature, and never an older version. It asks GitHub, which sees your IP address and the program name "OmniVault-Desktop", but nothing about your accounts.
+
+> **Security:** without updates, known security holes stay open. If you turn the search off, look for new versions yourself. The settings warn you if no check has succeeded for 30 days.
+
 ## Questions about changes
 
 The app stops and asks when something is new or has changed:

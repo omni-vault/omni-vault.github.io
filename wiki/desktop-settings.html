@@ -115,6 +115,16 @@
 </tbody></table></div>
 <div class="note"><p><strong>Security:</strong> copied values can be read by other programs until they are cleared. The app asks Windows and Linux clipboard managers not to keep them, but programs can ignore that.</p></div>
 <p><a href="desktop-unlock.html">PIN and Windows Hello</a> and <a href="connect.html">connected browsers</a> are set up in the same window.</p>
+<h2 id="updates">Updates<a class="anchor" href="#updates" aria-label="Link to this section">#</a></h2>
+<p>At the first start the app asks how it should be updated. Nothing is preselected, and you can change the answer in the settings:</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Choice</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><th scope="row">Automatically in the background</th><td>Looks for a new version after each start and once a day, loads it and installs it at the next start or while the app is locked and not in use.</td></tr>
+<tr><th scope="row">Only tell me</th><td>Looks just as often and shows new versions. You install each one with a click.</td></tr>
+<tr><th scope="row">Do not look for updates</th><td>Never looks by itself. <em>Check now</em> still works.</td></tr>
+</tbody></table></div>
+<p>If the app is installed for all users, Windows asks for administrator rights before an update is installed.</p>
+<p>The app installs only updates with a valid signature, and never an older version. It asks GitHub, which sees your IP address and the program name &quot;OmniVault-Desktop&quot;, but nothing about your accounts.</p>
+<div class="note"><p><strong>Security:</strong> without updates, known security holes stay open. If you turn the search off, look for new versions yourself. The settings warn you if no check has succeeded for 30 days.</p></div>
 <h2 id="questions-about-changes">Questions about changes<a class="anchor" href="#questions-about-changes" aria-label="Link to this section">#</a></h2>
 <p>The app stops and asks when something is new or has changed:</p>
 <ul>
@@ -134,6 +144,7 @@
 <p>On this page</p>
 <ol>
 <li><a href="#settings">Settings</a></li>
+<li><a href="#updates">Updates</a></li>
 <li><a href="#questions-about-changes">Questions about changes</a></li>
 </ol>
 </nav>
