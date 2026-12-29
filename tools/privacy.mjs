@@ -101,12 +101,12 @@ const page = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="What data the OmniVault browser extension handles, where it is kept and where it is sent.">
+<meta name="description" content="What data the OmniVault browser extension and desktop app handle, where it is kept and where it is sent.">
 <link rel="canonical" href="https://omnivau.lt/privacy.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://omnivau.lt/privacy.html">
 <meta property="og:title" content="OmniVault Privacy Policy">
-<meta property="og:description" content="What data the OmniVault browser extension handles, where it is kept and where it is sent.">
+<meta property="og:description" content="What data the OmniVault browser extension and desktop app handle, where it is kept and where it is sent.">
 <meta property="og:site_name" content="OmniVault">
 <meta property="og:image" content="https://omnivau.lt/og-image.png">
 <meta property="og:image:width" content="1400">

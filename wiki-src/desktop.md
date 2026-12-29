@@ -34,12 +34,14 @@ The OmniVault desktop app shows the entries of several password managers in a wi
 The app keeps its files in `%APPDATA%\OmniVault` on Windows and in `~/.config/omnivault` on Linux:
 
 - your settings and the list of your accounts, without passwords
-- offline copies of Bitwarden and Vaultwarden accounts, with their contents encrypted
+- offline copies of Bitwarden and Vaultwarden accounts, with the contents of the entries encrypted; the names of your organizations, for example, are readable
 - mirror rules and your answers to [questions about changes](desktop-settings.md#questions-about-changes)
 - the programs you confirmed for auto-type
 - the keys for connected browsers and, if you set them up, for the PIN and Windows Hello, all encrypted
 
-It has no telemetry and talks only to your password managers, or to Have I Been Pwned if you start the check for known breaches.
+The [privacy policy](/privacy.html) has the complete list.
+
+The app has no telemetry and talks only to your password managers, or to Have I Been Pwned if you start the check for known breaches.
 
 ## Platforms
 

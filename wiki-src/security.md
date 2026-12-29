@@ -1,7 +1,7 @@
 title: Security model
 description: What the OmniVault app and extension protect, what they store, how PIN and device unlock work, and what they cannot protect you from.
 ---
-This page explains the design in plain terms. For the extension, the complete list of what is stored and sent is in the [privacy policy](/privacy.html). For the app, see [What it stores on your computer](desktop.md#what-it-stores-on-your-computer).
+This page explains the design in plain terms. The complete list of what the app and the extension store and send is in the [privacy policy](/privacy.html).
 
 ## The basics
 
