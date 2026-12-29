@@ -45,7 +45,7 @@ Most risks depend on how you use OmniVault. Each guide has a note marked **Secur
 | Auto-type into other programs | [Auto-type](desktop-autotype.md#type-a-login) |
 | Windows Hello after a restart | [PIN and Windows Hello](desktop-unlock.md#also-after-a-restart) |
 | Offline copies in the app | [Work offline](desktop-accounts.md#work-offline) |
-| Where the app is installed | [Install the desktop app](desktop-install.md#where-the-app-is-installed) |
+| Where the app is installed | [Install the desktop app](desktop-install.md#install-it-on-windows) |
 | Settings of the app | [Security settings of the app](desktop-settings.md) |
 | Settings of the extension | [Settings](settings.md#what-the-settings-mean-for-your-security) |
 

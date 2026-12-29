@@ -146,18 +146,19 @@
 <p>On Windows, both names end in <code>.exe</code>. <a href="desktop-install.html#build-it-yourself">Install the desktop app</a> explains how to build the app.</p>
 <div class="table" tabindex="0"><table><thead><tr><th scope="col">System</th><th scope="col">Rust target</th><th scope="col">What is checked</th><th scope="col">Status</th></tr></thead><tbody>
 <tr><th scope="row">Linux, x86-64</th><td><code>x86_64-unknown-linux-gnu</code></td><td>Every change: the whole app is built and tested on Ubuntu 24.04</td><td><strong>Build it yourself</strong></td></tr>
-<tr><th scope="row">Windows, x86-64, Microsoft tools</th><td><code>x86_64-pc-windows-msvc</code></td><td>Every change: tests of the connection to the browser and of the key check for Windows Hello, not of the whole app</td><td><strong>Build it yourself</strong></td></tr>
+<tr><th scope="row">Windows, x86-64, Microsoft tools</th><td><code>x86_64-pc-windows-msvc</code></td><td>Every change: the app is built, installed, replaced and removed with the installer. The connection to the browser, updates and the key check for Windows Hello are tested, the rest of the app is not</td><td><strong>Build it yourself</strong></td></tr>
 <tr><th scope="row">Windows, x86-64, built on Linux</th><td><code>x86_64-pc-windows-gnu</code></td><td>Not part of the automatic checks; used for test versions that are tried by hand</td><td><strong>Build it yourself</strong></td></tr>
 <tr><th scope="row">macOS</th><td>–</td><td>Nothing. The source code has parts for macOS, but they are untested.</td><td>Not built</td></tr>
 <tr><th scope="row">Windows or Linux on ARM</th><td>–</td><td>Nothing</td><td>Not built</td></tr>
 </tbody></table></div>
 <p>On Linux the app needs WebKitGTK 4.1. Auto-type works with X11, but not with Wayland.</p>
 <div class="note"><p><strong>Security:</strong> an app you built yourself does not update itself. Pull the source code and build again regularly to get fixes.</p></div>
+<h3 id="installer-for-windows">Installer for Windows<a class="anchor" href="#installer-for-windows" aria-label="Link to this section">#</a></h3>
+<p>The source code also contains an <a href="desktop-install.html#install-it-on-windows">installer</a>, <code>OmniVault-&lt;version&gt;-windows-x86_64-setup.exe</code>. It is built with NSIS 3 and installs the app for all users or only for you. There is no download yet.</p>
 <h3 id="planned">Planned<a class="anchor" href="#planned" aria-label="Link to this section">#</a></h3>
 <ul>
-<li>An installer for Windows, with the option to install for your own user account only</li>
 <li>A portable version for Windows</li>
-<li>Automatic updates</li>
+<li>Downloads that the app can use to update itself. The <a href="desktop-settings.html#updates">search for updates</a> is in the source code and starts with the first release.</li>
 </ul>
 <p>Packages for Linux distributions, macOS and ARM are not decided.</p>
 </article>

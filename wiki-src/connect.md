@@ -24,11 +24,17 @@ You have two minutes to finish. If the browser does not find the app, restart th
 2. A window of the app shows the address of the page and the logins that fit it. Pick one, or search for another.
 3. Choose **Fill in**.
 
-If the app is locked, you unlock it first. Until the app locks again, the same login goes to the same address without another question. Entries that ask for the master password always ask.
+If the app is locked, you unlock it first. If only the account you need is locked, choose **Sign in …** next to it. Until the app locks again, the same login goes to the same address without another question. Entries that ask for the master password always ask.
 
 > **Security:** compare the address in the window with the page you want to sign in to, and confirm only what you started yourself. The window warns you when an entry belongs to another address, when the form comes from another website and when the page is not encrypted. Such a page may be a fake that wants your password.
 
 One-time codes and passkeys from the app are not available in the browser yet, and the extension cannot save new logins to the app.
+
+### Store the address in the entry
+
+If an entry has no address, the window can store the address of the page in it. If the address of a service has changed, open **Has the address of this service changed?** and add the new one. The addresses stored so far stay.
+
+> **Security:** afterwards the window no longer warns you on this address. Add it only if you are sure that the page belongs to the same service.
 
 ## Lock and open the app from the browser
 

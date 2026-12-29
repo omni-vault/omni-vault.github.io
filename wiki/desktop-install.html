@@ -106,18 +106,33 @@
 <h2 id="download">Download<a class="anchor" href="#download" aria-label="Link to this section">#</a></h2>
 <p>Get the app from the <a href="https://github.com/omni-vault/OmniVault-Desktop/releases/latest">latest release on GitHub</a>. <a href="build-targets.html#desktop-app">Build targets</a> lists the systems it is made for.</p>
 <div class="note"><p><strong>Security:</strong> download the app only from this page. A changed copy could read everything you unlock in it.</p></div>
-<h2 id="where-the-app-is-installed">Where the app is installed<a class="anchor" href="#where-the-app-is-installed" aria-label="Link to this section">#</a></h2>
-<div class="note"><p><strong>Security:</strong> if the app is in a folder that your user account can change, any program that runs under your account can replace it. This is the case when it is installed for your account only, when you use a portable version and when you built it yourself. An installation for all users needs administrator rights, and so does changing it.</p></div>
-<p>The parts of the app belong in the same folder. If you move them, start the app once, so that connected browsers find it again.</p>
+<h2 id="install-it-on-windows">Install it on Windows<a class="anchor" href="#install-it-on-windows" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Start the installer, <code>OmniVault-&lt;version&gt;-windows-x86_64-setup.exe</code>.</li>
+<li>Choose for whom OmniVault is installed. Nothing is preselected.</li>
+<li>Choose <a href="desktop-settings.html#updates">how OmniVault is updated</a>. You can change this later in the settings.</li>
+</ol>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">For all users of this computer</th><th scope="col">Only for me</th></tr></thead><tbody>
+<tr><th scope="row">Folder</th><td><code>C:\Program Files\OmniVault</code></td><td><code>%LOCALAPPDATA%\Programs\OmniVault</code></td></tr>
+<tr><th scope="row">Administrator rights</th><td>For the installation and every update</td><td>Never</td></tr>
+<tr><th scope="row">Who can change the program</th><td>Administrators</td><td>Every program you start</td></tr>
+<tr><th scope="row">Updates in the background</th><td>Loaded by the app, installed after you agree</td><td>Yes</td></tr>
+</tbody></table></div>
+<div class="note"><p><strong>Security:</strong> if you install OmniVault only for yourself, every program that you start could change it, and so reach your passwords. The same applies to a version you built yourself and to any other folder your account can change. An installation for all users protects against this.</p></div>
+<p>To switch from one to the other, remove OmniVault in the Windows settings under <strong>Apps</strong> first. Your accounts and settings stay.</p>
+<p>The app needs Microsoft Edge WebView2. If it is missing, the installer offers to open Microsoft's download page.</p>
+<h3 id="install-without-questions">Install without questions<a class="anchor" href="#install-without-questions" aria-label="Link to this section">#</a></h3>
+<p><code>/S</code> installs without a window. Add <code>/CURRENTUSER</code> (the default) or <code>/ALLUSERS</code>, and <code>/UPDATES=auto</code>, <code>/UPDATES=notify</code> or <code>/UPDATES=off</code>. Without <code>/UPDATES</code> the app asks at its first start.</p>
 <h2 id="build-it-yourself">Build it yourself<a class="anchor" href="#build-it-yourself" aria-label="Link to this section">#</a></h2>
 <p>You need <a href="https://www.rust-lang.org/tools/install">Rust</a> and, on Linux, the WebKitGTK development packages listed in the <a href="https://github.com/omni-vault/OmniVault-Desktop#build-and-measure-linux">repository</a>. Then run:</p>
 <pre tabindex="0"><code>git clone https://github.com/omni-vault/OmniVault-Desktop.git
 cd OmniVault-Desktop
 cargo build --release -p omnivault-app -p omnivault-host --features omnivault-app/custom-protocol</code></pre>
-<p>The two finished programs are in <code>target/release</code>. Please <a href="https://github.com/omni-vault/OmniVault-Desktop/issues">report what does not work</a>.</p>
+<p>The two finished programs are in <code>target/release</code> and belong in the same folder. If you move them, start the app once, so that connected browsers find it again.</p>
+<p>Please <a href="https://github.com/omni-vault/OmniVault-Desktop/issues">report what does not work</a>.</p>
 <div class="note"><p><strong>Security:</strong> your own build does not update itself. Pull the source code and build again regularly to get fixes.</p></div>
 <h2 id="uninstall">Uninstall<a class="anchor" href="#uninstall" aria-label="Link to this section">#</a></h2>
-<p>Before you remove the app, open its settings and remove Windows Hello and your browsers there. Removing an account in the app also deletes its offline copy. The files listed under <a href="desktop.html#what-it-stores-on-your-computer">What it stores on your computer</a> stay until you delete them. Your vaults are not affected.</p>
+<p>Before you remove the app, open its settings and remove Windows Hello there. Quit the app, then remove it in the Windows settings under <strong>Apps</strong>. This also removes its entries for your browsers. If you built it yourself, remove the browsers in the settings too, then delete the programs. Removing an account in the app also deletes its offline copy. The files listed under <a href="desktop.html#what-it-stores-on-your-computer">What it stores on your computer</a> stay until you delete them. Your vaults are not affected.</p>
 </article>
 <nav class="steps" aria-label="Previous and next page"><a rel="prev" href="desktop.html"><span>Previous</span>The desktop app</a><a rel="next" href="desktop-accounts.html"><span>Next</span>Accounts in the app</a></nav>
 <p class="edit"><a href="https://github.com/omni-vault/omni-vault.github.io/edit/main/wiki-src/desktop-install.md">Edit this page on GitHub</a></p>
@@ -127,7 +142,7 @@ cargo build --release -p omnivault-app -p omnivault-host --features omnivault-ap
 <p>On this page</p>
 <ol>
 <li><a href="#download">Download</a></li>
-<li><a href="#where-the-app-is-installed">Where the app is installed</a></li>
+<li><a href="#install-it-on-windows">Install it on Windows</a></li>
 <li><a href="#build-it-yourself">Build it yourself</a></li>
 <li><a href="#uninstall">Uninstall</a></li>
 </ol>

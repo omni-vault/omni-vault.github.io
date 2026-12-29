@@ -2,7 +2,7 @@ title: The desktop app
 nav: Get to know the app
 description: What the OmniVault desktop app does, how to get started with it, what it stores and what it cannot do yet.
 ---
-The OmniVault desktop app shows the entries of several password managers in a window of its own, outside the browser. It stays in the tray and opens with a keyboard shortcut, `Ctrl+Shift+Space` unless you change it.
+The OmniVault desktop app shows the entries of several password managers in a window of its own, outside the browser. A keyboard shortcut shows and hides it, `Ctrl+Shift+Space` unless you change it.
 
 > **The app is new.** It has not been independently reviewed. Keep another way into your important vaults.
 
@@ -12,6 +12,12 @@ The OmniVault desktop app shows the entries of several password managers in a wi
 2. [Add your first account](desktop-accounts.md).
 3. Set up a [PIN or Windows Hello](desktop-unlock.md) if you do not want to enter your master password every time.
 4. If you also use the extension, [connect the two](connect.md).
+
+## When you close the window
+
+The app keeps running in the tray, next to the clock. On Windows its icon may be behind the small arrow. A click on the icon opens the window again, and a right click lets you quit. The first time you close the window, the app explains this and offers **Quit instead**. You can change your choice in the settings.
+
+> **Security:** in the tray, open accounts stay unlocked until OmniVault locks them after the time in the settings, or until you lock it.
 
 ## What it can do
 
